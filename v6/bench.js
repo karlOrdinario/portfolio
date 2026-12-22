@@ -1,20 +1,23 @@
 // The bench: which plate belongs to which server, and when it gets there.
-// No DOM, no drawing and no clock of its own, so Node can test it. Time is passed in, in milliseconds.
+// No DOM, no drawing and no clock of its own, so it can be tested in Node. Time is passed in, in milliseconds.
 //
-// A plate is one share of the traffic. It belongs to exactly one instance from the moment a decision is
-// made; its `move` only describes the trip to the place it already belongs to.
+// A plate is one share of the traffic. It belongs to exactly one server from the moment a decision is made;
+// its `move` only describes the trip to the place it already belongs to.
 
-export const TRAFFIC = {
-    quiet: { plates: 6, instances: 2 },
-    normal: { plates: 12, instances: 3 },
-    busy: { plates: 20, instances: 4 },
+const TRAFFIC = {
+    quiet: { plates: 6, servers: 2 },
+    normal: { plates: 12, servers: 3 },
+    busy: { plates: 20, servers: 4 },
 };
-export const ALARM_LINE = 5; // plates on one instance
+export const ALARM_LINE = 5; // more plates than this on one server set off the alarm
 
 export const SLOTS = {
-    A1: { zone: 'A', x: -0.1, y: 0.86 }, A2: { zone: 'A', x: 1.5, y: 0.86 },
-    B1: { zone: 'B', x: -0.1, y: 0 }, B2: { zone: 'B', x: 1.5, y: 0 },
-    C1: { zone: 'C', x: -0.1, y: -0.86 }, C2: { zone: 'C', x: 1.5, y: -0.86 },
+    A1: { zone: 'A', x: -0.1, y: 0.86 },
+    A2: { zone: 'A', x: 1.5, y: 0.86 },
+    B1: { zone: 'B', x: -0.1, y: 0 },
+    B2: { zone: 'B', x: 1.5, y: 0 },
+    C1: { zone: 'C', x: -0.1, y: -0.86 },
+    C2: { zone: 'C', x: 1.5, y: -0.86 },
 };
 // Oldest first. C2 stands nearest the reader, so the first server they take out is the one they see best.
 const OPENING = ['C2', 'A1', 'B1', 'B2'];
@@ -24,13 +27,22 @@ const ZONES = ['B', 'C', 'A']; // who gains or loses first when zones are level
 export const PLATE = { w: 0.9, d: 0.4, h: 0.062, gap: 0.016 };
 export const SOCKET = { w: 0.98, d: 0.46, h: 0.09, z: 0.036 };
 export const BALANCER = { x: -2.12, w: 0.36, d: 2.36, h: 0.34 };
-export const plateZ = level => SOCKET.z + SOCKET.h + PLATE.gap + level * (PLATE.h + PLATE.gap) + PLATE.h / 2;
+export const plateZ = level =>
+    SOCKET.z + SOCKET.h + PLATE.gap + level * (PLATE.h + PLATE.gap) + PLATE.h / 2;
 
-export const TIME = {
-    flight: 540, gap: 70, spread: 400, // one plate's trip, the wait between two plates, the most all waits may add up to
+const TIME = {
+    flight: 540, // one plate's trip
+    gap: 70, // the wait between two plates
+    spread: 400, // the most all waits may add up to
     turn: 140, // how long a plate that is turned round in the air keeps some of its speed
-    rise: 300, sink: 240, clear: 150, lamp: 160,
-    alarm: 1000, launch: 2000, join: 2350, // counted from the press
+    rise: 300,
+    sink: 240,
+    clear: 150,
+    lamp: 160,
+    // counted from the press
+    alarm: 1000,
+    launch: 2000,
+    join: 2350,
 };
 const LIFT = 0.25;
 
@@ -40,218 +52,340 @@ function bezier(x1, y1, x2, y2) {
     const at = (a, b, t) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;
     return x => {
         if (x <= 0 || x >= 1) return clamp(x);
-        let lo = 0, hi = 1;
-        for (let i = 0; i < 22; i++) { const t = (lo + hi) / 2; if (at(x1, x2, t) < x) lo = t; else hi = t; }
-        return at(y1, y2, (lo + hi) / 2);
+        let low = 0;
+        let high = 1;
+        for (let i = 0; i < 22; i++) {
+            const middle = (low + high) / 2;
+            if (at(x1, x2, middle) < x) low = middle;
+            else high = middle;
+        }
+        return at(y1, y2, (low + high) / 2);
     };
 }
-const out = bezier(0.23, 1, 0.32, 1), travel = bezier(0.6, 0, 0.3, 1), settle = bezier(0.45, 0, 0.3, 1);
+const out = bezier(0.23, 1, 0.32, 1);
+const travel = bezier(0.6, 0, 0.3, 1);
+const settle = bezier(0.45, 0, 0.3, 1);
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 export function createBench(traffic = 'normal') {
-    let ids = 0, lastLost = null;
-    let instances = [], plates = [], leaving = [], script = [], log = [], failing = false;
+    let ids = 0;
+    let lastLost = null;
+    let servers = [];
+    let plates = [];
+    let leaving = [];
+    let script = [];
+    let log = [];
+    let failing = false;
 
     // ── reading ──
-    const zoneOf = i => SLOTS[i.slot].zone;
-    const running = () => instances.filter(i => !i.gone);
+    const zoneOf = server => SLOTS[server.slot].zone;
+    const running = () => servers.filter(server => !server.gone);
+    const runningIn = zone => running().filter(server => zoneOf(server) === zone);
     const stack = host => plates.filter(p => p.host === host).sort((a, b) => a.level - b.level);
     const home = (host, level) => [SLOTS[host.slot].x, SLOTS[host.slot].y, plateZ(level), PLATE.w];
-    const mouth = y => [BALANCER.x, y, BALANCER.h - 0.12, 0.28]; // inside the balancer's slot, narrow enough to fit
+    // Inside the balancer's slot, narrow enough to fit.
+    const mouth = y => [BALANCER.x, y, BALANCER.h - 0.12, 0.28];
     const waiting = (p, now) => p.move.start > now;
     const flying = (p, now) => p.move.start <= now && now < p.move.end;
-    const lift = (i, now) => { const l = i.lift; return mix(l.from, l.to, (l.to ? out : settle)(clamp((now - l.start) / (l.end - l.start || 1)))); };
-    const lamp = (i, now) => clamp((now - i.lit) / TIME.lamp) - clamp((now - i.unlit) / TIME.lamp);
+
+    function lift(server, now) {
+        const { from, to, start, end } = server.lift;
+        const curve = to ? out : settle;
+        return mix(from, to, curve(clamp((now - start) / (end - start || 1))));
+    }
+    function lamp(server, now) {
+        return clamp((now - server.lit) / TIME.lamp) - clamp((now - server.unlit) / TIME.lamp);
+    }
 
     function place(p, now) {
-        const m = p.move;
-        if (now >= m.end) return m.to;
-        if (now <= m.start) return m.from;
+        const { from, to, start, end, peak, drift } = p.move;
+        if (now >= end) return to;
+        if (now <= start) return from;
         // straight up, across, straight down: a careful hand, not a throw
-        const u = (now - m.start) / (m.end - m.start);
-        const across = travel(clamp((u - 0.06) / 0.86)), up = settle(clamp(u / 0.42)), down = settle(clamp((u - 0.58) / 0.42));
-        const t = now - m.start, carry = m.drift && t < TIME.turn ? t * (1 - t / TIME.turn) ** 2 : 0;
+        const t = now - start;
+        const u = t / (end - start);
+        const across = travel(clamp((u - 0.06) / 0.86));
+        const up = settle(clamp(u / 0.42));
+        const down = settle(clamp((u - 0.58) / 0.42));
+        const carry = drift && t < TIME.turn ? t * (1 - t / TIME.turn) ** 2 : 0;
         return [
-            mix(m.from[0], m.to[0], across) + (carry && m.drift[0] * carry),
-            mix(m.from[1], m.to[1], across) + (carry && m.drift[1] * carry),
-            mix(mix(m.from[2], m.peak, up), m.to[2], down),
-            mix(m.from[3], m.to[3], across),
+            mix(from[0], to[0], across) + (carry && drift[0] * carry),
+            mix(from[1], to[1], across) + (carry && drift[1] * carry),
+            mix(mix(from[2], peak, up), to[2], down),
+            mix(from[3], to[3], across),
         ];
     }
 
     // ── writing ──
     const still = at => ({ from: at, to: at, start: -Infinity, end: -Infinity });
     function open(slot, now) {
-        const i = { id: ids++, slot, inService: true, gone: false, lift: { from: 0, to: 1, start: now, end: now + TIME.rise }, lit: Infinity, unlit: Infinity };
-        instances.push(i);
-        return i;
+        const server = {
+            id: ids++,
+            slot,
+            inService: true,
+            gone: false,
+            lift: { from: 0, to: 1, start: now, end: now + TIME.rise },
+            lit: Infinity,
+            unlit: Infinity,
+        };
+        servers.push(server);
+        return server;
     }
-    function retire(i, why) { i.gone = why; }
 
-    // Every plate goes to its new place in one decision; the timings below only stagger the trips.
-    function share(now, wait = 0) {
-        // Plates that have not left yet simply stay where they stand and are dealt again.
-        for (const p of leaving.filter(p => waiting(p, now))) { leaving.splice(leaving.indexOf(p), 1); plates.push(p); }
+    // Plates that have not left yet simply stay where they stand and are dealt again.
+    function recall(now) {
+        plates.push(...leaving.filter(p => waiting(p, now)));
+        leaving = leaving.filter(p => !waiting(p, now));
         plates = plates.filter(p => !(waiting(p, now) && !p.origin));
-        for (const p of plates) if (waiting(p, now)) { p.host = p.origin.host; p.level = p.origin.level; p.move = still(p.move.from); }
-        for (const i of instances) if (i.unlit > now) i.unlit = Infinity;
+        for (const p of plates) {
+            if (!waiting(p, now)) continue;
+            p.host = p.origin.host;
+            p.level = p.origin.level;
+            p.move = still(p.move.from);
+        }
+        for (const server of servers) {
+            if (server.unlit > now) server.unlit = Infinity;
+        }
+    }
 
-        const hosts = instances.filter(i => i.inService && !i.gone), trips = [];
-        const load = new Map(hosts.map(h => [h, stack(h).length]));
+    // Decide which plates change hands, so that every server in service ends with an even share.
+    function deal(hosts) {
+        const trips = [];
+        const load = new Map(hosts.map(host => [host, stack(host).length]));
         const least = () => hosts.reduce((a, b) => (load.get(b) < load.get(a) ? b : a));
         const most = () => hosts.reduce((a, b) => (load.get(b) > load.get(a) ? b : a));
+        const top = host => stack(host).at(-1);
         const send = (p, to) => {
             const from = p.host;
             if (load.has(from)) load.set(from, load.get(from) - 1);
             if (to) load.set(to, load.get(to) + 1);
-            trips.push({ p, from, to, nth: trips.filter(t => t.from === from).length, level: p.level });
+            const nth = trips.filter(trip => trip.from === from).length;
+            trips.push({ p, from, to, nth, level: p.level });
             p.host = to;
         };
-        const top = host => stack(host).at(-1);
-        let extra = plates.length - TRAFFIC[traffic].plates;
-        for (const i of instances) if (i.gone) for (const p of stack(i).reverse()) send(p, extra-- > 0 ? null : least());
+
+        const wanted = TRAFFIC[traffic].plates;
+        let extra = plates.length - wanted;
+        for (const server of servers) {
+            if (!server.gone) continue;
+            for (const p of stack(server).reverse()) send(p, extra-- > 0 ? null : least());
+        }
         for (; extra > 0; extra--) send(top(most()), null);
-        for (let short = TRAFFIC[traffic].plates - plates.filter(p => p.host).length; short > 0; short--) {
+        for (let short = wanted - plates.filter(p => p.host).length; short > 0; short--) {
             const p = { id: ids++, host: null, level: -1, origin: null, move: null };
             plates.push(p);
             send(p, least());
         }
         while (load.get(most()) - load.get(least()) > 1) send(top(most()), least());
+        return trips;
+    }
 
-        // A plate already in the air turns at once. The rest leave top first, a little apart, and the stack with
-        // the shortest way to go starts, so plates from further off never have to pass through its own.
-        const point = host => (host ? SLOTS[host.slot] : BALANCER), way = t => Math.hypot(point(t.from).x - point(t.to).x, (point(t.from).y ?? point(t.to).y) - (point(t.to).y ?? point(t.from).y));
+    // A plate already in the air turns at once. The rest leave top first, a little apart, and the stack with
+    // the shortest way to go starts, so plates from further off never have to pass through its own.
+    function stagger(trips, now, wait) {
+        const distance = trip => {
+            const from = trip.from ? SLOTS[trip.from.slot] : BALANCER;
+            const to = trip.to ? SLOTS[trip.to.slot] : BALANCER;
+            // The balancer has no y of its own: it is as wide as the board.
+            return Math.hypot(from.x - to.x, (from.y ?? to.y) - (to.y ?? from.y));
+        };
         const nearest = new Map();
-        for (const t of trips) nearest.set(t.from, Math.min(nearest.get(t.from) ?? Infinity, way(t)));
-        const queue = trips.filter(t => !(t.p.move && flying(t.p, now))).sort((a, b) => nearest.get(a.from) - nearest.get(b.from) || a.nth - b.nth);
-        const gap = Math.min(TIME.gap, TIME.spread / Math.max(1, queue.length - 1));
-        for (const t of trips) { const k = queue.indexOf(t); t.start = k < 0 ? now : now + wait + k * gap; }
-        // Whoever starts first lands first, and so lies lower.
-        for (const h of hosts) {
-            const coming = trips.filter(t => t.to === h).sort((a, b) => a.start - b.start);
-            let level = stack(h).length - coming.length;
-            for (const t of coming) t.p.level = level++;
+        for (const trip of trips) {
+            nearest.set(trip.from, Math.min(nearest.get(trip.from) ?? Infinity, distance(trip)));
         }
-        for (const t of trips) {
-            const { p, from, to } = t, air = p.move && flying(p, now);
-            const a = p.move ? place(p, now) : mouth(SLOTS[to.slot].y);
-            const b = to ? home(to, p.level) : mouth(a[1]);
-            p.origin = p.move && !air ? { host: from, level: t.level } : null;
-            const was = air && place(p, now - 4), drift = air && [(a[0] - was[0]) / 4, (a[1] - was[1]) / 4];
-            p.move = { from: a, to: b, start: t.start, end: t.start + TIME.flight, peak: Math.max(air ? p.move.peak : a[2] + LIFT, b[2] + LIFT), drift };
-            if (from && t.level === ALARM_LINE && from.lit <= now) from.unlit = t.start + 90;
+        const queue = trips.filter(trip => !(trip.p.move && flying(trip.p, now)));
+        queue.sort((a, b) => nearest.get(a.from) - nearest.get(b.from) || a.nth - b.nth);
+        const gap = Math.min(TIME.gap, TIME.spread / Math.max(1, queue.length - 1));
+        for (const trip of trips) {
+            const turn = queue.indexOf(trip);
+            trip.start = turn < 0 ? now : now + wait + turn * gap;
+        }
+    }
+
+    // Every plate goes to its new place in one decision; the timings only stagger the trips.
+    function share(now, wait = 0) {
+        recall(now);
+        const hosts = running().filter(server => server.inService);
+        const trips = deal(hosts);
+        stagger(trips, now, wait);
+
+        // Whoever starts first lands first, and so lies lower.
+        for (const host of hosts) {
+            const coming = trips.filter(trip => trip.to === host).sort((a, b) => a.start - b.start);
+            let level = stack(host).length - coming.length;
+            for (const trip of coming) trip.p.level = level++;
+        }
+
+        for (const { p, from, to, start, level } of trips) {
+            const inAir = p.move && flying(p, now);
+            const here = p.move ? place(p, now) : mouth(SLOTS[to.slot].y);
+            const there = to ? home(to, p.level) : mouth(here[1]);
+            const before = inAir && place(p, now - 4);
+            p.origin = p.move && !inAir ? { host: from, level } : null;
+            p.move = {
+                from: here,
+                to: there,
+                start,
+                end: start + TIME.flight,
+                peak: Math.max(inAir ? p.move.peak : here[2] + LIFT, there[2] + LIFT),
+                drift: inAir && [(here[0] - before[0]) / 4, (here[1] - before[1]) / 4],
+            };
+            if (from && level === ALARM_LINE && from.lit <= now) from.unlit = start + 90;
         }
         leaving.push(...plates.filter(p => !p.host));
         plates = plates.filter(p => p.host);
 
         // An emptied socket sinks once its last plate is clear.
-        for (const i of instances) if (i.gone && !(i.lift.to === 0 && i.lift.start <= now)) {
-            const last = Math.max(now - TIME.clear, ...trips.filter(t => t.from === i && t.p.origin).map(t => t.start));
-            i.lift = { from: lift(i, now), to: 0, start: last + TIME.clear, end: last + TIME.clear + TIME.sink };
+        for (const server of servers) {
+            const sinking = server.lift.to === 0 && server.lift.start <= now;
+            if (!server.gone || sinking) continue;
+            const departures = trips
+                .filter(trip => trip.from === server && trip.p.origin)
+                .map(trip => trip.start);
+            const start = Math.max(now - TIME.clear, ...departures) + TIME.clear;
+            server.lift = { from: lift(server, now), to: 0, start, end: start + TIME.sink };
         }
     }
 
-    // Add one instance where the fewest run. One that is still on its way out after a drop in traffic turns round.
+    // Add one server where the fewest run. One still on its way out after a drop in traffic turns round.
     function add(now, prefer) {
-        const count = z => running().filter(i => zoneOf(i) === z).length;
-        const fewest = Math.min(...ZONES.map(count));
+        const fewest = Math.min(...ZONES.map(zone => runningIn(zone).length));
         for (const zone of [prefer, ...ZONES]) {
-            if (!zone || count(zone) !== fewest) continue;
-            const back = instances.find(i => i.gone === 'scaled' && zoneOf(i) === zone);
-            if (back) { back.gone = false; back.lift = { from: lift(back, now), to: 1, start: now, end: now + TIME.rise }; return back; }
-            const free = Object.keys(SLOTS).filter(s => SLOTS[s].zone === zone && !instances.some(i => i.slot === s));
-            free.sort((a, b) => (a === lastLost) - (b === lastLost) || OPENING.includes(b) - OPENING.includes(a));
+            if (!zone || runningIn(zone).length !== fewest) continue;
+            const back = servers.find(server => server.gone === 'scaled' && zoneOf(server) === zone);
+            if (back) {
+                back.gone = false;
+                back.lift = { from: lift(back, now), to: 1, start: now, end: now + TIME.rise };
+                return back;
+            }
+            const taken = servers.map(server => server.slot);
+            const free = Object.keys(SLOTS).filter(slot => SLOTS[slot].zone === zone && !taken.includes(slot));
+            free.sort((a, b) =>
+                (a === lastLost) - (b === lastLost) || OPENING.includes(b) - OPENING.includes(a));
             if (free.length) return open(free[0], now);
         }
         throw new Error('no free slot');
     }
     function drop() {
-        const count = z => running().filter(i => zoneOf(i) === z).length;
-        const most = Math.max(...ZONES.map(count)), zone = ZONES.find(z => count(z) === most);
-        retire(running().filter(i => zoneOf(i) === zone).at(-1), 'scaled');
+        const most = Math.max(...ZONES.map(zone => runningIn(zone).length));
+        const zone = ZONES.find(name => runningIn(name).length === most);
+        runningIn(zone).at(-1).gone = 'scaled';
     }
 
-    const where = () => `${plural(running().length, 'instance', 'instances')} in ${plural(new Set(running().map(zoneOf)).size, 'zone', 'zones')}`;
+    function where() {
+        const zones = new Set(running().map(zoneOf)).size;
+        return `${plural(running().length, 'server', 'servers')} in ${plural(zones, 'zone', 'zones')}`;
+    }
     const steady = () => [where(), `${plates.length} of ${TRAFFIC[traffic].plates} plates carried`];
 
     const steps = {
         alarm(now) {
-            for (const i of running()) if (stack(i).length > ALARM_LINE) { i.lit = now; i.unlit = Infinity; }
+            for (const server of running()) {
+                if (stack(server).length <= ALARM_LINE) continue;
+                server.lit = now;
+                server.unlit = Infinity;
+            }
             log.push(['Over the alarm line', 'Starting a replacement']);
         },
-        launch(now) { add(now, SLOTS[lastLost].zone).inService = false; },
+        launch(now) {
+            add(now, SLOTS[lastLost].zone).inService = false;
+        },
         join(now) {
-            for (const i of running()) i.inService = true;
+            for (const server of running()) server.inService = true;
             share(now);
             log.push(['Replacement in service', where()]);
         },
     };
 
+    function active(now) {
+        const busy = plates.some(p => p.move.end > now) || servers.some(s => s.lift.end > now || s.gone);
+        return script.length > 0 || leaving.length > 0 || busy;
+    }
     function advance(now) {
-        while (script.length && script[0].at <= now) { const s = script.shift(); steps[s.step](s.at); }
+        while (script.length && script[0].at <= now) {
+            const { step, at } = script.shift();
+            steps[step](at);
+        }
         leaving = leaving.filter(p => p.move.end > now);
-        instances = instances.filter(i => !(i.gone && i.lift.to === 0 && i.lift.end <= now));
+        servers = servers.filter(s => !(s.gone && s.lift.to === 0 && s.lift.end <= now));
         if (!active(now)) failing = false;
     }
-    const active = now => !!(script.length || leaving.length || plates.some(p => p.move.end > now) || instances.some(i => i.lift.end > now || i.gone));
 
-    for (const slot of OPENING.slice(0, TRAFFIC[traffic].instances)) open(slot, -Infinity).lift = { from: 1, to: 1, start: -Infinity, end: -Infinity };
+    for (const slot of OPENING.slice(0, TRAFFIC[traffic].servers)) {
+        open(slot, -Infinity).lift = { from: 1, to: 1, start: -Infinity, end: -Infinity };
+    }
     share(-Infinity);
-    for (const p of plates) { p.origin = null; p.move = still(home(p.host, p.level)); }
+    for (const p of plates) {
+        p.origin = null;
+        p.move = still(home(p.host, p.level));
+    }
     log = [steady()];
 
     return {
-        advance, active,
+        advance,
+        active,
         failing: () => failing,
         get traffic() { return traffic; },
         get log() { return log; },
         nextStep: () => script[0]?.at,
 
-        // Take the oldest running instance out. Ignored until the last failover has come to rest.
+        // Take the oldest running server out. Ignored until the last failover has come to rest.
         terminate(now) {
             advance(now);
             if (failing) return false;
             failing = true;
             const victim = running()[0];
             lastLost = victim.slot;
-            retire(victim, 'terminated');
+            victim.gone = 'terminated';
             share(now);
-            const n = running().length;
-            log = [['1 instance terminated', `${n} ${n === 1 ? 'carries' : 'carry'} all ${plates.length} plates`]];
+            const left = running().length;
+            log = [['1 server out', `${plural(left, 'carries', 'carry')} all ${plates.length} plates`]];
             script = ['alarm', 'launch', 'join'].map(step => ({ step, at: now + TIME[step] }));
             return true;
         },
+
         // Allowed at any moment. A run in progress is folded into the new decision.
         setTraffic(name, now) {
             advance(now);
             if (name === traffic) return;
             traffic = name;
             script = [];
-            for (const i of running()) i.inService = true;
+            for (const server of running()) server.inService = true;
             const newest = ids;
-            while (running().length < TRAFFIC[name].instances) add(now);
-            while (running().length > TRAFFIC[name].instances) drop();
-            // Losing a server and changing traffic in one breath can leave a zone empty while another holds two.
-            const counts = () => ZONES.map(z => running().filter(i => zoneOf(i) === z).length);
-            while (Math.max(...counts()) - Math.min(...counts()) > 1) { drop(); add(now); }
+            while (running().length < TRAFFIC[name].servers) add(now);
+            while (running().length > TRAFFIC[name].servers) drop();
+            // Losing a server and changing traffic in one breath can leave a zone empty while another has two.
+            const counts = () => ZONES.map(zone => runningIn(zone).length);
+            while (Math.max(...counts()) - Math.min(...counts()) > 1) {
+                drop();
+                add(now);
+            }
             share(now, ids > newest ? 120 : 0); // a new socket gets a head start
-            for (const i of instances) if (i.lit <= now && i.unlit === Infinity) i.unlit = now;
+            for (const server of servers) {
+                if (server.lit <= now && server.unlit === Infinity) server.unlit = now;
+            }
             log = [steady()];
         },
 
         // What the picture shows. `rest` skips the travelling: everything stands where it belongs.
         view(now, rest = false) {
             const shown = rest ? plates : [...plates, ...leaving].filter(p => p.origin || p.move.start <= now);
+            const standing = rest ? running() : servers;
             return {
-                plates: shown.map(p => { const [x, y, z, w] = rest ? p.move.to : place(p, now); return { id: p.id, x, y, z, w }; }),
-                sockets: instances.filter(i => !rest || !i.gone).map(i => ({ id: i.id, slot: i.slot, x: SLOTS[i.slot].x, y: SLOTS[i.slot].y, lift: rest ? 1 : lift(i, now), lamp: rest ? +(i.lit <= now && i.unlit > now) : lamp(i, now) })),
+                plates: shown.map(p => {
+                    const [x, y, z, w] = rest ? p.move.to : place(p, now);
+                    return { id: p.id, x, y, z, w };
+                }),
+                sockets: standing.map(server => ({
+                    id: server.id,
+                    slot: server.slot,
+                    x: SLOTS[server.slot].x,
+                    y: SLOTS[server.slot].y,
+                    lift: rest ? 1 : lift(server, now),
+                    lamp: rest ? Number(server.lit <= now && server.unlit > now) : lamp(server, now),
+                })),
             };
         },
-        // For the test: who carries what.
-        ledger: () => ({
-            instances: instances.map(i => ({ slot: i.slot, gone: i.gone, inService: i.inService, levels: stack(i).map(p => p.level) })),
-            plates: plates.map(p => ({ id: p.id, slot: p.host.slot, level: p.level })), leaving: leaving.length,
-        }),
     };
 }
