@@ -332,15 +332,16 @@ html:not(.js) .sim { display: none; }
     .glance { margin-top: 28px !important; }
 }
 
-/* the four facts a recruiter looks for first: a legend printed on the map, not a card */
+/* the facts a recruiter looks for first: a legend printed on the map, not a card */
 .glance { margin-top: clamp(40px, 4.5vw, 56px); display: grid; gap: 0 32px; border-top: 1px solid var(--line-strong); }
 .glance > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .glance dt { font-size: 0.8125rem; color: var(--text-3); margin-bottom: 4px; }
 .glance dd { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--text); text-wrap: balance; }
 .glance dd span { display: block; margin-top: 4px; font-size: 0.8125rem; font-weight: 400; color: var(--text-2); }
 @media (min-width: 560px) { .glance { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 560px) and (max-width: 979px) { .glance > div:last-child { grid-column: 1 / -1; } }
 @media (min-width: 980px) {
-    .glance { grid-template-columns: 1.15fr 1.3fr 1fr 1fr; }
+    .glance { grid-template-columns: 1.1fr 1.25fr 1.15fr 1fr 1.15fr; column-gap: 28px; }
     .glance > div { border-bottom: 0; padding-bottom: 0; }
 }
 
@@ -519,6 +520,11 @@ html:not(.js) .sim { display: none; }
 /* ─── EXPERIENCE ───────────────────────────────────────────────── */
 .role { display: grid; gap: 12px; padding-block: 28px; border-top: 1px solid var(--line); }
 .role-lead { border-top: 0; padding-top: 0; padding-bottom: 48px; }
+/* the role that has not started yet: same row, no detail to show */
+.role-next { border-top: 0; padding-top: 0; padding-bottom: 32px; }
+.role-next + .role-lead { border-top: 1px solid var(--line); padding-top: 32px; }
+.role-next h3 { margin-bottom: 8px; }
+.role-soon { color: var(--text-2); }
 .role-date { font-size: 0.8125rem; color: var(--text-3); }
 .role-org { font-weight: 600; line-height: 1.35; margin-top: 4px; }
 .role-place { font-size: 0.875rem; color: var(--text-3); }

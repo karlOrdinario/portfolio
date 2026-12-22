@@ -133,3 +133,6 @@ html:not(.has-terrain) .spots { display: none; }
                 mask-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
     }
 }
+
+/* ─── the next role: known dates, details to come ──────────────── */
+.next-role { padding-bottom: clamp(32px, 4vw, 48px); margin-bottom: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line-strong); }
