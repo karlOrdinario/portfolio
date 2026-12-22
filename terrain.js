@@ -20,6 +20,14 @@
     const TILT = parseFloat(canvas.dataset.tilt || '50') * Math.PI / 180;
     const RELIEF = parseFloat(canvas.dataset.relief || '0.46');
     const SCENE = canvas.dataset.scene || 'margins';
+    const DROP = parseFloat(canvas.dataset.drop || '0');         // slide the view down so a summit clears the header
+    const QUIET = parseFloat(canvas.dataset.quiet || '0.42');   // how far it fades behind reading text
+    const OUTRO = 'outro' in canvas.dataset;                    // rise again at the end of the page
+    // Labels pinned to the ground: <a data-spot="0.4,0.5"> (x as a share of the half width, y)
+    const spots = [...document.querySelectorAll('[data-spot]')].map(el => {
+        const [x, y] = el.dataset.spot.split(',').map(Number);
+        return { el, x, y, h: 0 };
+    });
     const FOV = 34 * Math.PI / 180;
     const DIST = 1 / Math.tan(FOV / 2);   // at this distance the flat map fills the window exactly
     const LEVELS = 17;
@@ -68,14 +76,14 @@
     // ─── GL program ─────────────────────────────────────────────
     const VS = `#version 300 es
     layout(location=0) in vec4 p;           // x, y, height, slope towards the light
-    uniform float uAspect, uTilt, uYaw, uRelief, uDist;
+    uniform float uAspect, uTilt, uYaw, uRelief, uDist, uDrop;
     out float vH; out float vS; out vec2 vP; out float vDepth;
     void main() {
         float cy = cos(uYaw), sy = sin(uYaw), ct = cos(uTilt), st = sin(uTilt);
         vec3 q = vec3(p.x * cy - p.y * sy, p.x * sy + p.y * cy, p.z * uRelief);
         vec3 v = vec3(q.x, q.y * ct + q.z * st, -q.y * st + q.z * ct - uDist);
         float n = 0.1, f = 14.0;
-        gl_Position = vec4(v.x * uDist / uAspect, v.y * uDist, (v.z * (f + n) + 2.0 * f * n) / (n - f), -v.z);
+        gl_Position = vec4(v.x * uDist / uAspect, v.y * uDist + uDrop * v.z, (v.z * (f + n) + 2.0 * f * n) / (n - f), -v.z);
         vH = p.z; vS = p.w; vP = p.xy; vDepth = -v.z;
     }`;
     const FS = `#version 300 es
@@ -119,7 +127,7 @@
         gl.linkProgram(prog);
         if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
         gl.useProgram(prog);
-        ['uAspect', 'uTilt', 'uYaw', 'uRelief', 'uDist', 'uBg', 'uLow', 'uMid', 'uHigh', 'uShade', 'uAlpha', 'uLevels', 'uPx', 'uShadeAmt']
+        ['uAspect', 'uTilt', 'uYaw', 'uRelief', 'uDist', 'uDrop', 'uBg', 'uLow', 'uMid', 'uHigh', 'uShade', 'uAlpha', 'uLevels', 'uPx', 'uShadeAmt']
             .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
         vbo = gl.createBuffer(); ibo = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
@@ -152,6 +160,7 @@
         gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
         count = idx.length;
+        spots.forEach(p => { p.h = heightAt(p.x * aspect, p.y, aspect); });
     }
 
     // ─── colours come from the stylesheet, so every theme just works ───
@@ -198,17 +207,39 @@
     }
 
     function draw() {
-        const s = reduced.matches ? 0 : smooth(Math.min(1, Math.max(0, window.scrollY / (H * 0.95))));
-        const k = lift * (1 - s);
-        const quiet = 1 - 0.42 * s;          // fainter once it sits behind reading text
+        const y = window.scrollY;
+        let s = smooth(Math.min(1, Math.max(0, y / (H * 0.95))));
+        if (OUTRO) s = Math.min(s, smooth(Math.min(1, Math.max(0, (pageEnd - y) / (H * 0.8)))));
+        const k = lift * (reduced.matches ? 1 : 1 - s);
+        const quiet = 1 - QUIET * s;         // fainter once it sits behind reading text
         gl.uniform2f(U.uAlpha, ink[0] * quiet, ink[1] * quiet);
         gl.uniform1f(U.uShadeAmt, ink[2] * (1 - 0.65 * s));
-        gl.uniform1f(U.uTilt, TILT * k + py * 0.045 * k);
-        gl.uniform1f(U.uYaw, px * 0.07 * k);
+        const tilt = TILT * k + py * 0.045 * k, yaw = px * 0.07 * k;
+        gl.uniform1f(U.uTilt, tilt);
+        gl.uniform1f(U.uDrop, DROP * k);
+        gl.uniform1f(U.uYaw, yaw);
+        placeSpots(tilt, yaw, RELIEF * k, DROP * k, k * (1 - Math.min(1, y / (H * 0.3))));
         gl.uniform1f(U.uRelief, RELIEF * k);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
     }
+
+    // the same projection as the vertex shader, for the labels
+    function placeSpots(tilt, yaw, relief, drop, show) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
+        const alpha = Math.max(0, Math.min(1, (show - 0.72) / 0.28));
+        spots.forEach(p => {
+            const x = p.x * aspect, qx = x * cy - p.y * sy, qy = x * sy + p.y * cy, qz = p.h * relief;
+            const w = -(-qy * st + qz * ct - DIST);
+            const sx = (qx * DIST / aspect / w * 0.5 + 0.5) * W, sY = (0.5 - ((qy * ct + qz * st) * DIST / w - drop) * 0.5) * H;
+            p.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sY.toFixed(1)}px, 0)`;
+            p.el.style.opacity = alpha.toFixed(3);
+            p.el.style.visibility = alpha > 0.02 ? 'visible' : 'hidden';
+        });
+    }
+
+    let pageEnd = Infinity;
+    const measure = () => { pageEnd = document.documentElement.scrollHeight - window.innerHeight; };
 
     function frame(now) {
         raf = 0;
@@ -229,20 +260,21 @@
     try { setup(); } catch (err) { console.warn('Terrain off:', err.message); return; }
     gl.uniform1f(U.uDist, DIST);
     gl.uniform1f(U.uLevels, LEVELS);
-    resize(); readTheme(); draw();
+    measure(); resize(); readTheme(); draw();
     rootEl.classList.add('has-terrain');     // hides the flat SVG version
     if (lift < 1) setTimeout(request, 260);  // let the page settle first
 
-    window.addEventListener('resize', () => { resize(); request(); });
+    window.addEventListener('resize', () => { measure(); resize(); request(); });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); if (OUTRO) request(); }).observe(document.body);
     let wasPast = false;
     window.addEventListener('scroll', () => {
-        const past = window.scrollY > H;     // flat already: nothing left to draw
+        const past = window.scrollY > H && (!OUTRO || window.scrollY < pageEnd - H);   // flat: nothing to draw
         if (past && wasPast) return;
         wasPast = past;
         request();
     }, { passive: true });
     if (finePointer) window.addEventListener('pointermove', e => {
-        if (reduced.matches || window.scrollY > H) return;
+        if (reduced.matches || (window.scrollY > H && (!OUTRO || window.scrollY < pageEnd - H))) return;
         tx = (e.clientX / W) * 2 - 1; ty = (e.clientY / H) * 2 - 1;
         request();
     }, { passive: true });
