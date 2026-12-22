@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1113'/%3E%3Ctext x='8' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%23EEF0F1'%3EKO%3C/text%3E%3Ccircle cx='54' cy='40' r='4' fill='%2334D399'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111B18'/%3E%3Ctext x='8' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%23EDE8DB'%3EKO%3C/text%3E%3Ccircle cx='54' cy='40' r='4' fill='%2386C5A4'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://karlordinario.vercel.app/" />
     <meta name="theme-color" content="#F5F3EC" />
 
@@ -63,11 +63,10 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ═══ BACKDROP: colour wash, contour lines (light), speckle (dark), grain ═══ -->
+<!-- ═══ BACKDROP: the contour map (3D, with a flat SVG fallback) and paper grain ═══ -->
 <div class="backdrop" aria-hidden="true">
-    <div class="backdrop-wash"></div>
+    <canvas class="backdrop-terrain" id="terrain" data-tilt="54" data-relief="0.56"></canvas>
     <svg class="backdrop-contours" id="contours" preserveAspectRatio="none"></svg>
-    <div class="backdrop-speckle"></div>
     <div class="backdrop-grain"></div>
 </div>
 
@@ -133,9 +132,7 @@
 <section class="hero" id="top">
     <div class="wrap hero-grid">
         <div class="hero-copy">
-            <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span id="heroGreeting">Open to strategy, analyst, and finance roles. Graduating February 2027.</span></p>
             <h1 class="hero-name">Karl Andrei<br />Ordinario</h1>
-            <span class="name-rule" aria-hidden="true"></span>
             <p class="hero-lead">Data analyst and software engineer. I work on commercial analytics, quantitative finance and the software underneath them.</p>
             <p class="hero-desc">
                 At Nestlé Philippines I built a national pricing business case and presented it to seven sales and
@@ -146,13 +143,14 @@
                 <a href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline">Open resume<span class="sr-only"> (opens in a new tab)</span></a>
                 <a href="mailto:karlandreiordinario@gmail.com" class="btn btn-text">Email me</a>
             </div>
+            <p class="hero-status">Open to strategy, analyst and finance roles. Graduating February 2027.</p>
         </div>
 
-        <figure class="sim glass" aria-labelledby="simTitle">
+        <figure class="sim sheet" aria-labelledby="simTitle">
             <div class="sim-head">
                 <div class="sim-heading">
                     <h2 class="sim-title" id="simTitle">Pricing a call option by simulation</h2>
-                    <p class="sim-sub">A live demo of what my finance engine does</p>
+                    <p class="sim-sub">What my finance engine does, running in your browser</p>
                 </div>
                 <button type="button" class="btn btn-outline btn-small" id="simRerun">Run again</button>
             </div>
@@ -166,14 +164,14 @@
             </dl>
             <p class="sim-verdict" id="simVerdict">Simulating…</p>
             <figcaption>
-                Your browser just simulated 2,000 price paths for a one-year call option and checked the answer against
-                the exact formula. My <a href="#mcquant">mcquant</a> engine runs this check on every price it produces.
+                2,000 simulated price paths for a one-year call option, checked against the exact formula.
+                My <a href="#mcquant">mcquant</a> engine runs this check on every price it produces.
             </figcaption>
         </figure>
     </div>
 
     <div class="wrap">
-        <dl class="glance glass">
+        <dl class="glance">
             <div><dt>Education</dt><dd>BS Computer Science, De La Salle University<span>Dean's List awardee</span></dd></div>
             <div><dt>Experience</dt><dd>Shopper Insights Analytics Intern, Nestlé Philippines<span>April to August 2026</span></dd></div>
             <div><dt>Certification</dt><dd>AWS Certified Cloud Practitioner<span>2026</span></dd></div>
@@ -290,17 +288,17 @@
     <div class="wrap">
         <header class="section-head section-head-wide">
             <h2>Work</h2>
-            <p>Four projects I'd walk you through first, then everything else.</p>
+            <p>The four projects I'd walk you through first, then the rest.</p>
         </header>
 
         <!-- Featured: stacked cards on desktop, a swipe carousel on phones -->
         <div class="carousel carousel-featured" data-carousel>
             <div class="carousel-track" role="region" aria-label="Featured projects">
 
-                <article class="card fcard glass" id="mcquant" data-slide>
+                <article class="fcard fcard-wide fcard-lead sheet" id="mcquant" data-slide>
                     <div class="fcard-text">
-                        <p class="card-meta"><span class="tag">Quantitative finance</span><span>Personal project, 2026</span></p>
                         <h3>mcquant: a Monte Carlo engine that checks its own answers</h3>
+                        <p class="card-meta"><span>Quantitative finance</span><span>Personal project, 2026</span></p>
                         <p class="card-summary">A Python library that prices options, measures portfolio risk and values companies by simulation. Every simulated price must land within four standard errors of an independent exact answer.</p>
                         <dl class="stats">
                             <div><dt>variance reduction on an Asian call option</dt><dd>33,700×</dd></div>
@@ -309,7 +307,7 @@
                         </dl>
                         <p class="card-extra">Includes a full valuation of Monde Nissin (PSE: MONDE) from public filings: DCF, a 50,000-run Monte Carlo DCF, trading comps and a live Excel model.</p>
                         <p class="stack">Python, NumPy, SciPy, pandas, Streamlit, pytest, Hypothesis, GitHub Actions</p>
-                        <a class="link-ext" href="https://github.com/karlOrdinario/mcquant" target="_blank" rel="noopener">View mcquant on GitHub<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                        <a class="link-ext" href="https://github.com/karlOrdinario/mcquant" target="_blank" rel="noopener">View mcquant on GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
                     </div>
                     <details class="evidence-wrap" open>
                         <summary>Show the valuation chart</summary>
@@ -349,10 +347,10 @@
                     </details>
                 </article>
 
-                <article class="card fcard glass" data-slide>
+                <article class="fcard sheet" data-slide>
                     <div class="fcard-text">
-                        <p class="card-meta"><span class="tag">Quantitative finance</span><span>Personal project, 2026</span></p>
                         <h3>Regime-switching portfolio model</h3>
+                        <p class="card-meta"><span>Quantitative finance</span><span>Personal project, 2026</span></p>
                         <p class="card-summary">A Hidden Markov Model reads calm and turbulent markets from price data, and the portfolio switches between a maximum-Sharpe allocation and a minimum-volatility one that caps equity at 30%.</p>
                         <dl class="stats">
                             <div><dt>years of market data</dt><dd>16</dd></div>
@@ -361,7 +359,7 @@
                         </dl>
                         <p class="card-extra">Features are lagged a day to avoid look-ahead bias, and the model is retrained every month on an expanding window.</p>
                         <p class="stack">Python, hmmlearn, PyPortfolioOpt, scikit-learn, pandas, Yahoo Finance data</p>
-                        <a class="link-ext" href="https://github.com/karlOrdinario/Portfolio-Optimizer" target="_blank" rel="noopener">View the optimizer on GitHub<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                        <a class="link-ext" href="https://github.com/karlOrdinario/Portfolio-Optimizer" target="_blank" rel="noopener">View the optimizer on GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
                     </div>
                     <details class="evidence-wrap" open>
                         <summary>Show the backtest results</summary>
@@ -382,10 +380,10 @@
                     </details>
                 </article>
 
-                <article class="card fcard glass" data-slide>
+                <article class="fcard sheet" data-slide>
                     <div class="fcard-text">
-                        <p class="card-meta"><span class="tag">Automation</span><span>Built on my own initiative at Nestlé Philippines, 2026</span></p>
                         <h3>Online Availability Checker</h3>
+                        <p class="card-meta"><span>Automation</span><span>Built on my own initiative at Nestlé Philippines, 2026</span></p>
                         <p class="card-summary">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
                         <dl class="stats">
                             <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
@@ -416,10 +414,10 @@
                     </details>
                 </article>
 
-                <article class="card fcard glass" data-slide>
+                <article class="fcard fcard-wide sheet" data-slide>
                     <div class="fcard-text">
-                        <p class="card-meta"><span class="tag">AI</span><span>Undergraduate thesis, defended, team of four</span></p>
                         <h3>PhilLexBot: a chatbot for Philippine legal contracts</h3>
+                        <p class="card-meta"><span>AI</span><span>Undergraduate thesis, defended, team of four</span></p>
                         <p class="card-summary">Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
                         <dl class="stats">
                             <div><dt>retrieval precision, evaluated with RAGAS</dt><dd>0.81</dd></div>
@@ -464,99 +462,79 @@
             </div>
             <p class="sr-only" id="filterStatus" role="status"></p>
 
-            <div class="carousel carousel-more" data-carousel>
-                <div class="carousel-track" role="region" aria-label="More projects">
-                    <article class="card pcard glass-solid" data-cat="cloud" data-slide>
-                        <p class="card-meta"><span class="tag">Cloud &amp; web</span></p>
-                        <h4>Neon Pulse: highly available AWS architecture</h4>
-                        <p class="pcard-desc">The brief asked for a single web server. I deployed two to four across three Availability Zones behind a load balancer, scaled by CloudWatch alarms, then terminated a live instance to confirm the site kept serving.</p>
-                        <p class="pcard-win">Final project, perfect score</p>
-                        <p class="stack">AWS VPC, EC2, ALB, Auto Scaling, CloudWatch</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="cloud" data-slide>
-                        <p class="card-meta"><span class="tag">Cloud &amp; web</span></p>
-                        <h4>Smart Inventory &amp; Financial Audit System</h4>
-                        <p class="pcard-desc">A supply-chain app that sells perishable stock first-expired, first-out, with a live dashboard and Excel audit exports.</p>
-                        <p class="pcard-win">Stock movements and audit logs are written in one transaction, so they can't drift apart</p>
-                        <p class="stack">Java, Spring Boot, MySQL, Chart.js, SheetJS</p>
-                        <a class="link-ext" href="https://github.com/karlOrdinario/InventorySystem" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span><span class="sr-only">: Smart Inventory &amp; Financial Audit System (opens in a new tab)</span></a>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="cloud" data-slide>
-                        <p class="card-meta"><span class="tag">Cloud &amp; web</span></p>
-                        <h4>Condo Review Platform</h4>
-                        <p class="pcard-desc">A site for reviewing condominiums, with accounts, search filters and ratings.</p>
-                        <p class="pcard-win">34% faster page loads after query optimization</p>
-                        <p class="stack">Express.js, MongoDB, JavaScript, Vercel</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="cloud" data-slide>
-                        <p class="card-meta"><span class="tag">Cloud &amp; web</span></p>
-                        <h4>E-Commerce Cookie Store</h4>
-                        <p class="pcard-desc">An online store with ordering, order tracking and online payments.</p>
-                        <p class="stack">Next.js, Medusa.js, MongoDB</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="data" data-slide>
-                        <p class="card-meta"><span class="tag">Data &amp; AI</span></p>
-                        <h4>Steam Platform Analytics Dashboard</h4>
-                        <p class="pcard-desc">A web app for exploring gaming habits on Steam: games played, hours logged and platform use, sliced with OLAP operations.</p>
-                        <p class="pcard-win">About 40% faster data exploration</p>
-                        <p class="stack">SQL, Supabase, JavaScript, HTML/CSS</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="data" data-slide>
-                        <p class="card-meta"><span class="tag">Data &amp; AI</span></p>
-                        <h4>Household Income Classification</h4>
-                        <p class="pcard-desc">Compared k-nearest neighbors, logistic regression and Naive Bayes on accuracy, precision and recall.</p>
-                        <p class="pcard-win">KNN came out best at 84% accuracy</p>
-                        <p class="stack">Python, scikit-learn, pandas</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="data" data-slide>
-                        <p class="card-meta"><span class="tag">Data &amp; AI</span></p>
-                        <h4>The Watchmen: enlistment monitor</h4>
-                        <p class="pcard-desc">A Discord bot that watches DLSU course availability and alerts students the moment a slot opens.</p>
-                        <p class="stack">Python, Discord API</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="data" data-slide>
-                        <p class="card-meta"><span class="tag">Data &amp; AI</span></p>
-                        <h4>Personal AI automations</h4>
-                        <p class="pcard-desc">Claude scans Philippine FMCG market developments for me and keeps a Notion tracker of internship and graduate roles up to date.</p>
-                        <p class="stack">Claude, Notion</p>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="course" data-slide>
-                        <p class="card-meta"><span class="tag">Coursework &amp; design</span></p>
-                        <h4>Java Vending Machine</h4>
-                        <p class="pcard-desc">A desktop vending machine simulator with sound, a maintenance mode and a record of every transaction.</p>
-                        <p class="stack">Java, Swing, MVC</p>
-                        <a class="link-ext" href="https://github.com/karlOrdinario/vending-machine-simulator" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span><span class="sr-only">: Java Vending Machine (opens in a new tab)</span></a>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="course" data-slide>
-                        <p class="card-meta"><span class="tag">Coursework &amp; design</span></p>
-                        <h4>Messenger Simulator</h4>
-                        <p class="pcard-desc">A terminal messaging app: accounts with password recovery, private and group messages, announcements and an admin module.</p>
-                        <p class="pcard-win">About 1,700 lines of C</p>
-                        <p class="stack">C</p>
-                        <a class="link-ext" href="https://github.com/karlOrdinario/messenger-simulator" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span><span class="sr-only">: Messenger Simulator (opens in a new tab)</span></a>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="course" data-slide>
-                        <p class="card-meta"><span class="tag">Coursework &amp; design</span></p>
-                        <h4>Terminal Alien Shooter</h4>
-                        <p class="pcard-desc">My first C project: a turn-based shooter where DLSU defends its border from three rival schools. Random spawns, and 100 points to win.</p>
-                        <p class="stack">C</p>
-                        <a class="link-ext" href="https://github.com/karlOrdinario/alien-shooter-game" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span><span class="sr-only">: Terminal Alien Shooter (opens in a new tab)</span></a>
-                    </article>
-                    <article class="card pcard glass-solid" data-cat="course" data-slide>
-                        <p class="card-meta"><span class="tag">Coursework &amp; design</span></p>
-                        <h4>Health Card Mobile Interface</h4>
-                        <p class="pcard-desc">A freelance mobile app prototype that links a physical medical card to a patient's digital history.</p>
-                        <p class="pcard-win">Approved by the client</p>
-                        <p class="stack">Figma</p>
-                        <a class="link-ext" href="https://www.figma.com/proto/MvYYHXB99CEejUsWrHV52h/Kapwakard-Draft?node-id=77-211&p=f&t=vPYhg0sK23iMa078-1&scaling=scale-down&content-scaling=fixed&page-id=77%3A137&starting-point-node-id=77%3A211&show-proto-sidebar=1" target="_blank" rel="noopener">Prototype<span aria-hidden="true">↗</span><span class="sr-only">: Health Card Mobile Interface (opens in a new tab)</span></a>
-                    </article>
-                </div>
-                <div class="carousel-nav">
-                    <button type="button" class="icon-btn carousel-btn" data-prev aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-                    <span class="carousel-dots" data-dots aria-hidden="true"></span>
-                    <span class="carousel-count num" data-count aria-live="polite"></span>
-                    <button type="button" class="icon-btn carousel-btn" data-next aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-                </div>
+            <div class="index">
+                    <article class="pcard" data-cat="cloud">
+                    <div><h4>Neon Pulse: highly available AWS architecture</h4>
+                        <p class="pcard-win">Final project, perfect score</p></div>
+                    <p class="pcard-desc">The brief asked for a single web server. I deployed two to four across three Availability Zones behind a load balancer, scaled by CloudWatch alarms, then terminated a live instance to confirm the site kept serving.</p>
+                    <div class="pcard-foot"><p class="stack">AWS VPC, EC2, ALB, Auto Scaling, CloudWatch</p></div>
+                </article>
+                    <article class="pcard" data-cat="cloud">
+                    <div><h4>Smart Inventory &amp; Financial Audit System</h4>
+                        <p class="pcard-win">Stock movements and audit logs are written in one transaction, so they can't drift apart</p></div>
+                    <p class="pcard-desc">A supply-chain app that sells perishable stock first-expired, first-out, with a live dashboard and Excel audit exports.</p>
+                    <div class="pcard-foot"><p class="stack">Java, Spring Boot, MySQL, Chart.js, SheetJS</p>
+                        <a class="link-ext" href="https://github.com/karlOrdinario/InventorySystem" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Smart Inventory &amp; Financial Audit System (opens in a new tab)</span></a></div>
+                </article>
+                    <article class="pcard" data-cat="cloud">
+                    <div><h4>Condo Review Platform</h4>
+                        <p class="pcard-win">34% faster page loads after query optimization</p></div>
+                    <p class="pcard-desc">A site for reviewing condominiums, with accounts, search filters and ratings.</p>
+                    <div class="pcard-foot"><p class="stack">Express.js, MongoDB, JavaScript, Vercel</p></div>
+                </article>
+                    <article class="pcard" data-cat="cloud">
+                    <div><h4>E-Commerce Cookie Store</h4></div>
+                    <p class="pcard-desc">An online store with ordering, order tracking and online payments.</p>
+                    <div class="pcard-foot"><p class="stack">Next.js, Medusa.js, MongoDB</p></div>
+                </article>
+                    <article class="pcard" data-cat="data">
+                    <div><h4>Steam Platform Analytics Dashboard</h4>
+                        <p class="pcard-win">About 40% faster data exploration</p></div>
+                    <p class="pcard-desc">A web app for exploring gaming habits on Steam: games played, hours logged and platform use, sliced with OLAP operations.</p>
+                    <div class="pcard-foot"><p class="stack">SQL, Supabase, JavaScript, HTML/CSS</p></div>
+                </article>
+                    <article class="pcard" data-cat="data">
+                    <div><h4>Household Income Classification</h4>
+                        <p class="pcard-win">KNN came out best at 84% accuracy</p></div>
+                    <p class="pcard-desc">Compared k-nearest neighbors, logistic regression and Naive Bayes on accuracy, precision and recall.</p>
+                    <div class="pcard-foot"><p class="stack">Python, scikit-learn, pandas</p></div>
+                </article>
+                    <article class="pcard" data-cat="data">
+                    <div><h4>The Watchmen: enlistment monitor</h4></div>
+                    <p class="pcard-desc">A Discord bot that watches DLSU course availability and alerts students the moment a slot opens.</p>
+                    <div class="pcard-foot"><p class="stack">Python, Discord API</p></div>
+                </article>
+                    <article class="pcard" data-cat="data">
+                    <div><h4>Personal AI automations</h4></div>
+                    <p class="pcard-desc">Claude scans Philippine FMCG market developments for me and keeps a Notion tracker of internship and graduate roles up to date.</p>
+                    <div class="pcard-foot"><p class="stack">Claude, Notion</p></div>
+                </article>
+                    <article class="pcard" data-cat="course">
+                    <div><h4>Java Vending Machine</h4></div>
+                    <p class="pcard-desc">A desktop vending machine simulator with sound, a maintenance mode and a record of every transaction.</p>
+                    <div class="pcard-foot"><p class="stack">Java, Swing, MVC</p>
+                        <a class="link-ext" href="https://github.com/karlOrdinario/vending-machine-simulator" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Java Vending Machine (opens in a new tab)</span></a></div>
+                </article>
+                    <article class="pcard" data-cat="course">
+                    <div><h4>Messenger Simulator</h4>
+                        <p class="pcard-win">About 1,700 lines of C</p></div>
+                    <p class="pcard-desc">A terminal messaging app: accounts with password recovery, private and group messages, announcements and an admin module.</p>
+                    <div class="pcard-foot"><p class="stack">C</p>
+                        <a class="link-ext" href="https://github.com/karlOrdinario/messenger-simulator" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Messenger Simulator (opens in a new tab)</span></a></div>
+                </article>
+                    <article class="pcard" data-cat="course">
+                    <div><h4>Terminal Alien Shooter</h4></div>
+                    <p class="pcard-desc">My first C project: a turn-based shooter where DLSU defends its border from three rival schools. Random spawns, and 100 points to win.</p>
+                    <div class="pcard-foot"><p class="stack">C</p>
+                        <a class="link-ext" href="https://github.com/karlOrdinario/alien-shooter-game" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Terminal Alien Shooter (opens in a new tab)</span></a></div>
+                </article>
+                    <article class="pcard" data-cat="course">
+                    <div><h4>Health Card Mobile Interface</h4>
+                        <p class="pcard-win">Approved by the client</p></div>
+                    <p class="pcard-desc">A freelance mobile app prototype that links a physical medical card to a patient's digital history.</p>
+                    <div class="pcard-foot"><p class="stack">Figma</p>
+                        <a class="link-ext" href="https://www.figma.com/proto/MvYYHXB99CEejUsWrHV52h/Kapwakard-Draft?node-id=77-211&p=f&t=vPYhg0sK23iMa078-1&scaling=scale-down&content-scaling=fixed&page-id=77%3A137&starting-point-node-id=77%3A211&show-proto-sidebar=1" target="_blank" rel="noopener">Prototype<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Health Card Mobile Interface (opens in a new tab)</span></a></div>
+                </article>
             </div>
         </div>
     </div>
@@ -573,44 +551,44 @@
             <dl class="skills">
                 <div>
                     <dt>Analytics</dt>
-                    <dd><ul class="chips"><li>Power BI (DAX, Power Query)</li><li>Advanced Excel</li><li>PowerPoint</li><li>SQL</li><li>pricing and scenario analysis</li><li>market and competitor analysis</li><li>statistical and time-series analysis</li><li>market research synthesis (Nielsen, Kantar, PSA)</li></ul></dd>
+                    <dd><ul class="inline-list"><li>Power BI (DAX, Power Query)</li><li>Advanced Excel</li><li>PowerPoint</li><li>SQL</li><li>pricing and scenario analysis</li><li>market and competitor analysis</li><li>statistical and time-series analysis</li><li>market research synthesis (Nielsen, Kantar, PSA)</li></ul></dd>
                 </div>
                 <div>
                     <dt>Programming</dt>
-                    <dd><ul class="chips"><li>Python (pandas, NumPy, scikit-learn, Playwright, openpyxl)</li><li>SQL</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Go</li><li>C</li><li>C++</li><li>HTML/CSS</li></ul></dd>
+                    <dd><ul class="inline-list"><li>Python (pandas, NumPy, scikit-learn, Playwright, openpyxl)</li><li>SQL</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Go</li><li>C</li><li>C++</li><li>HTML/CSS</li></ul></dd>
                 </div>
                 <div>
                     <dt>Quantitative finance</dt>
-                    <dd><ul class="chips"><li>Monte Carlo simulation</li><li>derivatives pricing</li><li>VaR and CVaR</li><li>DCF valuation and financial modeling</li><li>portfolio construction and backtesting</li><li>SciPy</li><li>hmmlearn</li><li>PyPortfolioOpt</li><li>Streamlit</li></ul></dd>
+                    <dd><ul class="inline-list"><li>Monte Carlo simulation</li><li>derivatives pricing</li><li>VaR and CVaR</li><li>DCF valuation and financial modeling</li><li>portfolio construction and backtesting</li><li>SciPy</li><li>hmmlearn</li><li>PyPortfolioOpt</li><li>Streamlit</li></ul></dd>
                 </div>
                 <div>
                     <dt>AI and LLMs</dt>
-                    <dd><ul class="chips"><li>Retrieval-augmented generation</li><li>Gemini API</li><li>LangChain</li><li>Qdrant</li><li>RAGAS evaluation</li><li>Microsoft Presidio</li><li>Claude Code</li><li>prompt engineering</li></ul></dd>
+                    <dd><ul class="inline-list"><li>Retrieval-augmented generation</li><li>Gemini API</li><li>LangChain</li><li>Qdrant</li><li>RAGAS evaluation</li><li>Microsoft Presidio</li><li>Claude Code</li><li>prompt engineering</li></ul></dd>
                 </div>
                 <div>
                     <dt>Cloud and data</dt>
-                    <dd><ul class="chips"><li>AWS (VPC, EC2, Application Load Balancer, Auto Scaling, CloudWatch, S3, RDS, Lambda, DynamoDB)</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li>relational schema design</li><li>dimensional modeling</li><li>OLAP</li></ul></dd>
+                    <dd><ul class="inline-list"><li>AWS (VPC, EC2, Application Load Balancer, Auto Scaling, CloudWatch, S3, RDS, Lambda, DynamoDB)</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li>relational schema design</li><li>dimensional modeling</li><li>OLAP</li></ul></dd>
                 </div>
                 <div>
                     <dt>Software</dt>
-                    <dd><ul class="chips"><li>Spring Boot</li><li>React</li><li>Next.js</li><li>Express.js</li><li>Git and GitHub</li><li>GitHub Actions</li><li>pytest</li><li>Chart.js</li><li>Figma</li><li>Vercel</li></ul></dd>
+                    <dd><ul class="inline-list"><li>Spring Boot</li><li>React</li><li>Next.js</li><li>Express.js</li><li>Git and GitHub</li><li>GitHub Actions</li><li>pytest</li><li>Chart.js</li><li>Figma</li><li>Vercel</li></ul></dd>
                 </div>
                 <div>
                     <dt>Languages</dt>
-                    <dd><ul class="chips"><li>English (full professional proficiency)</li><li>Filipino (native)</li></ul></dd>
+                    <dd><ul class="inline-list"><li>English (full professional proficiency)</li><li>Filipino (native)</li></ul></dd>
                 </div>
             </dl>
 
             <h3 class="subhead">Soft skills</h3>
             <dl class="soft">
-                <div class="glass-solid"><dt>Case structuring</dt><dd>A month of structured case practice with CaseCoach: breaking a business problem into parts and landing on a recommendation.</dd></div>
-                <div class="glass-solid"><dt>Problem solving</dt><dd>Built a national pricing business case at Nestlé and traced where consumers were trading down.</dd></div>
-                <div class="glass-solid"><dt>Presentation</dt><dd>Presented to 7 sales and brand teams and defended recommendations under questioning.</dd></div>
-                <div class="glass-solid"><dt>Negotiation</dt><dd>Pitched 50+ companies and closed ₱300,000+ in sponsorships, negotiating the terms of each.</dd></div>
-                <div class="glass-solid"><dt>Leadership</dt><dd>Chief of Staff of the University Student Government, and manager and director roles in two more organizations.</dd></div>
-                <div class="glass-solid"><dt>Communication</dt><dd>Wrote 30 to 40 page market research reports and a 26-page handover manual.</dd></div>
-                <div class="glass-solid"><dt>Relationship building</dt><dd>Built a partnership pipeline of 500+ organizations and trained my successors.</dd></div>
-                <div class="glass-solid"><dt>Stakeholder management</dt><dd>Worked with sales teams, brand managers and department leadership, and escalated data errors to vendors until they reissued corrected figures.</dd></div>
+                <div><dt>Case structuring</dt><dd>A month of structured case practice with CaseCoach: breaking a business problem into parts and landing on a recommendation.</dd></div>
+                <div><dt>Problem solving</dt><dd>Built a national pricing business case at Nestlé and traced where consumers were trading down.</dd></div>
+                <div><dt>Presentation</dt><dd>Presented to 7 sales and brand teams and defended recommendations under questioning.</dd></div>
+                <div><dt>Negotiation</dt><dd>Pitched 50+ companies and closed ₱300,000+ in sponsorships, negotiating the terms of each.</dd></div>
+                <div><dt>Leadership</dt><dd>Chief of Staff of the University Student Government, and manager and director roles in two more organizations.</dd></div>
+                <div><dt>Communication</dt><dd>Wrote 30 to 40 page market research reports and a 26-page handover manual.</dd></div>
+                <div><dt>Relationship building</dt><dd>Built a partnership pipeline of 500+ organizations and trained my successors.</dd></div>
+                <div><dt>Stakeholder management</dt><dd>Worked with sales teams, brand managers and department leadership, and escalated data errors to vendors until they reissued corrected figures.</dd></div>
             </dl>
         </div>
     </div>
@@ -632,7 +610,7 @@
                 <p>
                     Most of what I do sits between a business question and the data that can answer it. At Nestlé that meant
                     pricing, category mix and syndicated market data. On my own it has meant options, portfolios and company
-                    valuation. In both cases I care about the same thing: owning the outcome, not just the analysis or the code.
+                    valuation. In both I want to own the outcome as well as the analysis.
                 </p>
                 <p>
                     Outside of that I've spent four years in student organizations, mostly doing partnerships: pitching
@@ -640,7 +618,7 @@
                 </p>
             </div>
 
-            <dl class="facts glass">
+            <dl class="facts">
                 <div><dt>Degree</dt><dd>BS Computer Science, Major in Software Technology</dd></div>
                 <div><dt>University</dt><dd>De La Salle University, Manila</dd></div>
                 <div><dt>Graduating</dt><dd>February 2027</dd></div>
@@ -662,17 +640,16 @@
         </header>
 
         <div class="section-body">
-            <p class="contact-lead">Have a role or a project in mind? I'd like to hear about it.</p>
+            <p class="contact-lead">I'm available full-time from February 2027.</p>
             <p class="contact-sub">
-                I graduate in February 2027 and I'm looking for analyst and engineering roles in strategy and analytics,
-                finance and markets, and cloud and software. I'm open to full-time offers for 2027, and to internships and
-                project work before then.
+                I'm looking for analyst and engineering roles in strategy and analytics, finance and markets, and cloud
+                and software. Before then I can take on internships and project work.
             </p>
             <a href="mailto:karlandreiordinario@gmail.com" class="contact-email">karlandreiordinario@gmail.com</a>
             <ul class="contact-links">
-                <li><a class="link-ext" href="https://www.linkedin.com/in/karlordinario/" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a class="link-ext" href="https://github.com/karlOrdinario" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a class="link-ext" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener">Resume<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a class="link-ext" href="https://www.linkedin.com/in/karlordinario/" target="_blank" rel="noopener">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a class="link-ext" href="https://github.com/karlOrdinario" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a class="link-ext" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener">Resume<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
         </div>
     </div>
@@ -684,7 +661,7 @@
     <div class="wrap footer-inner">
         <p class="footer-logo">KO<span class="logo-dot">.</span></p>
         <p>© <span id="footer-year">2026</span> Karl Andrei Ordinario. Makati, Philippines.</p>
-        <p>Built with plain HTML, CSS and JavaScript <button type="button" class="footer-egg" id="footerEgg" aria-label="Take a break" title="?">☕</button></p>
+        <p>Built with plain HTML, CSS and JavaScript <button type="button" class="footer-egg" id="footerEgg" aria-label="Take a break" title="?"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9ZM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2.5M13 3v2.5"/></svg></button></p>
     </div>
 </footer>
 
@@ -695,22 +672,21 @@
 
 <div id="terminal" class="terminal-hidden" role="dialog" aria-label="Portfolio terminal" inert>
     <div class="terminal-header">
-        <button type="button" class="term-dot red" id="terminalClose" aria-label="Close terminal"></button>
-        <span class="term-dot yellow" aria-hidden="true"></span>
-        <span class="term-dot green" aria-hidden="true"></span>
         <span class="title">ko@portfolio ~</span>
+        <button type="button" class="term-close" id="terminalClose" aria-label="Close terminal"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
     </div>
     <div class="terminal-body" id="term-body">
-        <p>Welcome to <span class="term-hl">KO.</span> portfolio terminal v3.0</p>
+        <p>Welcome to <span class="term-hl">KO.</span> portfolio terminal v4.0</p>
         <p>Type <span class="term-white">'help'</span> to see available commands. There are secrets.</p>
         <div id="term-output" role="log" aria-live="polite"></div>
         <div class="term-input-line">
             <label class="prompt" for="term-input">ko@portfolio:~$</label>
-            <input type="text" id="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="type a command..." />
+            <input type="text" id="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="type a command" />
         </div>
     </div>
 </div>
 
+<script src="terrain.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// KO. portfolio v3 — theme, navigation, live simulation & easter eggs
+// KO. portfolio v4 — theme, navigation, live simulation & easter eggs
 // ═══════════════════════════════════════════════════════════════
 
 const root = document.documentElement;
@@ -7,17 +7,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 // ─── FOOTER YEAR ────────────────────────────────────────────────
 document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-// ─── TIME-OF-DAY GREETING (subtle) ──────────────────────────────
-(function greeting() {
-    const h = new Date().getHours();
-    const el = document.getElementById('heroGreeting');
-    const base = el.textContent;
-    const day = h < 5 ? 'Burning the midnight oil? Same.' :
-                h < 12 ? 'Good morning.' :
-                h < 18 ? 'Good afternoon.' : 'Good evening.';
-    el.textContent = `${day} ${base}`;
-})();
 
 // ─── THEME ──────────────────────────────────────────────────────
 // Default: light from 06:00 to 18:00 by the visitor's clock, dark otherwise.
@@ -32,7 +21,7 @@ try { themeChosenByVisitor = ['light', 'dark'].includes(sessionStorage.getItem('
 function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'dark' ? '#0F1113' : '#F5F3EC');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'dark' ? '#111B18' : '#F5F3EC');
 }
 applyTheme(currentTheme());
 
@@ -56,7 +45,7 @@ function switchTheme(next) {
     transition.ready.then(() => {
         root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+            { duration: 700, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', pseudoElement: '::view-transition-new(root)' }
         );
     }).catch(() => {});
 }
@@ -71,12 +60,12 @@ themeToggle.addEventListener('click', () => {
 // If the page stays open across sunrise or sunset, follow the clock (unless the visitor chose).
 setInterval(() => { if (!themeChosenByVisitor && !document.hidden) switchTheme(themeByClock()); }, 60000);
 
-// ─── BACKDROP · TERRAIN CONTOURS ────────────────────────────────
-// Drawn once per width. Rings are coloured by height: green at the foot,
-// through teal, to blue at the summit — the same sweep as the accent gradient.
+// ─── BACKDROP · FLAT CONTOURS (FALLBACK) ────────────────────────
+// Only drawn when terrain.js could not start (no WebGL2). Colour is height:
+// green at the foot, through teal, to blue at the summit.
 (function contours() {
     const svg = document.getElementById('contours');
-    if (!svg) return;
+    if (!svg || root.classList.contains('has-terrain')) return;
     const NS = 'http://www.w3.org/2000/svg';
     let drawnWidth = 0;
 
@@ -228,7 +217,6 @@ const carousels = [...document.querySelectorAll('[data-carousel]')].map(el => {
     const buttons = document.querySelectorAll('.chip-btn[data-filter]');
     const cards = document.querySelectorAll('.pcard[data-cat]');
     const status = document.getElementById('filterStatus');
-    const moreCarousel = carousels.find(c => c.el.classList.contains('carousel-more'));
 
     buttons.forEach(btn => btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
@@ -240,7 +228,6 @@ const carousels = [...document.querySelectorAll('[data-carousel]')].map(el => {
             if (match) shown++;
         });
         status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}: ${btn.textContent.trim()}.`;
-        if (moreCarousel) moreCarousel.reset();
     }));
 })();
 
@@ -308,6 +295,8 @@ const sim = (function heroSim() {
             p5[j] = at(0.05); p50[j] = at(0.5); p95[j] = at(0.95);
             if (j === cols - 1) { lo = at(0.01); hi = at(0.99); }
         }
+        // the vertical range must hold every path that gets drawn, so none is cut off
+        for (let k = 0; k < DRAWN * cols; k++) { if (paths[k] < lo) lo = paths[k]; if (paths[k] > hi) hi = paths[k]; }
         return { paths, cols, p5, p50, p95, lo, hi, mean, se };
     }
 
@@ -360,7 +349,7 @@ const sim = (function heroSim() {
         }
 
         // median
-        ctx.globalAlpha = 1; ctx.strokeStyle = accent; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+        ctx.globalAlpha = 1; ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.lineJoin = 'round';
         ctx.beginPath();
         ctx.moveTo(x(0), y(p50[0]));
         for (let j = 1; j <= last; j++) ctx.lineTo(x(j), y(p50[j]));
@@ -457,7 +446,7 @@ function rainEmoji(emojis, count = 34) {
 function confettiBurst(count = 80) {
     if (prefersReducedMotion) return;
     const layer = document.getElementById('confettiLayer');
-    const colors = ['#34D399', '#FFFFFF', '#60A5FA', '#0E7490', '#D31145'];
+    const colors = ['#047857', '#86C5A4', '#EDE8DB', '#0E7490', '#D31145'];
     for (let i = 0; i < count; i++) {
         const bit = document.createElement('div');
         bit.className = 'confetti-bit';
@@ -572,7 +561,7 @@ console.log(
     '  · ↑↑↓↓←→←→BA  → arcade mode (on a phone: swipe it, then tap twice)\n' +
     '  · triple-click the logo  → party\n\n' +
     'Let\'s talk: karlandreiordinario@gmail.com',
-    'font-family:monospace; font-size:28px; font-weight:bold; color:#34D399;',
+    'font-family:monospace; font-size:28px; font-weight:bold; color:#047857;',
     'font-family:monospace; font-size:12px; color:#9C9A94;'
 );
 
@@ -582,7 +571,7 @@ const terminalFab = document.getElementById('terminalFab');
 const termInput = document.getElementById('term-input');
 const termOutput = document.getElementById('term-output');
 const termBody = document.getElementById('term-body');
-const RESUME_URL = 'https://drive.google.com/file/d/1dZ0CmoyXoGHk6X1qpaLQZpOAXuYhPi4H/view?usp=drive_link';
+const RESUME_URL = 'https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing';
 
 function terminalIsOpen() { return !terminal.classList.contains('terminal-hidden'); }
 function toggleTerminal() {
@@ -590,7 +579,7 @@ function toggleTerminal() {
     terminalFab.setAttribute('aria-expanded', String(open));
     if (open) {
         terminal.removeAttribute('inert');
-        setTimeout(() => termInput.focus(), 120);
+        termInput.focus({ preventScroll: true });
     } else {
         terminal.setAttribute('inert', '');
         if (!terminalFab.closest('[inert]') && !terminalFab.hasAttribute('inert')) terminalFab.focus();
