@@ -1,175 +1,420 @@
 /* Theme, menu, the hero model and the project map. Everything here adds to a page that already works. */
 (() => {
-  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const root = document.documentElement, wide = matchMedia('(min-width: 900px)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const $ = (selector, el = document) => el.querySelector(selector);
+  const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const wide = matchMedia('(min-width: 900px)');
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
   let relief = null;
 
   /* ---------- theme ---------- */
-  const themeBtn = $('#themeToggle'), themeMeta = $('meta[name="theme-color"]');
-  function setTheme(t) {
-    root.dataset.theme = t;
-    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  const themeButton = $('#themeToggle');
+  const themeMeta = $('meta[name="theme-color"]');
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
     themeMeta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
   }
   setTheme(root.dataset.theme);
-  themeBtn.addEventListener('click', () => {
+
+  themeButton.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    try { sessionStorage.setItem('ko-theme', root.dataset.theme); } catch { /* private windows may refuse */ }
-    relief?.paint();
+    try {
+      sessionStorage.setItem('ko-theme', root.dataset.theme);
+    } catch { /* private windows may refuse */ }
+    relief?.repaint();
   });
 
   /* ---------- menu ---------- */
-  const menu = $('#mobileMenu'), menuBtn = $('#menuToggle'), header = $('#siteHeader');
-  const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+  const header = $('#siteHeader');
+  const menu = $('#mobileMenu');
+  const menuButton = $('#menuToggle');
+  const isOpen = () => menuButton.getAttribute('aria-expanded') === 'true';
   let closing;
+
   function openMenu(open) {
     clearTimeout(closing);
-    menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (open) { menu.hidden = false; menu.offsetHeight; menu.classList.add('is-open'); }
-    else { menu.classList.remove('is-open'); closing = setTimeout(() => { menu.hidden = true; }, 120); }
+    menuButton.setAttribute('aria-expanded', open);
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) {
+      menu.hidden = false;
+      menu.offsetHeight; // so the browser sees the closed state first and can animate from it
+      menu.classList.add('is-open');
+    } else {
+      menu.classList.remove('is-open');
+      closing = setTimeout(() => { menu.hidden = true; }, 120);
+    }
   }
-  menuBtn.addEventListener('click', () => openMenu(!isOpen()));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
-  document.addEventListener('click', e => { if (isOpen() && !header.contains(e.target)) openMenu(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { openMenu(false); menuBtn.focus(); } });
-  wide.addEventListener('change', () => { if (isOpen()) openMenu(false); });
 
-  // The charts start open where there is room for them.
-  if (!wide.matches) for (const d of $$('.proof')) d.open = false;
+  menuButton.addEventListener('click', () => openMenu(!isOpen()));
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a')) openMenu(false);
+  });
+  document.addEventListener('click', e => {
+    if (isOpen() && !header.contains(e.target)) openMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    openMenu(false);
+    menuButton.focus();
+  });
+  header.addEventListener('focusout', e => {
+    if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) openMenu(false);
+  });
+  wide.addEventListener('change', () => {
+    if (isOpen()) openMenu(false);
+  });
+
+  /* ---------- folded evidence: open where there is room, and always on paper ---------- */
+  const proofs = $$('.proof');
+  let unfolded = [];
+  if (!wide.matches) proofs.forEach(proof => { proof.open = false; });
+
+  addEventListener('beforeprint', () => {
+    unfolded = proofs.filter(proof => !proof.open);
+    unfolded.forEach(proof => { proof.open = true; });
+  });
+  addEventListener('afterprint', () => {
+    unfolded.forEach(proof => { proof.open = false; });
+  });
+
+  /* ---------- a shared link to a section ---------- */
+  // The web fonts change the height of the page after the browser has jumped. Line the section up again,
+  // unless the visitor has started to move or came back to where they were. Smooth scrolling starts
+  // after that, so the first jump is a jump.
+  const moved = new AbortController();
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+    addEventListener(type, () => moved.abort(), { passive: true, signal: moved.signal });
+  }
+  addEventListener('load', async () => {
+    const nextFrame = () => new Promise(requestAnimationFrame);
+    await document.fonts.ready;
+    await nextFrame(); // the page is laid out with the new letters one frame later
+    await nextFrame();
+    const [visit] = performance.getEntriesByType('navigation');
+    if (!moved.signal.aborted && visit?.type === 'navigate') {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+    moved.abort();
+    root.classList.add('is-loaded');
+  });
 
   /* ---------- the hero model ---------- */
-  const hero = $('#top'), model = $('#model'), canvas = $('#relief'), flags = $$('#flags li');
-  let place = null, picked = -1, tag = null;
-  function pick(k) {
-    if (k === picked) return;
-    picked = k;
-    relief?.pick(k);
-    flags.forEach((f, i) => f.classList.toggle('is-on', i === k));
+  const hero = $('#top');
+  const heroCopy = $('.hero-copy');
+  const model = $('#model');
+  const modelView = $('.model-view');
+  const canvas = $('#relief');
+  const flags = $$('#flags li');
+  let toPixels = null;
+  let picked = -1;
+  let tag = null;
+
+  function pick(hill) {
+    if (hill === picked) return;
+    picked = hill;
+    relief?.pick(hill);
+    flags.forEach((flag, i) => flag.classList.toggle('is-on', i === hill));
   }
-  function placeLabels(toPixels) {
-    place = toPixels;
-    const put = (el, k, more = '') => { const [x, y] = toPixels(Relief.HILLS[k].flag); el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${more}`; };
-    if (tag) put(tag, picked, ' translate(-50%, -100%)');
-    if (wide.matches) flags.forEach((f, i) => { f.style.left = f.style.top = '0'; put(f, i); });
-    else flags.forEach(f => { f.style.transform = ''; });
+
+  function moveTo(el, hill) {
+    const [x, y] = toPixels(Relief.HILLS[hill].flag);
+    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    return [x, y];
   }
-  // On a phone the labels are a list. Touching a hill stands its label on it.
-  function showTag(k) {
-    tag?.remove(); tag = null;
-    pick(k);
-    if (k < 0) return;
-    const from = $('a', flags[k]), card = document.createElement('i');
-    tag = document.createElement('a'); tag.className = 'tag'; tag.href = from.hash; tag.tabIndex = -1; tag.setAttribute('aria-hidden', 'true');
-    card.append(...$$('b, span', from).map(n => n.cloneNode(true)));
-    tag.append(card); $('.model-view').append(tag);
-    if (place) placeLabels(place);
+
+  function placeLabels() {
+    if (tag) {
+      // the card may stand off its pole to stay on a narrow screen
+      const view = modelView.getBoundingClientRect();
+      const card = tag.firstElementChild;
+      const [left, top] = moveTo(tag, picked);
+      const x = left + view.left;
+      const half = card.offsetWidth / 2;
+      const inside = Math.max(half + 8, Math.min(root.clientWidth - half - 8, x));
+      card.style.translate = `calc(-50% + ${(inside - x).toFixed(1)}px)`;
+      // and it stands lower where the text above comes close
+      const room = top + view.top - heroCopy.getBoundingClientRect().bottom - card.offsetHeight - 6;
+      tag.style.setProperty('--pole', `${Math.min(34, room).toFixed(1)}px`);
+    }
+    for (const [i, flag] of flags.entries()) {
+      flag.style.left = flag.style.top = wide.matches ? '0' : '';
+      if (wide.matches) moveTo(flag, i);
+      else flag.style.transform = '';
+    }
   }
-  const under = e => { const r = canvas.getBoundingClientRect(); return relief ? relief.hillAt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height) : -1; };
-  flags.forEach((f, i) => {
-    f.addEventListener('pointerenter', () => { if (fine.matches) pick(i); });
-    f.addEventListener('pointerleave', () => { if (fine.matches) pick(-1); });
-    f.addEventListener('focusin', () => { if (f.matches(':has(:focus-visible)')) pick(i); });
-    f.addEventListener('focusout', () => pick(-1));
+
+  // On a phone, touching a hill stands its label on it.
+  function showTag(hill) {
+    tag?.remove();
+    tag = null;
+    pick(hill);
+    if (hill < 0) return;
+    const label = $('a', flags[hill]);
+    const card = document.createElement('i');
+    card.append(...$$('b, span', label).map(part => part.cloneNode(true)));
+    tag = document.createElement('a');
+    tag.className = 'tag';
+    tag.href = label.hash;
+    tag.tabIndex = -1;
+    tag.setAttribute('aria-hidden', 'true');
+    tag.append(card);
+    modelView.append(tag);
+    if (toPixels) placeLabels();
+  }
+
+  function hillUnder(e) {
+    const box = canvas.getBoundingClientRect();
+    const across = (e.clientX - box.left) / box.width;
+    const down = (e.clientY - box.top) / box.height;
+    return relief ? relief.hillAt(across, down) : -1;
+  }
+
+  flags.forEach((flag, i) => {
+    flag.addEventListener('pointerenter', () => {
+      if (mouse.matches) pick(i);
+    });
+    flag.addEventListener('pointerleave', () => {
+      if (mouse.matches) pick(-1);
+    });
+    flag.addEventListener('focusin', e => {
+      if (e.target.matches(':focus-visible')) pick(i);
+    });
+    flag.addEventListener('focusout', () => pick(-1));
   });
-  canvas.addEventListener('pointermove', e => { if (!fine.matches || !wide.matches) return; const k = under(e); canvas.style.cursor = k < 0 ? '' : 'pointer'; pick(k); });
-  canvas.addEventListener('pointerleave', () => { if (wide.matches) pick(-1); });
-  canvas.addEventListener('click', e => { const k = under(e); if (!wide.matches) showTag(k === picked ? -1 : k); else if (k >= 0) $('a', flags[k]).click(); });
-  hero.addEventListener('pointermove', e => { if (fine.matches) relief?.lean(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!mouse.matches || !wide.matches) return;
+    const hill = hillUnder(e);
+    canvas.style.cursor = hill < 0 ? '' : 'pointer';
+    pick(hill);
+  });
+  canvas.addEventListener('pointerleave', () => {
+    if (wide.matches) pick(-1);
+  });
+  canvas.addEventListener('click', e => {
+    const hill = hillUnder(e);
+    if (!wide.matches) showTag(hill === picked ? -1 : hill);
+    else if (hill >= 0) $('a', flags[hill]).click();
+  });
+  hero.addEventListener('pointermove', e => {
+    if (mouse.matches) relief?.lean(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+  }, { passive: true });
   hero.addEventListener('pointerleave', () => relief?.lean(0, 0));
 
   // Hold the space for a moment while the shader compiles. If that is slow, the CSS model shows meanwhile.
-  model.classList.add('is-waiting');
-  const patience = setTimeout(() => { model.classList.remove('is-waiting'); model.classList.add('is-flat'); }, 1500);
-  const settle = live => { clearTimeout(patience); model.classList.remove('is-waiting'); model.classList.toggle('is-live', live); model.classList.toggle('is-flat', !live); };
+  function showModel(state) {
+    model.classList.remove('is-waiting', 'is-live', 'is-flat');
+    model.classList.add(state);
+  }
+  showModel('is-waiting');
+  const patience = setTimeout(() => showModel('is-flat'), 1500);
+
   relief = Relief.mount(canvas, {
-    onFrame: placeLabels,
-    onReady: () => settle(true),
-    onFail: () => { settle(false); for (const f of flags) f.style.left = f.style.top = f.style.transform = ''; },
+    onFrame(place) {
+      toPixels = place;
+      placeLabels();
+    },
+    onReady() {
+      clearTimeout(patience);
+      showModel('is-live');
+    },
+    onFail() {
+      clearTimeout(patience);
+      showModel('is-flat');
+      for (const flag of flags) flag.style.left = flag.style.top = flag.style.transform = '';
+    },
   });
 
   /* ---------- the map ---------- */
-  const board = $('.board'), nav = $('#pins'), pins = $$('.pin'), now = $('#now');
-  const hint = document.createElement('span'); hint.textContent = 'Pick a pin to see its project.'; now.append(hint);
-  const rest = [...now.childNodes];
-  const spots = pins.map(pin => ({ pin, el: $(pin.hash), name: pin.getAttribute('aria-label'), field: pin.dataset.field, x: +pin.style.getPropertyValue('--x'), y: +pin.style.getPropertyValue('--y') }));
-  const projects = spots.filter(s => s.el.dataset.project).sort((a, b) => a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-  let reading = null, pointed = null, shown = null;
-  // The pin being pointed at wins over the project being read.
+  const atlas = $('#atlas');
+  const board = $('.board');
+  const nav = $('#pins');
+  const now = $('#now');
+  const pins = $$('.pin');
+
+  const hint = document.createElement('span');
+  hint.textContent = 'Pick a pin to see its project.';
+  now.append(hint);
+  const nothingPicked = [...now.childNodes];
+
+  const spots = pins.map(pin => ({
+    pin,
+    target: $(pin.hash),
+    name: pin.getAttribute('aria-label'),
+    field: pin.dataset.field,
+    x: +pin.style.getPropertyValue('--x'),
+    y: +pin.style.getPropertyValue('--y'),
+  }));
+  const inPageOrder = (a, b) =>
+    a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  const projects = spots.filter(spot => spot.target.dataset.project).sort(inPageOrder);
+
+  let reading = null;       // the project in front of the reader
+  let pointed = null;       // the one under the pointer or the keyboard, which wins
+  let byKeyboard = false;
+  let shown = null;
+
   function mark() {
-    const s = pointed || reading;
-    if (s === shown) return;
-    shown = s;
-    for (const o of spots) o.pin.classList.toggle('is-here', o === s);
-    now.classList.toggle('has-pick', !!s);
-    if (!s) return now.replaceChildren(...rest);
-    const b = document.createElement('b'), field = document.createElement('span');
-    b.textContent = s.name; field.textContent = s.field;
-    if (wide.matches) return now.replaceChildren(b, field);
-    const a = document.createElement('a'); a.href = s.pin.hash; a.append(b, field); now.replaceChildren(a);
+    const spot = pointed || reading;
+    if (spot === shown) return;
+    shown = spot;
+    for (const other of spots) other.pin.classList.toggle('is-here', other === spot);
+    now.classList.toggle('has-pick', !!spot);
+    if (!spot) {
+      now.replaceChildren(...nothingPicked);
+      return;
+    }
+    const name = document.createElement('b');
+    const field = document.createElement('span');
+    name.textContent = spot.name;
+    field.textContent = spot.field;
+    if (wide.matches) {
+      now.replaceChildren(name, field);
+    } else {
+      const link = document.createElement('a');
+      link.href = spot.pin.hash;
+      link.append(name, field);
+      now.replaceChildren(link);
+    }
   }
-  const point = s => { pointed = s; mark(); };
-  for (const s of spots) {
-    s.pin.addEventListener('pointerenter', () => { if (fine.matches) point(s); });
-    s.pin.addEventListener('pointerleave', () => { if (fine.matches) point(null); });
-    s.pin.addEventListener('focus', () => { if (s.pin.matches(':focus-visible')) point(s); });
-    s.pin.addEventListener('blur', () => point(null));
-    if (!s.el.dataset.project) continue;
-    s.el.addEventListener('pointerenter', () => { if (fine.matches && wide.matches) point(s); });
-    s.el.addEventListener('pointerleave', () => { if (fine.matches && wide.matches) point(null); });
-    s.el.addEventListener('focusin', () => { if (wide.matches) point(s); });
-    s.el.addEventListener('focusout', () => { if (wide.matches) point(null); });
+
+  function point(spot, keyboard = false) {
+    pointed = spot;
+    byKeyboard = keyboard;
+    mark();
   }
+
+  for (const spot of spots) {
+    for (const el of spot.target.dataset.project ? [spot.pin, spot.target] : [spot.pin]) {
+      el.addEventListener('pointerenter', () => {
+        if (mouse.matches && wide.matches) point(spot);
+      });
+      el.addEventListener('pointerleave', () => {
+        if (mouse.matches && wide.matches) point(null);
+      });
+      el.addEventListener('focusin', e => {
+        if (wide.matches && e.target.matches(':focus-visible')) point(spot, true);
+      });
+      el.addEventListener('focusout', () => {
+        if (wide.matches) point(null);
+      });
+    }
+  }
+
+  // The keyboard's project gives way once its link has left the screen, or once the reader has moved on
+  // from the pin.
+  function letGo(before) {
+    if (!pointed || !byKeyboard) return;
+    const box = document.activeElement.getBoundingClientRect();
+    const away = box.bottom < header.offsetHeight || box.top > innerHeight;
+    const moved = nav.contains(document.activeElement) && reading !== before;
+    if (away || moved) pointed = null;
+  }
+
   // One stop for the Tab key, then the arrow keys walk to the nearest pin in that direction.
   const help = document.createElement('p');
-  help.className = 'key-help'; help.id = 'pinHelp'; help.textContent = 'Arrow keys move between pins. Enter goes to the project.';
-  $('#atlas').append(help); nav.setAttribute('aria-describedby', 'pinHelp');
+  help.className = 'key-help';
+  help.id = 'pinHelp';
+  help.textContent = 'Arrow keys move between pins. Enter goes to the project.';
+  atlas.append(help);
+  nav.setAttribute('aria-describedby', 'pinHelp');
+
   function fitMap() {
-    pins.forEach((p, i) => { p.tabIndex = wide.matches && !i ? 0 : -1; });
-    if (wide.matches) nav.removeAttribute('aria-hidden'); else nav.setAttribute('aria-hidden', 'true');
-    pointed = reading = null; shown = undefined; mark();
+    pins.forEach((pin, i) => { pin.tabIndex = wide.matches && i === 0 ? 0 : -1; });
+    if (wide.matches) nav.removeAttribute('aria-hidden');
+    else nav.setAttribute('aria-hidden', 'true');
+    pointed = null;
+    reading = null;
+    shown = undefined;
+    mark();
   }
-  fitMap(); wide.addEventListener('change', fitMap);
+  fitMap();
+  wide.addEventListener('change', fitMap);
+
+  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
   nav.addEventListener('keydown', e => {
-    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key], from = spots.find(s => s.pin === e.target);
-    if (!dir || !from) return;
+    const arrow = ARROWS[e.key];
+    const from = spots.find(spot => spot.pin === e.target);
+    if (!arrow || !from) return;
     e.preventDefault();
-    let best = null, least = Infinity;
-    for (const s of spots) {
-      const along = (s.x - from.x) * dir[0] + (s.y - from.y) * dir[1], off = Math.abs((s.x - from.x) * dir[1]) + Math.abs((s.y - from.y) * dir[0]);
-      if (along > .01 && along + off * 2 < least) { least = along + off * 2; best = s; }
+    let best = null;
+    let least = Infinity;
+    for (const spot of spots) {
+      const dx = spot.x - from.x;
+      const dy = spot.y - from.y;
+      const along = dx * arrow[0] + dy * arrow[1];
+      const aside = Math.abs(dx * arrow[1]) + Math.abs(dy * arrow[0]);
+      if (along > .01 && along + aside * 2 < least) {
+        least = along + aside * 2;
+        best = spot;
+      }
     }
-    if (best) { from.pin.tabIndex = -1; best.pin.tabIndex = 0; best.pin.focus({ preventScroll: true }); }
+    if (!best) return;
+    from.pin.tabIndex = -1;
+    best.pin.tabIndex = 0;
+    best.pin.focus({ preventScroll: true });
   });
+
   // On a phone the pins stand close together, so a touch anywhere on the map picks the nearest one.
   board.addEventListener('click', e => {
     if (wide.matches) return;
-    const r = board.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width - .5) * 2.5, y = (.5 - (e.clientY - r.top) / r.height) * 1.94;
-    point(spots.reduce((a, b) => Math.hypot(b.x - x, b.y - y) < Math.hypot(a.x - x, a.y - y) ? b : a));
+    const box = board.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width - .5) * 2.5;
+    const y = (.5 - (e.clientY - box.top) / box.height) * 1.94;
+    const distance = spot => Math.hypot(spot.x - x, spot.y - y);
+    point(spots.reduce((a, b) => distance(b) < distance(a) ? b : a));
   });
 
   /* ---------- scroll: how far the model is open, which section, which project ---------- */
-  const sections = $$('.top-nav a').map(a => ({ a, el: $(a.hash) }));
-  let tops = [], marks = [], modelEnd = 1, workEnd = 0, queued = false;
-  const lastAbove = (list, line) => { let k = -1; while (k + 1 < list.length && list[k + 1] <= line) k++; return k; };
+  const sections = $$('.top-nav a').map(link => ({ link, target: $(link.hash) }));
+  let projectTops = [];
+  let sectionTops = [];
+  let modelEnd = 1;
+  let workEnd = 0;
+  let queued = false;
+
+  function lastAbove(tops, line) {
+    let k = -1;
+    while (k + 1 < tops.length && tops[k + 1] <= line) k++;
+    return k;
+  }
+
   function follow() {
     queued = false;
-    const y = scrollY, h = innerHeight;
+    const y = scrollY;
     header.classList.toggle('is-off', y > 8);
     relief?.scroll(Math.min(1, Math.max(0, y / (modelEnd * .75))));
-    const s = lastAbove(marks, y + h * .4);
-    sections.forEach(({ a }, i) => { if (i === s) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+
+    const current = lastAbove(sectionTops, y + innerHeight * .4);
+    sections.forEach(({ link }, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+
     if (!wide.matches) return;
-    const line = y + h * .35, k = lastAbove(tops, line);
+    const line = y + innerHeight * .35;
+    const k = lastAbove(projectTops, line);
+    const before = reading;
     reading = k < 0 || line > workEnd ? null : projects[k];
+    letGo(before);
     mark();
   }
+
   function measure() {
     const top = el => el.getBoundingClientRect().top + scrollY;
-    tops = projects.map(p => top(p.el)); marks = sections.map(s => top(s.el));
-    modelEnd = top(canvas) + canvas.offsetHeight; workEnd = top($('#work')) + $('#work').offsetHeight;
+    projectTops = projects.map(spot => top(spot.target));
+    sectionTops = sections.map(section => top(section.target));
+    modelEnd = top(canvas) + canvas.offsetHeight;
+    workEnd = top($('#work')) + $('#work').offsetHeight;
     follow();
   }
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }, { passive: true });
+
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(follow);
+  }, { passive: true });
   new ResizeObserver(measure).observe(document.body);
 })();
