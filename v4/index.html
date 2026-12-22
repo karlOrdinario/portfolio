@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Karl Andrei Ordinario — Data Analyst &amp; Software Engineer</title>
+    <meta name="robots" content="noindex" />
+
+    <!-- Pick the theme before first paint: the visitor's own choice for this visit if they
+         made one, otherwise light during the day and dark at night by their local clock. -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = sessionStorage.getItem('ko-theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') {
+                var h = new Date().getHours();
+                t = (h >= 6 && h < 18) ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/v4/style.css" />
+    <link rel="modulepreload" href="/v4/scene.js" />
+    <script type="module" src="/v4/script.js"></script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%237E1433'/%3E%3Ctext x='8' y='43' font-family='Georgia,Times New Roman,serif' font-weight='700' font-size='28' fill='%23FFFFFF'%3EKO%3C/text%3E%3C/svg%3E" />
+    <link rel="canonical" href="https://karlordinario.vercel.app/" />
+    <meta name="theme-color" content="#7E1433" />
+
+    <meta name="title" content="Karl Andrei Ordinario — Data Analyst & Software Engineer" />
+    <meta name="description" content="Portfolio of Karl Andrei Ordinario: final-year BS Computer Science student at De La Salle University and former Shopper Insights Analytics Intern at Nestlé Philippines. Commercial analytics, quantitative finance, AI and cloud projects." />
+    <meta name="keywords" content="Karl Andrei Ordinario, Karl Ordinario, Data Analyst, Data Analytics, Quantitative Finance, Monte Carlo, Portfolio Optimization, Software Engineer, DLSU, De La Salle University, Computer Science, Makati, Manila, Nestlé, FMCG, Power BI, Python, SQL, AWS, Machine Learning, RAG" />
+    <meta name="author" content="Karl Andrei Ordinario" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://karlordinario.vercel.app/" />
+    <meta property="og:title" content="Karl Andrei Ordinario — Data Analyst & Software Engineer" />
+    <meta property="og:description" content="Final-year Computer Science student at De La Salle University and former Shopper Insights Analytics Intern at Nestlé Philippines. Commercial analytics, quantitative finance, AI and cloud projects." />
+    <meta property="og:image" content="https://karlordinario.vercel.app/banner630.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://karlordinario.vercel.app/" />
+    <meta name="twitter:title" content="Karl Andrei Ordinario — Data Analyst & Software Engineer" />
+    <meta name="twitter:description" content="Final-year Computer Science student at De La Salle University and former Shopper Insights Analytics Intern at Nestlé Philippines. Commercial analytics, quantitative finance, AI and cloud projects." />
+    <meta name="twitter:image" content="https://karlordinario.vercel.app/banner630.png" />
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Karl Andrei Ordinario",
+        "url": "https://karlordinario.vercel.app/",
+        "jobTitle": "Data Analyst & Software Engineer",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "De La Salle University" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Makati", "addressCountry": "PH" },
+        "sameAs": ["https://www.linkedin.com/in/karlordinario/", "https://github.com/karlOrdinario"]
+    }
+    </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+    <div class="wrap">
+        <a class="wordmark" href="#top">Karl Ordinario</a>
+        <nav class="nav" aria-label="Primary">
+            <ul>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <a class="btn header-resume" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a>
+        <button type="button" class="icon-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 5.5h20M2 12h20M2 18.5h20"/></svg>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+    <nav class="wrap" aria-label="Menu">
+        <ul>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="menu-ext" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="menu-ext" href="https://www.linkedin.com/in/karlordinario/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="menu-ext" href="https://github.com/karlOrdinario" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="mailto:karlandreiordinario@gmail.com">karlandreiordinario@gmail.com</a></li>
+        </ul>
+    </nav>
+</div>
+
+<main id="main">
+
+<!-- First page: who, the exhibit, the key data -->
+<section class="front" id="top">
+    <div class="wrap front-grid">
+        <h1>Karl Andrei Ordinario</h1>
+        <p class="lead front-lead">Data analyst and software engineer. I work on commercial analytics, quantitative finance and the software underneath them.</p>
+        <p class="front-desc">At Nestlé Philippines I built a national pricing business case and presented it to seven sales and brand teams. On my own time I build finance tools that check their own math.</p>
+        <div class="front-cta">
+            <a class="btn btn-solid" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open resume<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn btn-line" href="#work">See my work</a>
+            <a class="link link-email" href="mailto:karlandreiordinario@gmail.com">Email me</a>
+        </div>
+        <table class="data front-data" role="table">
+            <caption class="sr-only">Key data</caption>
+            <tbody role="rowgroup">
+                <tr role="row"><th role="rowheader" scope="row">Education</th><td role="cell"><b>BS Computer Science, De La Salle University</b> <span>Dean's List awardee</span></td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Experience</th><td role="cell"><b>Shopper Insights Analytics Intern, Nestlé Philippines</b> <span>April to August 2026</span></td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Next</th><td role="cell"><b>Analytics and Insights Intern, P&amp;G</b> <span>January 15 to April 15, 2027</span></td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Certification</th><td role="cell"><b>AWS Certified Cloud Practitioner</b> <span>2026</span></td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Availability</th><td role="cell"><b>Full-time from February 2027</b> <span>Internships and project work before then</span></td></tr>
+            </tbody>
+        </table>
+        <p class="front-status">Open to strategy, analyst and finance roles. Graduating February 2027.</p>
+
+        <figure class="exhibit option" id="exhibit-1" aria-labelledby="ex1">
+            <div class="option-head">
+                <h2 class="exhibit-title" id="ex1">Exhibit 1. Pricing a call option by simulation</h2>
+                <p>What my finance engine does, running in your browser</p>
+            </div>
+            <div class="stage" id="stage" aria-hidden="true">
+<!-- fallback --><svg class="fallback" viewBox="-54 6 1015 724" aria-hidden="true">
+                    <defs><linearGradient id="fbTop" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" style="stop-color:var(--top-1)"/><stop offset="1" style="stop-color:var(--top-2)"/></linearGradient><filter id="fbSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+                    <path style="fill:#000;opacity:var(--cast)" filter="url(#fbSoft)" d="M811.1 439.0L929.7 330.6L928.5 330.0L925.1 328.3L919.4 325.3L911.4 321.3L901.4 316.1L889.3 310.0L875.3 302.8L859.5 294.7L841.9 285.7L822.9 276.0L802.5 265.5L780.9 254.4L758.2 242.8L734.6 230.6L710.3 218.1L685.3 205.2L685.3 205.2L668.1 212.3L650.6 219.6L632.7 227.0L614.3 234.5L595.7 242.2L576.6 250.1L557.2 258.0L537.4 266.1L517.2 274.4L496.8 282.7L476.0 291.1L454.9 299.6L433.6 308.2L302.7 369.6Z"/>
+                    <path style="fill:var(--wall-front)" d="M289.2 658.2L313.4 646.9L337.2 635.8L360.4 624.9L383.1 614.3L405.4 603.9L427.2 593.6L448.6 583.6L469.5 573.8L490.1 564.2L510.2 554.8L530.0 545.6L549.3 536.5L549.3 536.5L569.0 515.0L588.5 493.7L607.9 472.5L627.1 451.5L646.2 430.7L665.1 410.0L683.9 389.5L702.5 369.1L721.0 348.9L739.4 328.9L757.6 309.0L775.7 289.2L793.7 269.6L811.5 250.1L829.2 230.8L846.8 211.6L811.1 439.0L291.6 689.6Z"/><path style="fill:var(--wall-left)" d="M289.2 658.2L266.7 633.1L245.2 609.1L224.7 586.2L205.1 564.3L186.3 543.3L168.4 523.1L151.1 503.8L134.6 485.1L118.7 467.1L103.4 449.8L88.7 433.0L74.6 416.9L79.3 446.1L291.6 689.6Z"/>
+                    <path fill="url(#fbTop)" d="M289.2 658.2L313.4 646.9L337.2 635.8L360.4 624.9L383.1 614.3L405.4 603.9L427.2 593.6L448.6 583.6L469.5 573.8L490.1 564.2L510.2 554.8L530.0 545.6L549.3 536.5L549.3 536.5L569.0 515.0L588.5 493.7L607.9 472.5L627.1 451.5L646.2 430.7L665.1 410.0L683.9 389.5L702.5 369.1L721.0 348.9L739.4 328.9L757.6 309.0L775.7 289.2L793.7 269.6L811.5 250.1L829.2 230.8L846.8 211.6L845.3 210.9L841.1 208.9L834.1 205.5L824.4 200.8L812.2 194.8L797.4 187.7L780.4 179.4L761.2 170.1L740.0 159.8L717.0 148.6L692.5 136.7L666.6 124.1L639.5 110.8L611.4 97.0L582.4 82.9L552.9 68.3L537.8 83.2L522.6 98.1L507.3 113.0L491.9 127.9L476.4 142.7L460.9 157.6L445.2 172.4L429.4 187.1L413.5 201.7L397.4 216.1L381.3 230.4L365.0 244.5L348.6 258.3L332.0 271.8L315.2 285.0L298.3 297.8L281.1 310.2L263.8 322.1L246.2 333.6L228.4 344.6L210.3 355.2L191.9 365.2L173.2 374.8L154.2 383.9L134.8 392.6L115.1 401.0L95.0 409.1L74.6 416.9L88.7 433.0L103.4 449.8L118.7 467.1L134.6 485.1L151.1 503.8L168.4 523.1L186.3 543.3L205.1 564.3L224.7 586.2L245.2 609.1L266.7 633.1Z"/>
+                    <path style="fill:none;stroke:var(--ink);stroke-opacity:.13;stroke-width:1.2" d="M383.1 614.3L381.1 612.3L375.1 606.5L365.2 596.8L351.7 583.7L334.8 567.2L314.9 547.6L292.4 525.2L267.7 500.3L241.1 473.3L213.0 444.6L184.0 414.7L154.2 383.9M469.5 573.8L467.4 572.0L461.2 566.6L450.9 557.6L436.8 544.6L419.2 528.0L398.4 508.0L374.7 485.2L348.7 460.1L320.6 433.0L290.9 404.5L260.1 374.9L228.4 344.6M549.3 536.5L547.3 531.4L541.0 522.8L530.5 510.8L516.0 495.7L497.8 477.7L476.2 457.0L451.6 434.1L424.5 409.2L395.1 382.8L364.0 355.2L331.6 326.8L298.3 297.8M627.1 451.5L624.9 449.9L618.1 444.8L607.1 436.4L592.0 424.3L573.0 408.9L550.6 390.7L525.0 370.1L496.7 347.4L466.2 323.2L433.7 297.7L399.9 271.4L365.0 244.5M702.5 369.1L700.2 367.6L693.2 363.1L681.7 355.7L665.9 345.4L646.1 332.5L622.7 317.0L596.1 299.1L566.6 279.3L534.8 257.9L501.0 235.1L465.8 211.4L429.4 187.1M775.7 289.2L773.3 287.8L766.0 283.8L754.1 277.1L737.7 267.9L717.2 256.4L692.9 242.7L665.2 227.1L634.6 209.7L601.5 190.8L566.4 170.7L529.8 149.6L491.9 127.9M224.7 586.2L251.8 574.7L278.2 563.4L304.0 552.3L329.3 541.3L354.0 530.1L378.1 518.5L401.7 506.2L424.8 492.8L447.6 478.1L469.9 461.9L491.9 444.3L513.7 425.4L535.3 405.4L556.7 384.7L577.8 363.4L598.9 341.8L619.7 320.1L640.4 298.3L661.0 276.6L681.3 255.0L701.5 233.5L721.6 212.2L741.4 191.1L761.2 170.1M168.4 523.1L194.3 512.8L219.7 502.5L244.5 492.0L268.8 481.2L292.5 470.0L315.7 458.0L338.5 445.3L360.8 431.6L382.8 416.9L404.4 401.3L425.6 384.7L446.7 367.3L467.4 349.1L488.0 330.4L508.4 311.2L528.6 291.7L548.6 271.9L568.5 252.0L588.2 232.1L607.7 212.1L627.1 192.1L646.4 172.3L665.5 152.5L684.5 132.8M118.7 467.1L143.6 457.5L167.9 447.7L191.7 437.5L215.0 426.9L237.8 415.7L260.1 403.8L282.0 391.1L303.6 377.7L324.7 363.5L345.6 348.6L366.1 332.9L386.4 316.6L406.4 299.8L426.2 282.5L445.9 264.8L465.3 246.8L484.6 228.6L503.7 210.2L522.7 191.7L541.5 173.1L560.2 154.5L578.8 136.0L597.2 117.5L615.4 99.0"/>
+                    <path style="fill:none;stroke:var(--ink);stroke-opacity:.28;stroke-width:1.2" d="M588.5 493.7L587.8 493.2L585.6 491.9L581.6 489.9L575.5 487.3L567.4 484.1L557.2 480.5L545.2 476.2L531.5 471.3L516.1 465.8L499.3 459.7L481.2 453.0L461.9 445.8L441.5 437.9L420.1 429.4L397.8 420.5L374.8 411.0L351.1 401.1L327.0 390.7L302.3 379.9L277.4 368.8L252.2 357.3L226.8 345.6M665.1 410.0L664.3 409.6L662.1 408.5L658.3 406.5L653.0 403.8L646.2 400.4L638.0 396.2L628.3 391.4L617.1 385.9L604.5 379.9L590.4 373.4L575.0 366.4L558.3 358.8L540.4 350.9L521.4 342.5L501.5 333.7L480.6 324.5L459.0 315.0L436.6 305.2L413.7 295.1L390.3 284.7L366.5 274.2L342.3 263.4M739.4 328.9L738.6 328.5L736.3 327.5L732.3 325.8L726.9 323.4L719.9 320.3L711.5 316.6L701.7 312.3L690.4 307.3L677.9 301.8L664.1 295.8L649.0 289.3L632.7 282.3L615.3 274.9L596.8 267.1L577.4 259.0L557.1 250.5L535.9 241.8L514.0 232.8L491.5 223.6L468.5 214.1L445.0 204.5L421.0 194.8M811.5 250.1L810.7 249.8L808.3 248.9L804.2 247.4L798.6 245.3L791.5 242.6L782.8 239.3L772.7 235.5L761.2 231.2L748.3 226.3L734.1 221.0L718.7 215.2L702.2 209.0L684.6 202.4L665.9 195.4L646.3 188.2L625.9 180.6L604.6 172.8L582.6 164.7L560.0 156.4L536.8 148.0L513.1 139.4L489.1 130.6M552.2 69.0"/>
+                    <path style="fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.7" d="M627.1 451.5L626.4 451.1L624.1 449.9L620.4 447.8L615.1 445.0L608.3 441.4L599.8 437.2L589.7 432.3L577.8 426.9L564.5 420.9L549.6 414.4L533.3 407.3L515.8 399.7L497.1 391.7L477.3 383.1L456.6 374.2L435.0 364.8L412.7 355.0L389.7 344.8L366.2 334.4L342.3 323.6L318.0 312.6L293.4 301.4M702.5 369.1L701.8 368.8L699.4 367.7L695.6 365.8L690.2 363.3L683.4 360.0L675.1 356.1L665.3 351.5L654.2 346.3L641.8 340.5L627.9 334.1L612.8 327.3L596.5 320.0L579.0 312.3L560.4 304.1L540.8 295.6L520.4 286.8L499.1 277.6L477.1 268.2L454.4 258.5L431.3 248.6L407.7 238.5L383.7 228.3M775.7 289.2L774.9 288.9L772.5 287.9L768.6 286.3L763.0 284.0L756.0 281.2L747.4 277.7L737.4 273.6L726.1 269.0L713.4 263.8L699.4 258.1L684.2 252.0L667.8 245.4L650.3 238.3L631.8 231.0L612.4 223.2L592.0 215.2L570.9 206.9L549.0 198.4L526.5 189.6L503.4 180.7L479.8 171.5L455.9 162.3M845.9 211.3L843.5 210.5L839.4 209.1L833.7 207.1L826.5 204.6L817.7 201.5L807.4 198.0L795.7 193.9L782.7 189.4L768.3 184.4L752.8 179.0L736.0 173.2L718.2 167.0L699.4 160.5L679.6 153.6L658.9 146.5L637.5 139.2L615.3 131.6L592.5 123.8L569.2 115.9L545.3 107.8L521.1 99.6"/>
+                    <path style="fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.2" d="M289.2 658.2L313.4 646.9L337.2 635.8L360.4 624.9L383.1 614.3L405.4 603.9L427.2 593.6L448.6 583.6L469.5 573.8L490.1 564.2L510.2 554.8L530.0 545.6L549.3 536.5L549.3 536.5L569.0 515.0L588.5 493.7L607.9 472.5L627.1 451.5L646.2 430.7L665.1 410.0L683.9 389.5L702.5 369.1L721.0 348.9L739.4 328.9L757.6 309.0L775.7 289.2L793.7 269.6L811.5 250.1L829.2 230.8L846.8 211.6L845.3 210.9L841.1 208.9L834.1 205.5L824.4 200.8L812.2 194.8L797.4 187.7L780.4 179.4L761.2 170.1L740.0 159.8L717.0 148.6L692.5 136.7L666.6 124.1L639.5 110.8L611.4 97.0L582.4 82.9L552.9 68.3L537.8 83.2L522.6 98.1L507.3 113.0L491.9 127.9L476.4 142.7L460.9 157.6L445.2 172.4L429.4 187.1L413.5 201.7L397.4 216.1L381.3 230.4L365.0 244.5L348.6 258.3L332.0 271.8L315.2 285.0L298.3 297.8L281.1 310.2L263.8 322.1L246.2 333.6L228.4 344.6L210.3 355.2L191.9 365.2L173.2 374.8L154.2 383.9L134.8 392.6L115.1 401.0L95.0 409.1L74.6 416.9L88.7 433.0L103.4 449.8L118.7 467.1L134.6 485.1L151.1 503.8L168.4 523.1L186.3 543.3L205.1 564.3L224.7 586.2L245.2 609.1L266.7 633.1Z"/>
+                    <path class="fb-most" style="fill:var(--path);fill-opacity:var(--band)" d="M298.3 297.8L265.7 332.9L256.6 350.8L250.3 366.7L245.0 381.8L244.7 394.0L242.1 407.4L246.1 417.4L250.3 427.4L250.1 439.9L251.2 451.7L255.5 462.1L263.2 471.1L269.3 481.0L273.6 492.0L274.6 504.5L274.7 517.6L277.9 529.4L283.0 540.7L290.1 551.4L293.2 564.0L292.3 578.7L304.5 588.0L314.5 598.6L316.8 613.0L319.1 627.9L333.7 637.4L352.8 628.5L390.0 611.1L425.9 594.3L460.6 578.0L494.3 562.3L526.9 547.0L558.7 526.3L590.6 491.4L622.2 456.9L653.4 422.9L684.1 389.3L714.5 356.1L744.5 323.3L774.2 290.9L803.5 258.9L832.4 227.3L846.8 211.6L832.9 204.9L819.4 198.3L806.0 191.8L785.5 193.4L770.0 190.0L749.0 192.8L724.7 199.2L698.6 207.8L677.6 211.2L659.3 212.0L639.7 214.3L621.3 215.5L606.8 213.0L593.1 209.9L574.8 211.7L551.0 219.0L530.0 223.6L511.0 226.3L488.4 232.6L470.8 234.1L453.8 235.1L428.6 243.7L406.2 249.5L381.5 257.2L353.0 267.7L298.3 297.8Z"/><path class="fb-half" style="fill:var(--path);fill-opacity:var(--band)" d="M298.3 297.8L289.9 316.3L291.1 328.0L291.9 340.2L296.3 349.9L301.7 359.3L305.6 369.8L312.8 378.3L317.9 388.5L323.7 398.4L332.3 406.7L341.0 415.3L347.3 425.6L354.4 435.6L362.5 445.3L367.8 457.0L378.6 465.5L385.0 477.0L394.9 486.7L405.6 496.2L414.6 506.9L423.4 518.0L431.1 529.9L441.5 540.5L447.8 553.2L461.9 562.0L469.4 573.9L476.4 570.6L490.5 564.0L504.3 557.5L518.0 551.2L531.5 544.8L544.8 538.6L558.2 526.8L571.7 512.1L585.1 497.4L598.4 482.9L611.7 468.4L624.8 454.0L638.0 439.7L651.0 425.4L664.0 411.3L676.9 397.2L683.3 390.1L666.8 385.6L651.8 379.9L637.3 373.8L622.2 368.6L608.3 362.4L589.1 361.9L577.3 354.0L563.7 348.3L551.8 341.1L535.6 338.4L520.2 335.1L509.7 327.4L493.3 325.5L480.0 320.9L465.8 317.4L453.8 312.0L440.4 308.1L429.1 302.6L413.0 301.6L398.1 299.5L384.8 296.3L373.3 291.8L357.9 290.6L341.7 290.2L325.4 289.9L298.3 297.8Z"/>
+                    <path class="fb-paths" style="fill:none;stroke:var(--path);stroke-width:1.8" d="M298.3 297.8L298.6 303.8L311.9 300.2L297.2 317.4L262.3 347.2L242.1 365.6L226.0 380.6L203.3 398.2L228.7 390.8L219.3 401.6L262.5 383.9L277.6 381.1L272.5 390.5L287.9 387.6L272.5 403.0L273.6 408.7L258.5 423.2L249.6 433.9L293.2 417.0L341.2 393.8L312.5 419.0L292.4 437.1L307.0 435.7L319.9 435.1L305.1 450.2L278.3 470.3L303.4 464.5L294.8 475.5L294.6 482.2L285.9 492.8L317.2 484.6L328.3 486.0L317.5 498.2L304.8 510.9L321.9 509.9L319.5 517.9L296.5 534.9L274.6 551.1L265.7 561.8L281.2 562.1L300.6 560.9L319.8 559.6L335.5 559.9L342.5 564.0L332.6 575.7L359.8 570.9L338.4 588.0L359.7 585.9L350.1 597.9L362.1 600.2L357.8 610.0L392.7 601.8L388.0 612.0M298.3 297.8L334.1 276.6L330.5 285.9L340.7 284.4L334.7 295.7L344.6 294.6L321.3 319.1L344.9 307.8L341.4 317.3L392.4 282.7L392.5 289.8L398.6 291.9L385.6 310.0L375.5 325.4L357.0 347.1L371.7 342.9L357.2 361.1L392.6 341.1L401.7 341.2L403.0 347.8L424.8 337.4L454.0 319.8L442.4 338.2L473.3 318.7L489.1 312.4L504.4 306.4L503.4 316.0L488.4 338.7L498.2 338.3L484.6 359.5L430.9 413.5L448.6 407.9L462.1 405.5L442.0 430.3L449.4 433.2L464.9 429.7L445.2 453.7L414.1 483.1L384.2 508.0L376.8 519.2L387.2 521.5L396.1 524.6L409.3 525.5L388.2 543.4L383.3 553.0L396.2 554.5L391.0 564.3L417.4 559.8L430.8 561.2L470.0 550.4L483.6 551.7L464.8 568.3L491.1 563.8M298.3 297.8L315.8 290.9L326.0 289.5L348.4 278.1L354.0 280.3L384.7 261.3L401.1 254.0L376.9 281.8L366.9 297.1L384.9 289.1L401.1 282.5L408.5 283.3L430.8 271.0L438.8 271.2L428.8 287.7L450.6 275.7L427.2 304.3L404.0 331.7L416.6 328.8L417.2 336.0L432.5 330.8L433.6 337.8L441.6 338.9L452.1 337.8L466.7 333.0L452.0 354.3L463.3 352.8L478.7 347.5L495.6 340.7L473.9 369.1L504.4 350.1L487.7 374.4L488.0 383.1L514.9 367.5L523.5 368.6L545.0 357.2L524.7 386.4L515.8 404.3L507.6 421.2L517.6 421.9L499.5 447.5L537.0 423.8L540.9 430.3L475.9 494.2L512.3 476.1L483.7 507.4L514.4 494.7L506.1 511.0L530.8 502.4L542.6 503.6L568.3 491.3L563.7 508.0L570.6 513.2M298.3 297.8L306.3 298.1L313.4 299.1L285.1 325.9L283.3 333.4L299.9 328.2L273.0 352.7L267.9 362.1L269.3 367.4L289.1 361.1L256.9 387.1L246.8 398.9L238.8 409.2L201.1 433.3L189.0 444.4L199.5 445.5L206.8 448.1L258.5 429.4L259.8 435.0L292.9 423.7L296.8 428.1L274.1 446.7L291.7 444.0L283.1 455.0L254.2 475.2L288.7 465.3L302.3 465.0L304.4 470.7L282.5 487.9L303.9 484.4L307.7 489.3L281.5 508.0L301.5 505.7L305.6 510.6L349.0 496.7L366.6 494.8L383.2 493.3L418.6 480.3L457.7 462.0L482.8 451.8L498.0 448.8L466.8 482.4L465.2 492.5L520.5 459.1L513.9 474.8L534.5 467.3L550.5 463.2L541.0 482.8L565.5 471.0L584.2 463.4L627.4 428.4L639.6 426.5L657.3 418.6M298.3 297.8L316.7 290.2L315.9 297.2L359.8 268.8L370.9 266.2L399.5 248.4L426.4 231.3L414.2 249.5L443.9 229.7L462.7 219.4L431.8 255.3L461.1 235.7L476.2 229.0L482.3 230.8L502.0 219.5L508.5 221.0L513.5 223.9L511.7 233.5L526.9 226.7L497.1 263.6L485.1 283.2L524.4 253.5L553.8 232.7L604.6 189.8L604.0 198.7L556.8 255.2L540.6 279.8L543.8 285.4L554.8 283.2L581.2 265.6L627.2 227.2L653.0 209.4L678.8 191.5L674.2 205.6L658.7 231.0L673.7 224.6L681.0 226.3L710.1 205.1L737.8 185.3L737.6 195.2L735.8 206.8L703.9 250.7L711.3 252.9L704.7 270.1L784.9 194.1L788.4 200.6L802.6 195.6L809.2 193.4"/>
+                    <g class="fb-words"><text x="304.1" y="719.9" text-anchor="middle">70</text><text x="397.2" y="674.2" text-anchor="middle">80</text><text x="482.9" y="632.1" text-anchor="middle">90</text><text x="562" y="593.2" text-anchor="middle">100</text><text x="635.3" y="557.1" text-anchor="middle">110</text><text x="703.4" y="523.7" text-anchor="middle">120</text><text x="766.8" y="492.5" text-anchor="middle">130</text><text x="826" y="463.4" text-anchor="middle">140</text><text x="270.2" y="708" text-anchor="end">0</text><text x="152.4" y="568.4" text-anchor="end">6</text><text x="61.1" y="460.3" text-anchor="end">12</text><text x="823.4" y="414.2" text-anchor="start">0</text><text x="830.9" y="367.3" text-anchor="start">10</text><text x="838.7" y="318.5" text-anchor="start">20</text><text x="846.8" y="267.6" text-anchor="start">30</text><text x="855.3" y="214.5" text-anchor="start">40</text><text x="667.4" y="584.8" text-anchor="start">Stock price</text><text x="110.9" y="609.4" text-anchor="end">Months to expiry</text><text x="858.5" y="184.3" text-anchor="start">Option price</text><path style="fill:none;stroke:var(--text)" d="M298.3 297.8v-84"/><circle cx="298.3" cy="297.8" r="8" style="fill:var(--path);stroke:#fff;stroke-width:2.5"/><text class="fb-price" x="287.3" y="245.8" text-anchor="end">10.45</text><text x="287.3" y="271.8" text-anchor="end">one-year call, struck at 100</text></g>
+                </svg><!-- /fallback -->
+                <canvas id="block"></canvas>
+                <div class="marks" id="marks"></div>
+            </div>
+            <ul class="key needs-js">
+                <li><i class="key-line"></i>one path</li>
+                <li><i class="key-half"></i>half of all paths</li>
+                <li><i class="key-most"></i>90% of paths</li>
+            </ul>
+            <p class="turn needs-js"><label for="turn">Turn the block</label><input type="range" id="turn" min="-44" max="-8" step="1" value="-36" aria-label="Turn the block: viewing angle" /></p>
+            <div class="desk">
+                <div class="inputs needs-js">
+                    <label for="stock">Stock price today</label>
+                    <input type="range" id="stock" min="70" max="140" step="1" value="100" />
+                    <output for="stock" id="stockOut">100</output>
+                    <label for="months">Months to expiry</label>
+                    <input type="range" id="months" min="1" max="12" step="1" value="12" />
+                    <output for="months" id="monthsOut">12</output>
+                </div>
+                <button type="button" class="btn btn-line needs-js" id="rerun">Run again</button>
+                <dl class="prices">
+                    <div class="needs-js"><dt>Monte Carlo</dt><dd id="mc">…</dd></div>
+                    <div><dt>Black–Scholes, exact</dt><dd id="bs">10.45</dd></div>
+                </dl>
+                <p class="verdict needs-js" id="verdict">Simulating…</p>
+                <p class="sr-only needs-js" id="verdictLive" role="status" aria-live="polite"></p>
+            </div>
+            <div class="option-foot">
+                <p class="model">Strike 100, rate 5%, volatility 20%.</p>
+                <figcaption>2,000 simulated price paths for <span id="termText">a one-year</span> call option, checked against the exact formula. My <a class="link" href="#mcquant">mcquant</a> engine runs this check on every price it produces.</figcaption>
+            </div>
+        </figure>
+
+    </div>
+</section>
+
+<section class="section" id="experience">
+    <div class="wrap">
+        <h2>Experience</h2>
+
+        <article class="role role-next grid">
+            <div class="role-meta">
+                <p class="role-org">P&amp;G</p>
+                <p>Jan 15 – Apr 15, 2027</p>
+            </div>
+            <div class="role-body">
+                <h3>Incoming Analytics and Insights Intern</h3>
+                <p class="soon">Coming Soon</p>
+            </div>
+        </article>
+
+        <article class="role grid">
+            <div class="role-meta">
+                <p class="role-org">Nestlé Philippines</p>
+                <p>Makati</p>
+                <p>Apr – Aug 2026</p>
+            </div>
+            <div class="role-body">
+                <h3>Shopper Insights Analytics Intern</h3>
+                <ul class="points">
+                <li><b>National pricing business case.</b> Built a national pricing business case on a proposed price increase, estimating volume response from past increases in their macroeconomic context. Set out the conditions under which it would pay off and flagged the competitor price gap it would create.</li>
+                <li><b>Presented to 7 sales and brand teams.</b> Presented to 7 sales and brand teams during Integrated Commercial Planning and defended regional and channel recommendations under questioning. Several were carried into the resulting plans.</li>
+                <li><b>Where consumers were trading down.</b> Correlated imported fuel inflation and consumer confidence against category mix shifts, by region and channel, to isolate where consumers were trading down.</li>
+                <li><b>Filtering cut from minutes to seconds.</b> Prototyped a Power BI data model to replace a reporting workbook of 10 tabs, seven years and 100,000+ rows. Filtering across several dimensions fell from up to 30 minutes to seconds.</li>
+                <li><b>Vendor data corrected and reissued.</b> Caught syndicated market data that no longer reconciled with the vendor's prior figures, corrected it before publication and escalated each case. The vendor reissued the data.</li>
+                <li><b>Updates automated across 20+ sheets.</b> Automated recurring updates across 20+ of the team's Excel sheets with Power Query.</li>
+                </ul>
+            </div>
+        </article>
+
+        <h3 class="table-title" id="leadership">Leadership</h3>
+        <table class="table leadership" role="table" aria-labelledby="leadership">
+            <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="col">Period</th><th role="columnheader" scope="col">Organization</th><th role="columnheader" scope="col">Role</th><th role="columnheader" scope="col">What I did</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+                    <tr role="row">
+                        <td role="cell" class="c-when">Aug 2024 – Jul 2025</td>
+                        <td role="cell" class="c-org">Archers Consulting Group<span>De La Salle University</span></td>
+                        <th role="rowheader" scope="row" class="c-role">Manager for Corporate Relations</th>
+                        <td role="cell" class="c-what"><p>Ran the partnerships cycle end to end: pitched 50+ companies and closed 4 for ₱300,000+ in combined cash and product support.</p><p>Built a portal for sharing member resumes with partner companies. 5+ members turned its introductions into internships within one tenure.</p><p>Standardized 20+ partnership documents and trained my successors.</p></td>
+                    </tr>
+                    <tr role="row">
+                        <td role="cell" class="c-when">Jan 2024 – Jan 2026</td>
+                        <td role="cell" class="c-org">AWS Archers Learning Club<span>De La Salle University</span></td>
+                        <th role="rowheader" scope="row" class="c-role">Founding Member and Director for External Relations</th>
+                        <td role="cell" class="c-what"><p>Helped establish the club and built its external function from nothing, securing the speakers, venues and partners behind two annual calendars of cloud sessions.</p><p>Built a pipeline of 500+ organizations and wrote the club's first partnership proposal framework, since adopted by successor committees.</p></td>
+                    </tr>
+                    <tr role="row">
+                        <td role="cell" class="c-when">Dec 2022 – Jan 2024</td>
+                        <td role="cell" class="c-org">University Student Government, Executive Board<span>De La Salle University</span></td>
+                        <th role="rowheader" scope="row" class="c-role">Chief of Staff</th>
+                        <td role="cell" class="c-what"><p>Implemented 10+ organizational initiatives across training, internal policy, crisis response and structural reorganization.</p><p>Handled 90+ personnel cases, from appointments and resignations to grievances.</p></td>
+                    </tr>
+                    <tr role="row">
+                        <td role="cell" class="c-when">Sep 2023 – Dec 2024</td>
+                        <td role="cell" class="c-org">Affiliated Stanford Entrepreneurial Society Manila<span>Manila</span></td>
+                        <th role="rowheader" scope="row" class="c-role">Partnerships Officer</th>
+                        <td role="cell" class="c-what"><p>Secured 5+ partner organizations and 2+ speakers for events and yearlong programs, growing the contact base by 300+.</p></td>
+                    </tr>
+            </tbody>
+        </table>
+        <p class="note">Also: Assistant Head for Digital &amp; Tech Support at the USG Judiciary, where I led the overhaul of its website; Academic Coordinator at Google Developer Student Club DLSU; Marketing Executive at the La Salle Debate Society; and member of the DLSU Investors' Society.</p>
+    </div>
+</section>
+
+<section class="section" id="work">
+    <div class="wrap">
+        <h2>Work</h2>
+        <p class="lead section-lead">The four projects I'd walk you through first, then the rest.</p>
+
+        <article class="project p-mcquant grid" id="mcquant" data-project="mcquant">
+            <header class="project-head">
+                <h3>mcquant: a Monte Carlo engine that checks its own answers</h3>
+                <p class="meta"><span>Quantitative finance</span> <span>Personal project, 2026</span></p>
+            </header>
+            <dl class="figures">
+                <div><dt>variance reduction on an Asian call option</dt><dd>33,700×</dd></div>
+                <div><dt>validation benchmarks pass</dt><dd>13 of 13</dd></div>
+                <div><dt>tests, at 98% coverage</dt><dd>299</dd></div>
+            </dl>
+            <div class="project-text">
+                <p>A Python library that prices options, measures portfolio risk and values companies by simulation. Every simulated price must land within four standard errors of an independent exact answer.</p>
+                <p>Includes a full valuation of Monde Nissin (PSE: MONDE) from public filings: DCF, a 50,000-run Monte Carlo DCF, trading comps and a live Excel model.</p>
+                <p class="tools">Python, NumPy, SciPy, pandas, Streamlit, pytest, Hypothesis, GitHub Actions</p>
+                <p><a class="link" href="https://github.com/karlOrdinario/mcquant" target="_blank" rel="noopener noreferrer">View mcquant on GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+            <figure class="exhibit" id="exhibit-2">
+                <figcaption class="exhibit-title">Exhibit 2. Monde Nissin value per share, by method</figcaption>
+                <div class="ff" role="img" aria-label="Range of value per share by method. DCF Monte Carlo: 7.23 to 11.37 pesos. DCF sensitivity: 8.18 to 12.29. Trading comps on EV to EBITDA: 6.52 to 9.63. Trading comps on P/E: 5.81 to 8.91. Analyst price targets: 5.35 to 12.30. 52-week trading range: 5.61 to 7.46. Market price: 6.40.">
+                    <div class="ff-plot">
+                        <span class="ff-grid"><i></i><i></i><i></i><i></i><i></i></span>
+                        <span class="ff-price">Market price ₱6.40</span>
+                        <div class="ff-row is-ours" style="--lo:7.23;--hi:11.37;--mid:9.02">
+                            <span class="ff-name">DCF Monte Carlo</span><span class="ff-range">₱7.23 – 11.37</span>
+                            <span class="ff-track"><span class="ff-bar"><i></i></span><span class="ff-lo">₱7.23</span><span class="ff-hi">11.37</span></span>
+                        </div>
+                        <div class="ff-row" style="--lo:8.18;--hi:12.29;--mid:9.74">
+                            <span class="ff-name">DCF sensitivity</span><span class="ff-range">₱8.18 – 12.29</span>
+                            <span class="ff-track"><span class="ff-bar"><i></i></span><span class="ff-lo">₱8.18</span><span class="ff-hi">12.29</span></span>
+                        </div>
+                        <div class="ff-row" style="--lo:6.52;--hi:9.63;--mid:7.86">
+                            <span class="ff-name">Comps, EV/EBITDA</span><span class="ff-range">₱6.52 – 9.63</span>
+                            <span class="ff-track"><span class="ff-bar"><i></i></span><span class="ff-lo">₱6.52</span><span class="ff-hi">9.63</span></span>
+                        </div>
+                        <div class="ff-row" style="--lo:5.81;--hi:8.91;--mid:7.30">
+                            <span class="ff-name">Comps, P/E</span><span class="ff-range">₱5.81 – 8.91</span>
+                            <span class="ff-track"><span class="ff-bar"><i></i></span><span class="ff-lo">₱5.81</span><span class="ff-hi">8.91</span></span>
+                        </div>
+                        <div class="ff-row" style="--lo:5.35;--hi:12.30;--mid:8.79">
+                            <span class="ff-name">Analyst price targets</span><span class="ff-range">₱5.35 – 12.30</span>
+                            <span class="ff-track"><span class="ff-bar"><i></i></span><span class="ff-lo">₱5.35</span><span class="ff-hi">12.30</span></span>
+                        </div>
+                        <div class="ff-row" style="--lo:5.61;--hi:7.46">
+                            <span class="ff-name">52-week trading range</span><span class="ff-range">₱5.61 – 7.46</span>
+                            <span class="ff-track"><span class="ff-bar"></span><span class="ff-lo">₱5.61</span><span class="ff-hi">7.46</span></span>
+                        </div>
+                        <span class="ff-now"></span>
+                    </div>
+                    <div class="ff-axis"><span>₱5</span><span>₱7</span><span>₱9</span><span>₱11</span><span>₱13</span></div>
+                </div>
+                <p class="source">Market price ₱6.40 on 6 November 2026. A learning project on public information, not investment advice.</p>
+            </figure>
+        </article>
+
+        <article class="project p-regime grid" id="regime-switching" data-project="regime-switching">
+            <div class="project-text">
+                <h3>Regime-switching portfolio model</h3>
+                <p class="meta"><span>Quantitative finance</span> <span>Personal project, 2026</span></p>
+                <p>A Hidden Markov Model reads calm and turbulent markets from price data, and the portfolio switches between a maximum-Sharpe allocation and a minimum-volatility one that caps equity at 30%.</p>
+                <p>Features are lagged a day to avoid look-ahead bias, and the model is retrained every month on an expanding window.</p>
+                <dl class="figures">
+                    <div><dt>years of market data</dt><dd>16</dd></div>
+                    <div><dt>monthly walk-forward rebalances</dt><dd>164</dd></div>
+                    <div><dt>stress periods found unprompted: 2011, 2018, 2020, 2022</dt><dd>4</dd></div>
+                </dl>
+                <p class="tools">Python, hmmlearn, PyPortfolioOpt, scikit-learn, pandas, Yahoo Finance data</p>
+                <p><a class="link" href="https://github.com/karlOrdinario/Portfolio-Optimizer" target="_blank" rel="noopener noreferrer">View the optimizer on GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+            <figure class="exhibit" id="exhibit-3">
+                <figcaption class="exhibit-title" id="ex3">Exhibit 3. Walk-forward backtest, 2013 to 2026</figcaption>
+                <table class="backtest" aria-labelledby="ex3">
+                    <thead><tr><th scope="col"><span class="sr-only">Metric</span></th><th scope="col" class="ours">Regime-switching</th><th scope="col">60/40</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Maximum drawdown</th><td class="ours">−13.6%</td><td>−27.2%</td></tr>
+                        <tr><th scope="row">Annual volatility</th><td class="ours">6.3%</td><td>10.5%</td></tr>
+                        <tr><th scope="row">Sharpe ratio</th><td class="ours">0.98</td><td>0.89</td></tr>
+                    </tbody>
+                </table>
+                <p class="source">SPY, TLT, GLD and SHV, rebalanced monthly. The model was in its turbulent state about 35% of the time.</p>
+            </figure>
+        </article>
+
+        <article class="project p-checker grid" id="availability-checker" data-project="availability-checker">
+            <div class="project-text">
+                <h3>Online Availability Checker</h3>
+                <p class="meta"><span>Automation</span> <span>Built on my own initiative at Nestlé Philippines, 2026</span></p>
+                <p class="lead">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
+            </div>
+            <figure class="exhibit" id="exhibit-4">
+                <figcaption class="exhibit-title">Exhibit 4. Time to check one listing</figcaption>
+                <div class="bars" role="img" aria-label="Checking one listing took about 28 seconds by hand and 2.6 seconds with the tool.">
+                    <span class="bar-name">By hand</span>
+                    <span class="bar"><i style="--w:1"></i><b>28 s</b></span>
+                    <span class="bar-name">With the tool</span>
+                    <span class="bar bar-ours"><i style="--w:.092857"></i><b>2.6 s</b></span>
+                </div>
+                <p class="source">Measured on a full run. About eleven times faster per listing.</p>
+            </figure>
+            <div class="project-after">
+                <ul class="run-in">
+                    <li><b>254</b> listings checked, nearly double the manual coverage.</li>
+                    <li><b>11 min</b> for a full run across 3 marketplaces.</li>
+                    <li><b>26 pages</b> of handover manual, so the team can run it without me.</li>
+                </ul>
+                <p>Accuracy is guarded by a regression test against listings of known status. Now in user acceptance testing.</p>
+                <p class="tools">Python, Playwright, openpyxl</p>
+            </div>
+        </article>
+
+        <article class="project p-bot grid" id="phillexbot" data-project="phillexbot">
+            <div class="project-text">
+                <h3>PhilLexBot: a chatbot for Philippine legal contracts</h3>
+                <p class="meta"><span>AI</span> <span>Undergraduate thesis, defended, team of four</span></p>
+                <p>Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
+                <p>I traced the weaker answer scores to the privacy-masking trade-off.</p>
+                <p class="tools">Python, Gemini, Qdrant, LangChain, RAGAS, Microsoft Presidio</p>
+            </div>
+            <figure class="exhibit" id="exhibit-5">
+                <figcaption class="exhibit-title">Exhibit 5. How a question gets answered</figcaption>
+                <ol class="steps">
+                    <li><b>Mask</b> <span>Personal data is hidden with Microsoft Presidio before anything else sees the contract.</span></li>
+                    <li><b>Split</b> <span>Gemini breaks the contract into chunks that keep each clause whole.</span></li>
+                    <li><b>Retrieve</b> <span>Qdrant finds the clauses closest to the question.</span></li>
+                    <li><b>Answer</b> <span>The reply uses only those clauses and cites the section.</span></li>
+                </ol>
+            </figure>
+            <dl class="figures">
+                <div><dt>retrieval precision, evaluated with RAGAS</dt><dd>0.81</dd></div>
+                <div><dt>questions across 5 contract types</dt><dd>75</dd></div>
+                <div><dt>clarity rating from users</dt><dd>4.21 / 5</dd></div>
+            </dl>
+        </article>
+
+        <div class="more" id="more-projects">
+            <h3 class="table-title" id="moreTitle">More projects</h3>
+            <table class="table more-table" role="table" aria-labelledby="moreTitle">
+                <thead role="rowgroup">
+                    <tr role="row"><th role="columnheader" scope="col">Project</th><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Built with</th><th role="columnheader" scope="col">Link</th></tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row" class="cat"><th role="rowheader" scope="rowgroup" colspan="4">Cloud &amp; web</th></tr>
+                    <tr role="row" class="item" id="neon-pulse" data-project="neon-pulse">
+                        <th role="rowheader" scope="row" class="c-name">Neon Pulse: highly available AWS architecture<span class="result">Final project, perfect score</span></th>
+                        <td role="cell" class="c-what">The brief asked for a single web server. I deployed two to four across three Availability Zones behind a load balancer, scaled by CloudWatch alarms, then terminated a live instance to confirm the site kept serving.</td>
+                        <td role="cell" class="c-tools">AWS VPC, EC2, ALB, Auto Scaling, CloudWatch</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                    <tr role="row" class="item" id="inventory-audit" data-project="inventory-audit">
+                        <th role="rowheader" scope="row" class="c-name">Smart Inventory &amp; Financial Audit System<span class="result">Stock movements and audit logs are written in one transaction, so they can't drift apart</span></th>
+                        <td role="cell" class="c-what">A supply-chain app that sells perishable stock first-expired, first-out, with a live dashboard and Excel audit exports.</td>
+                        <td role="cell" class="c-tools">Java, Spring Boot, MySQL, Chart.js, SheetJS</td>
+                        <td role="cell" class="c-link"><a class="link" href="https://github.com/karlOrdinario/InventorySystem" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Smart Inventory &amp; Financial Audit System (opens in a new tab)</span></a></td>
+                    </tr>
+                    <tr role="row" class="item" id="condo-review" data-project="condo-review">
+                        <th role="rowheader" scope="row" class="c-name">Condo Review Platform<span class="result">34% faster page loads after query optimization</span></th>
+                        <td role="cell" class="c-what">A site for reviewing condominiums, with accounts, search filters and ratings.</td>
+                        <td role="cell" class="c-tools">Express.js, MongoDB, JavaScript, Vercel</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                    <tr role="row" class="item" id="cookie-store" data-project="cookie-store">
+                        <th role="rowheader" scope="row" class="c-name">E-Commerce Cookie Store</th>
+                        <td role="cell" class="c-what">An online store with ordering, order tracking and online payments.</td>
+                        <td role="cell" class="c-tools">Next.js, Medusa.js, MongoDB</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                </tbody>
+                <tbody role="rowgroup">
+                    <tr role="row" class="cat"><th role="rowheader" scope="rowgroup" colspan="4">Data &amp; AI</th></tr>
+                    <tr role="row" class="item" id="steam-analytics" data-project="steam-analytics">
+                        <th role="rowheader" scope="row" class="c-name">Steam Platform Analytics Dashboard<span class="result">About 40% faster data exploration</span></th>
+                        <td role="cell" class="c-what">A web app for exploring gaming habits on Steam: games played, hours logged and platform use, sliced with OLAP operations.</td>
+                        <td role="cell" class="c-tools">SQL, Supabase, JavaScript, HTML/CSS</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                    <tr role="row" class="item" id="household-income" data-project="household-income">
+                        <th role="rowheader" scope="row" class="c-name">Household Income Classification<span class="result">KNN came out best at 84% accuracy</span></th>
+                        <td role="cell" class="c-what">Compared k-nearest neighbors, logistic regression and Naive Bayes on accuracy, precision and recall.</td>
+                        <td role="cell" class="c-tools">Python, scikit-learn, pandas</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                    <tr role="row" class="item" id="watchmen" data-project="watchmen">
+                        <th role="rowheader" scope="row" class="c-name">The Watchmen: enlistment monitor</th>
+                        <td role="cell" class="c-what">A Discord bot that watches DLSU course availability and alerts students the moment a slot opens.</td>
+                        <td role="cell" class="c-tools">Python, Discord API</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                    <tr role="row" class="item" id="ai-automations" data-project="ai-automations">
+                        <th role="rowheader" scope="row" class="c-name">Personal AI automations</th>
+                        <td role="cell" class="c-what">Claude scans Philippine FMCG market developments for me and keeps a Notion tracker of internship and graduate roles up to date.</td>
+                        <td role="cell" class="c-tools">Claude, Notion</td>
+                        <td role="cell" class="c-link"></td>
+                    </tr>
+                </tbody>
+                <tbody role="rowgroup">
+                    <tr role="row" class="cat"><th role="rowheader" scope="rowgroup" colspan="4">Coursework &amp; design</th></tr>
+                    <tr role="row" class="item" id="vending-machine" data-project="vending-machine">
+                        <th role="rowheader" scope="row" class="c-name">Java Vending Machine</th>
+                        <td role="cell" class="c-what">A desktop vending machine simulator with sound, a maintenance mode and a record of every transaction.</td>
+                        <td role="cell" class="c-tools">Java, Swing, MVC</td>
+                        <td role="cell" class="c-link"><a class="link" href="https://github.com/karlOrdinario/vending-machine-simulator" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Java Vending Machine (opens in a new tab)</span></a></td>
+                    </tr>
+                    <tr role="row" class="item" id="messenger-simulator" data-project="messenger-simulator">
+                        <th role="rowheader" scope="row" class="c-name">Messenger Simulator<span class="result">About 1,700 lines of C</span></th>
+                        <td role="cell" class="c-what">A terminal messaging app: accounts with password recovery, private and group messages, announcements and an admin module.</td>
+                        <td role="cell" class="c-tools">C</td>
+                        <td role="cell" class="c-link"><a class="link" href="https://github.com/karlOrdinario/messenger-simulator" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Messenger Simulator (opens in a new tab)</span></a></td>
+                    </tr>
+                    <tr role="row" class="item" id="alien-shooter" data-project="alien-shooter">
+                        <th role="rowheader" scope="row" class="c-name">Terminal Alien Shooter</th>
+                        <td role="cell" class="c-what">My first C project: a turn-based shooter where DLSU defends its border from three rival schools. Random spawns, and 100 points to win.</td>
+                        <td role="cell" class="c-tools">C</td>
+                        <td role="cell" class="c-link"><a class="link" href="https://github.com/karlOrdinario/alien-shooter-game" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Terminal Alien Shooter (opens in a new tab)</span></a></td>
+                    </tr>
+                    <tr role="row" class="item" id="health-card" data-project="health-card">
+                        <th role="rowheader" scope="row" class="c-name">Health Card Mobile Interface<span class="result">Approved by the client</span></th>
+                        <td role="cell" class="c-what">A freelance mobile app prototype that links a physical medical card to a patient's digital history.</td>
+                        <td role="cell" class="c-tools">Figma</td>
+                        <td role="cell" class="c-link"><a class="link" href="https://www.figma.com/proto/MvYYHXB99CEejUsWrHV52h/Kapwakard-Draft?node-id=77-211&p=f&t=vPYhg0sK23iMa078-1&scaling=scale-down&content-scaling=fixed&page-id=77%3A137&starting-point-node-id=77%3A211&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Prototype<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only">: Health Card Mobile Interface (opens in a new tab)</span></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="wrap grid">
+        <h2>Skills</h2>
+        <div class="skills-body">
+            <dl class="skills">
+                <div><dt>Analytics</dt><dd>Power BI (DAX, Power Query), Advanced Excel, PowerPoint, SQL, pricing and scenario analysis, market and competitor analysis, statistical and time-series analysis, market research synthesis (Nielsen, Kantar, PSA)</dd></div>
+                <div><dt>Programming</dt><dd>Python (pandas, NumPy, scikit-learn, Playwright, openpyxl), SQL, Java, JavaScript, TypeScript, Go, C, C++, HTML/CSS</dd></div>
+                <div><dt>Quantitative finance</dt><dd>Monte Carlo simulation, derivatives pricing, VaR and CVaR, DCF valuation and financial modeling, portfolio construction and backtesting, SciPy, hmmlearn, PyPortfolioOpt, Streamlit</dd></div>
+                <div><dt>AI and LLMs</dt><dd>Retrieval-augmented generation, Gemini API, LangChain, Qdrant, RAGAS evaluation, Microsoft Presidio, Claude Code, prompt engineering</dd></div>
+                <div><dt>Cloud and data</dt><dd>AWS (VPC, EC2, Application Load Balancer, Auto Scaling, CloudWatch, S3, RDS, Lambda, DynamoDB), PostgreSQL, MySQL, MongoDB, Supabase, relational schema design, dimensional modeling, OLAP</dd></div>
+                <div><dt>Software</dt><dd>Spring Boot, React, Next.js, Express.js, Git and GitHub, GitHub Actions, pytest, Chart.js, Figma, Vercel</dd></div>
+                <div><dt>Languages</dt><dd>English (full professional proficiency), Filipino (native)</dd></div>
+            </dl>
+            <h3 class="table-title" id="soft">Soft skills</h3>
+            <table class="table soft" aria-labelledby="soft">
+                <thead><tr><th scope="col">Skill</th><th scope="col">Evidence</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Case structuring</th><td>A month of structured case practice with CaseCoach: breaking a business problem into parts and landing on a recommendation.</td></tr>
+                    <tr><th scope="row">Problem solving</th><td>Built a national pricing business case at Nestlé and traced where consumers were trading down.</td></tr>
+                    <tr><th scope="row">Presentation</th><td>Presented to 7 sales and brand teams and defended recommendations under questioning.</td></tr>
+                    <tr><th scope="row">Negotiation</th><td>Pitched 50+ companies and closed ₱300,000+ in sponsorships, negotiating the terms of each.</td></tr>
+                    <tr><th scope="row">Leadership</th><td>Chief of Staff of the University Student Government, and manager and director roles in two more organizations.</td></tr>
+                    <tr><th scope="row">Communication</th><td>Wrote 30 to 40 page market research reports and a 26-page handover manual.</td></tr>
+                    <tr><th scope="row">Relationship building</th><td>Built a partnership pipeline of 500+ organizations and trained my successors.</td></tr>
+                    <tr><th scope="row">Stakeholder management</th><td>Worked with sales teams, brand managers and department leadership, and escalated data errors to vendors until they reissued corrected figures.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="wrap grid">
+        <h2>About</h2>
+        <div class="about-body">
+            <p class="about-lead">I'm Karl, based in Makati. I study Computer Science at De La Salle University, majoring in Software Technology, and I'm on track to graduate in February 2027.</p>
+            <p>Most of what I do sits between a business question and the data that can answer it. At Nestlé that meant pricing, category mix and syndicated market data. On my own it has meant options, portfolios and company valuation. In both I want to own the outcome as well as the analysis.</p>
+            <p>Outside of that I've spent four years in student organizations, mostly doing partnerships: pitching companies, negotiating sponsorships and building the systems that outlast my term.</p>
+            <table class="data about-data">
+                <caption class="sr-only">Education, credentials and location</caption>
+                <tbody>
+                    <tr><th scope="row">Degree</th><td>BS Computer Science, Major in Software Technology</td></tr>
+                    <tr><th scope="row">University</th><td>De La Salle University, Manila</td></tr>
+                    <tr><th scope="row">Graduating</th><td>February 2027</td></tr>
+                    <tr><th scope="row">Honors</th><td>Dean's List awardee</td></tr>
+                    <tr><th scope="row">Credentials</th><td>AWS Certified Cloud Practitioner (2026). AWS Academy Graduate, Cloud Foundations (2026). AWS Certified Solutions Architect – Associate in progress.</td></tr>
+                    <tr><th scope="row">Coursework</th><td>Probability &amp; Statistics, Linear Algebra, Data Analytics Algorithms, Database Management, Artificial Intelligence, Software Engineering, DevOps, Cloud Computing</td></tr>
+                    <tr><th scope="row">Location</th><td>Makati, Philippines</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="cover" id="contact">
+    <div class="wrap grid">
+        <h2>I'm available full-time from February 2027.</h2>
+        <p class="cover-text">I'm looking for analyst and engineering roles in strategy and analytics, finance and markets, and cloud and software. Before then I can take on internships and project work.</p>
+        <p class="cover-email"><a href="mailto:karlandreiordinario@gmail.com">karlandreiordinario@gmail.com</a></p>
+        <ul class="cover-links">
+            <li><a class="link" href="https://www.linkedin.com/in/karlordinario/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="link" href="https://github.com/karlOrdinario" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="link" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap"><div>
+        <p>© 2026 Karl Andrei Ordinario. Makati, Philippines.</p>
+        <p>Built with plain HTML, CSS and JavaScript</p>
+    </div></div>
+</footer>
+
+</body>
+</html>

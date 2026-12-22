@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karl Andrei Ordinario — Data Analyst & Software Engineer</title>
+
+<!-- Theme before first paint: the visitor's own choice for this visit, otherwise light by day and dark by night. -->
+<script>
+(function () {
+  var t = null;
+  try { t = sessionStorage.getItem('ko-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    var h = new Date().getHours();
+    t = (h >= 6 && h < 18) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.classList.add('js');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&family=Sofia+Sans+Extra+Condensed:wght@600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v5/style.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F6C21C'/%3E%3Ctext x='8' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%2317191C'%3EKO%3C/text%3E%3Crect x='51' y='37' width='7' height='7' fill='%23C53823'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://karlordinario.vercel.app/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E3E7E6">
+
+<meta name="title" content="Karl Andrei Ordinario — Data Analyst & Software Engineer">
+<meta name="description" content="Portfolio of Karl Andrei Ordinario: final-year BS Computer Science student at De La Salle University and former Shopper Insights Analytics Intern at Nestlé Philippines. Commercial analytics, quantitative finance, AI and cloud projects.">
+<meta name="keywords" content="Karl Andrei Ordinario, Karl Ordinario, Data Analyst, Data Analytics, Quantitative Finance, Monte Carlo, Portfolio Optimization, Software Engineer, DLSU, De La Salle University, Computer Science, Makati, Manila, Nestlé, FMCG, Power BI, Python, SQL, AWS, Machine Learning, RAG">
+<meta name="author" content="Karl Andrei Ordinario">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karlordinario.vercel.app/">
+<meta property="og:title" content="Karl Andrei Ordinario — Data Analyst & Software Engineer">
+<meta property="og:description" content="Final-year Computer Science student at De La Salle University and former Shopper Insights Analytics Intern at Nestlé Philippines. Commercial analytics, quantitative finance, AI and cloud projects.">
+<meta property="og:image" content="https://karlordinario.vercel.app/banner630.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://karlordinario.vercel.app/">
+<meta name="twitter:title" content="Karl Andrei Ordinario — Data Analyst & Software Engineer">
+<meta name="twitter:description" content="Final-year Computer Science student at De La Salle University and former Shopper Insights Analytics Intern at Nestlé Philippines. Commercial analytics, quantitative finance, AI and cloud projects.">
+<meta name="twitter:image" content="https://karlordinario.vercel.app/banner630.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Karl Andrei Ordinario",
+  "url": "https://karlordinario.vercel.app/",
+  "jobTitle": "Data Analyst & Software Engineer",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "De La Salle University" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Makati", "addressCountry": "PH" },
+  "sameAs": ["https://www.linkedin.com/in/karlordinario/", "https://github.com/karlOrdinario"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Pack artwork, drawn once from each project's own numbers and used on the pack and on its flat carton. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- 254 listings: 16 squares to a row, 14 in the last -->
+    <path id="squares" d="M0 0h7v7h-7zM10 0h7v7h-7zM20 0h7v7h-7zM30 0h7v7h-7zM40 0h7v7h-7zM50 0h7v7h-7zM60 0h7v7h-7zM70 0h7v7h-7zM80 0h7v7h-7zM90 0h7v7h-7zM100 0h7v7h-7zM110 0h7v7h-7zM120 0h7v7h-7zM130 0h7v7h-7zM140 0h7v7h-7zM150 0h7v7h-7zM0 10h7v7h-7zM10 10h7v7h-7zM20 10h7v7h-7zM30 10h7v7h-7zM40 10h7v7h-7zM50 10h7v7h-7zM60 10h7v7h-7zM70 10h7v7h-7zM80 10h7v7h-7zM90 10h7v7h-7zM100 10h7v7h-7zM110 10h7v7h-7zM120 10h7v7h-7zM130 10h7v7h-7zM140 10h7v7h-7zM150 10h7v7h-7zM0 20h7v7h-7zM10 20h7v7h-7zM20 20h7v7h-7zM30 20h7v7h-7zM40 20h7v7h-7zM50 20h7v7h-7zM60 20h7v7h-7zM70 20h7v7h-7zM80 20h7v7h-7zM90 20h7v7h-7zM100 20h7v7h-7zM110 20h7v7h-7zM120 20h7v7h-7zM130 20h7v7h-7zM140 20h7v7h-7zM150 20h7v7h-7zM0 30h7v7h-7zM10 30h7v7h-7zM20 30h7v7h-7zM30 30h7v7h-7zM40 30h7v7h-7zM50 30h7v7h-7zM60 30h7v7h-7zM70 30h7v7h-7zM80 30h7v7h-7zM90 30h7v7h-7zM100 30h7v7h-7zM110 30h7v7h-7zM120 30h7v7h-7zM130 30h7v7h-7zM140 30h7v7h-7zM150 30h7v7h-7zM0 40h7v7h-7zM10 40h7v7h-7zM20 40h7v7h-7zM30 40h7v7h-7zM40 40h7v7h-7zM50 40h7v7h-7zM60 40h7v7h-7zM70 40h7v7h-7zM80 40h7v7h-7zM90 40h7v7h-7zM100 40h7v7h-7zM110 40h7v7h-7zM120 40h7v7h-7zM130 40h7v7h-7zM140 40h7v7h-7zM150 40h7v7h-7zM0 50h7v7h-7zM10 50h7v7h-7zM20 50h7v7h-7zM30 50h7v7h-7zM40 50h7v7h-7zM50 50h7v7h-7zM60 50h7v7h-7zM70 50h7v7h-7zM80 50h7v7h-7zM90 50h7v7h-7zM100 50h7v7h-7zM110 50h7v7h-7zM120 50h7v7h-7zM130 50h7v7h-7zM140 50h7v7h-7zM150 50h7v7h-7zM0 60h7v7h-7zM10 60h7v7h-7zM20 60h7v7h-7zM30 60h7v7h-7zM40 60h7v7h-7zM50 60h7v7h-7zM60 60h7v7h-7zM70 60h7v7h-7zM80 60h7v7h-7zM90 60h7v7h-7zM100 60h7v7h-7zM110 60h7v7h-7zM120 60h7v7h-7zM130 60h7v7h-7zM140 60h7v7h-7zM150 60h7v7h-7zM0 70h7v7h-7zM10 70h7v7h-7zM20 70h7v7h-7zM30 70h7v7h-7zM40 70h7v7h-7zM50 70h7v7h-7zM60 70h7v7h-7zM70 70h7v7h-7zM80 70h7v7h-7zM90 70h7v7h-7zM100 70h7v7h-7zM110 70h7v7h-7zM120 70h7v7h-7zM130 70h7v7h-7zM140 70h7v7h-7zM150 70h7v7h-7zM0 80h7v7h-7zM10 80h7v7h-7zM20 80h7v7h-7zM30 80h7v7h-7zM40 80h7v7h-7zM50 80h7v7h-7zM60 80h7v7h-7zM70 80h7v7h-7zM80 80h7v7h-7zM90 80h7v7h-7zM100 80h7v7h-7zM110 80h7v7h-7zM120 80h7v7h-7zM130 80h7v7h-7zM140 80h7v7h-7zM150 80h7v7h-7zM0 90h7v7h-7zM10 90h7v7h-7zM20 90h7v7h-7zM30 90h7v7h-7zM40 90h7v7h-7zM50 90h7v7h-7zM60 90h7v7h-7zM70 90h7v7h-7zM80 90h7v7h-7zM90 90h7v7h-7zM100 90h7v7h-7zM110 90h7v7h-7zM120 90h7v7h-7zM130 90h7v7h-7zM140 90h7v7h-7zM150 90h7v7h-7zM0 100h7v7h-7zM10 100h7v7h-7zM20 100h7v7h-7zM30 100h7v7h-7zM40 100h7v7h-7zM50 100h7v7h-7zM60 100h7v7h-7zM70 100h7v7h-7zM80 100h7v7h-7zM90 100h7v7h-7zM100 100h7v7h-7zM110 100h7v7h-7zM120 100h7v7h-7zM130 100h7v7h-7zM140 100h7v7h-7zM150 100h7v7h-7zM0 110h7v7h-7zM10 110h7v7h-7zM20 110h7v7h-7zM30 110h7v7h-7zM40 110h7v7h-7zM50 110h7v7h-7zM60 110h7v7h-7zM70 110h7v7h-7zM80 110h7v7h-7zM90 110h7v7h-7zM100 110h7v7h-7zM110 110h7v7h-7zM120 110h7v7h-7zM130 110h7v7h-7zM140 110h7v7h-7zM150 110h7v7h-7zM0 120h7v7h-7zM10 120h7v7h-7zM20 120h7v7h-7zM30 120h7v7h-7zM40 120h7v7h-7zM50 120h7v7h-7zM60 120h7v7h-7zM70 120h7v7h-7zM80 120h7v7h-7zM90 120h7v7h-7zM100 120h7v7h-7zM110 120h7v7h-7zM120 120h7v7h-7zM130 120h7v7h-7zM140 120h7v7h-7zM150 120h7v7h-7zM0 130h7v7h-7zM10 130h7v7h-7zM20 130h7v7h-7zM30 130h7v7h-7zM40 130h7v7h-7zM50 130h7v7h-7zM60 130h7v7h-7zM70 130h7v7h-7zM80 130h7v7h-7zM90 130h7v7h-7zM100 130h7v7h-7zM110 130h7v7h-7zM120 130h7v7h-7zM130 130h7v7h-7zM140 130h7v7h-7zM150 130h7v7h-7zM0 140h7v7h-7zM10 140h7v7h-7zM20 140h7v7h-7zM30 140h7v7h-7zM40 140h7v7h-7zM50 140h7v7h-7zM60 140h7v7h-7zM70 140h7v7h-7zM80 140h7v7h-7zM90 140h7v7h-7zM100 140h7v7h-7zM110 140h7v7h-7zM120 140h7v7h-7zM130 140h7v7h-7zM140 140h7v7h-7zM150 140h7v7h-7zM0 150h7v7h-7zM10 150h7v7h-7zM20 150h7v7h-7zM30 150h7v7h-7zM40 150h7v7h-7zM50 150h7v7h-7zM60 150h7v7h-7zM70 150h7v7h-7zM80 150h7v7h-7zM90 150h7v7h-7zM100 150h7v7h-7zM110 150h7v7h-7zM120 150h7v7h-7zM130 150h7v7h-7z"/>
+    <!-- 13 validation benchmarks, opening from one point; the last third belongs to the side of the pack -->
+    <g id="fan" fill="none"><path d="M0 0Q0 -49.2 360 -98.3"/><path d="M0 0Q0 -41 360 -81.9"/><path d="M0 0Q0 -32.8 360 -65.5"/><path d="M0 0Q0 -24.6 360 -49.2"/><path d="M0 0Q0 -16.4 360 -32.8"/><path d="M0 0Q0 -8.2 360 -16.4"/><path d="M0 0Q0 0 360 0"/><path d="M0 0Q0 8.2 360 16.4"/><path d="M0 0Q0 16.4 360 32.8"/><path d="M0 0Q0 24.6 360 49.2"/><path d="M0 0Q0 32.8 360 65.5"/><path d="M0 0Q0 41 360 81.9"/><path d="M0 0Q0 49.2 360 98.3"/></g>
+    <!-- maximum drawdown, 13.6 against 27.2, at the same scale -->
+    <g id="wedges"><path fill="#C53823" d="M0 0H82V27.2Z"/><path fill="#17191C" d="M90 0H172V54.4Z"/></g>
+    <!-- eleven lines of a contract, the clause that was found in full white -->
+    <g id="clause"><path opacity=".42" d="M0 0H128v6H0zM0 9.5H120v6H0zM0 19H126v6H0zM0 28.5H90v6H0zM0 76H128v6H0zM0 85.5H118v6H0zM0 95H84v6H0z"/><path d="M0 38H128v6H0zM0 47.5H124v6H0zM0 57H128v6H0zM0 66.5H70v6H0z"/></g>
+    <path id="out" d="M5 11 11.2 4.8M6 4.5h5.5V10"/>
+  </defs>
+</svg>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="mark" href="#top">Karl Ordinario</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="icon" id="themeToggle" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn-line btn-head" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a>
+    <button type="button" class="icon" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path class="bars" d="M2 5.5h20M2 12h20M2 18.5h20"/><path class="x" d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg>
+    </button>
+  </div>
+  <div class="menu" id="mobileMenu" hidden>
+    <nav class="wrap" aria-label="Mobile">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="https://www.linkedin.com/in/karlordinario/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="https://github.com/karlOrdinario" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="menu-mail" href="mailto:karlandreiordinario@gmail.com">karlandreiordinario@gmail.com</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-copy">
+    <h1>Karl Andrei Ordinario</h1>
+    <p class="lead">Data analyst and software engineer. I work on commercial analytics, quantitative finance and the software underneath them.</p>
+    <p class="status">Open to strategy, analyst and finance roles. <span>Graduating February 2027.</span></p>
+    <div class="cta">
+      <a class="btn btn-solid" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open resume<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="btn btn-line" href="#work">See my work</a>
+      <a class="mail" href="mailto:karlandreiordinario@gmail.com">Email me</a>
+    </div>
+  </div>
+
+  <!-- The shelf. Without JavaScript each control is a link to the project's article; scene.js turns
+       them into buttons that pick the pack up and show its back. -->
+  <div class="shelf" id="shelf">
+    <p class="wrap hint">Pick a pack to read its facts.</p>
+    <div class="stage">
+      <div class="bay">
+        <div class="slot" style="--w:190;--h:286;--d:92;--r:-13">
+          <p class="tag" aria-hidden="true">Automation</p>
+          <a class="pick" href="#availability-checker" data-name="Online Availability Checker" data-facts="facts-checker" aria-label="Online Availability Checker, read more"></a>
+          <i class="sh sh-wall" aria-hidden="true"></i><i class="sh sh-cast" aria-hidden="true"></i><i class="sh sh-base" aria-hidden="true"></i>
+          <div class="pack pack-checker">
+            <div class="face front" aria-hidden="true">
+              <p class="name">Online Availability Checker</p>
+              <svg class="art" viewBox="0 0 157 157"><use href="#squares"/></svg>
+              <p class="fig">254</p>
+              <p class="cap">listings checked<span>, nearly double the manual coverage</span></p>
+              <i></i>
+            </div>
+            <div class="face right" aria-hidden="true"><i></i></div>
+            <div class="face left" aria-hidden="true"><i></i></div>
+            <div class="face lid" aria-hidden="true"></div>
+            <div class="face back" id="facts-checker" role="group" aria-label="Online Availability Checker: project facts" aria-hidden="true">
+              <p class="facts-h">Project facts</p>
+              <dl>
+                <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
+                <div><dt>for a full run across 3 marketplaces</dt><dd>11 min</dd></div>
+                <div><dt>of handover manual, so the team can run it without me</dt><dd>26 pages</dd></div>
+              </dl>
+              <p class="built"><b>Built with</b> Python, Playwright, openpyxl</p>
+              <a class="more" href="#availability-checker">Read more<span class="sr-only"> about Online Availability Checker</span></a>
+              <i></i>
+            </div>
+            <i class="core" aria-hidden="true"></i><i class="core" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="slot" style="--w:180;--h:318;--d:84;--r:-14">
+          <p class="tag" aria-hidden="true">Quantitative finance</p>
+          <a class="pick" href="#mcquant" data-name="mcquant" data-facts="facts-mcquant" aria-label="mcquant, read more"></a>
+          <i class="sh sh-wall" aria-hidden="true"></i><i class="sh sh-cast" aria-hidden="true"></i><i class="sh sh-base" aria-hidden="true"></i>
+          <div class="pack pack-mcquant">
+            <div class="face front" aria-hidden="true">
+              <p class="name">mcquant</p>
+              <svg class="art" viewBox="0 -86 164 172"><use href="#fan"/></svg>
+              <p class="fig">33,700×</p>
+              <p class="cap">variance reduction<span> on an Asian call option</span></p>
+              <i></i>
+            </div>
+            <div class="face right" aria-hidden="true"><svg class="art" viewBox="164 -86 84 172"><use href="#fan"/></svg><i></i></div>
+            <div class="face left" aria-hidden="true"><i></i></div>
+            <div class="face lid" aria-hidden="true"></div>
+            <div class="face back" id="facts-mcquant" role="group" aria-label="mcquant: project facts" aria-hidden="true">
+              <p class="facts-h">Project facts</p>
+              <dl>
+                <div><dt>variance reduction on an Asian call option</dt><dd>33,700×</dd></div>
+                <div><dt>validation benchmarks pass</dt><dd>13 of 13</dd></div>
+                <div><dt>tests, at 98% coverage</dt><dd>299</dd></div>
+              </dl>
+              <p class="built"><b>Built with</b> Python, NumPy, SciPy, pandas, Streamlit, pytest, Hypothesis, GitHub Actions</p>
+              <a class="more" href="#mcquant">Read more<span class="sr-only"> about mcquant</span></a>
+              <i></i>
+            </div>
+            <i class="core" aria-hidden="true"></i><i class="core" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+      <div class="bay">
+        <div class="slot" style="--w:204;--h:232;--d:108;--r:-16">
+          <p class="tag" aria-hidden="true">Quantitative finance</p>
+          <a class="pick" href="#regime-switching" data-name="Regime-switching portfolio model" data-facts="facts-regime" aria-label="Regime-switching portfolio model, read more"></a>
+          <i class="sh sh-wall" aria-hidden="true"></i><i class="sh sh-cast" aria-hidden="true"></i><i class="sh sh-base" aria-hidden="true"></i>
+          <div class="pack pack-regime">
+            <div class="face front" aria-hidden="true">
+              <p class="name">Regime-switching portfolio model</p>
+              <svg class="art" viewBox="0 0 172 54.4"><use href="#wedges"/></svg>
+              <p class="fig">−13.6%</p>
+              <p class="cap">maximum drawdown<span>, against −27.2% for 60/40</span></p>
+              <i></i>
+            </div>
+            <div class="face right" aria-hidden="true"><i></i></div>
+            <div class="face left" aria-hidden="true"><i></i></div>
+            <div class="face lid" aria-hidden="true"></div>
+            <div class="face back" id="facts-regime" role="group" aria-label="Regime-switching portfolio model: project facts" aria-hidden="true">
+              <p class="facts-h">Project facts</p>
+              <table>
+                <thead><tr><td></td><th scope="col">Regime-switching</th><th scope="col">60/40</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Maximum drawdown</th><td>−13.6%</td><td>−27.2%</td></tr>
+                  <tr><th scope="row">Annual volatility</th><td>6.3%</td><td>10.5%</td></tr>
+                  <tr><th scope="row">Sharpe ratio</th><td>0.98</td><td>0.89</td></tr>
+                </tbody>
+              </table>
+              <p class="built"><b>Built with</b> Python, hmmlearn, PyPortfolioOpt, scikit-learn, pandas, Yahoo Finance data</p>
+              <a class="more" href="#regime-switching">Read more<span class="sr-only"> about the regime-switching portfolio model</span></a>
+              <i></i>
+            </div>
+            <i class="core" aria-hidden="true"></i><i class="core" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="slot" style="--w:160;--h:288;--d:80;--r:-21">
+          <p class="tag" aria-hidden="true">AI</p>
+          <a class="pick" href="#phillexbot" data-name="PhilLexBot" data-facts="facts-phillexbot" aria-label="PhilLexBot, read more"></a>
+          <i class="sh sh-wall" aria-hidden="true"></i><i class="sh sh-cast" aria-hidden="true"></i><i class="sh sh-base" aria-hidden="true"></i>
+          <div class="pack pack-phillexbot">
+            <div class="face front" aria-hidden="true">
+              <p class="name">PhilLexBot</p>
+              <svg class="art" viewBox="0 0 128 101"><use href="#clause"/></svg>
+              <p class="fig">0.81</p>
+              <p class="cap">retrieval precision<span>, evaluated with RAGAS</span></p>
+              <i></i>
+            </div>
+            <div class="face right" aria-hidden="true"><i></i></div>
+            <div class="face left" aria-hidden="true"><i></i></div>
+            <div class="face lid" aria-hidden="true"></div>
+            <div class="face back" id="facts-phillexbot" role="group" aria-label="PhilLexBot: project facts" aria-hidden="true">
+              <p class="facts-h">Project facts</p>
+              <dl>
+                <div><dt>retrieval precision, evaluated with RAGAS</dt><dd>0.81</dd></div>
+                <div><dt>questions across 5 contract types</dt><dd>75</dd></div>
+                <div><dt>clarity rating from users</dt><dd>4.21 / 5</dd></div>
+              </dl>
+              <p class="built"><b>Built with</b> Python, Gemini, Qdrant, LangChain, RAGAS, Microsoft Presidio</p>
+              <a class="more" href="#phillexbot">Read more<span class="sr-only"> about PhilLexBot</span></a>
+              <i></i>
+            </div>
+            <i class="core" aria-hidden="true"></i><i class="core" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="front-edge">
+    <dl class="wrap glance">
+      <div><dt>Education</dt><dd>BS Computer Science, De&nbsp;La&nbsp;Salle University<span>Dean's List awardee</span></dd></div>
+      <div><dt>Experience</dt><dd>Shopper Insights Analytics Intern, Nestlé Philippines<span>April to August 2026</span></dd></div>
+      <div><dt>Next</dt><dd>Analytics and Insights Intern, P&amp;G<span>January 15 to April 15, 2027</span></dd></div>
+      <div><dt>Certification</dt><dd>AWS Certified Cloud Practitioner<span>2026</span></dd></div>
+      <div><dt>Availability</dt><dd>Full-time from February 2027<span>Internships and project work before then</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap work-head">
+    <h2>Work</h2>
+    <p class="lead">The four projects I'd walk you through first, then the rest.</p>
+  </div>
+
+  <div class="wrap nets">
+
+    <article class="net net-checker" id="availability-checker" data-project="availability-checker">
+      <div class="panel front">
+        <h3>Online Availability Checker</h3>
+        <p class="meta"><b>Automation</b> <span>Built on my own initiative at Nestlé Philippines, 2026</span></p>
+        <p class="sum">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
+        <div class="show" aria-hidden="true"><p class="fig">254</p><svg class="art" viewBox="0 0 157 157"><use href="#squares"/></svg></div>
+      </div>
+      <div class="panel back">
+        <h4>Project facts</h4>
+        <dl class="figs">
+          <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
+          <div><dt>for a full run across 3 marketplaces</dt><dd>11 min</dd></div>
+          <div><dt>of handover manual, so the team can run it without me</dt><dd>26 pages</dd></div>
+        </dl>
+        <details open>
+          <summary><span class="w-show">Show</span><span class="w-hide">Hide</span> the time comparison</summary>
+          <figure>
+            <figcaption>Time to check one listing</figcaption>
+            <div class="bars" role="img" aria-label="Checking one listing took about 28 seconds by hand and 2.6 seconds with the tool.">
+              <p><span>By hand</span> <b>28 s</b></p>
+              <i class="bar" style="width:100%"></i>
+              <p><span>With the tool</span> <b>2.6 s</b></p>
+              <i class="bar bar-key" style="width:9.2857%"></i>
+            </div>
+            <p class="note">Measured on a full run. About eleven times faster per listing.</p>
+          </figure>
+        </details>
+      </div>
+      <div class="panel side side-a">
+        <h4>Built with</h4>
+        <ul class="tools"><li>Python</li><li>Playwright</li><li>openpyxl</li></ul>
+      </div>
+      <div class="panel side side-b">
+        <p>Accuracy is guarded by a regression test against listings of known status. Now in user acceptance testing.</p>
+      </div>
+    </article>
+
+    <article class="net net-mcquant" id="mcquant" data-project="mcquant">
+      <div class="panel front">
+        <h3>mcquant: a Monte Carlo engine that checks its own answers</h3>
+        <p class="meta"><b>Quantitative finance</b> <span>Personal project, 2026</span></p>
+        <p class="sum">A Python library that prices options, measures portfolio risk and values companies by simulation. Every simulated price must land within four standard errors of an independent exact answer.</p>
+        <svg class="art" viewBox="0 -86 164 172" aria-hidden="true"><use href="#fan"/></svg>
+      </div>
+      <div class="panel back">
+        <h4>Project facts</h4>
+        <dl class="figs">
+          <div><dt>variance reduction on an Asian call option</dt><dd>33,700×</dd></div>
+          <div><dt>validation benchmarks pass</dt><dd>13 of 13</dd></div>
+          <div><dt>tests, at 98% coverage</dt><dd>299</dd></div>
+        </dl>
+        <details open>
+          <summary><span class="w-show">Show</span><span class="w-hide">Hide</span> the valuation chart</summary>
+          <figure>
+            <figcaption>Monde Nissin value per share, by method</figcaption>
+            <div class="ranges" role="img" aria-label="Football field chart. DCF Monte Carlo: 7.23 to 11.37 pesos. DCF sensitivity: 8.18 to 12.29. Trading comps on EV to EBITDA: 6.52 to 9.63. Trading comps on P/E: 5.81 to 8.91. Analyst price targets: 5.35 to 12.30. 52-week trading range: 5.61 to 7.46. Market price: 6.40.">
+              <div class="range range-key" style="--lo:7.23;--hi:11.37;--mid:9.02"><p><span>DCF Monte Carlo</span> <b>₱7.23 – 11.37</b></p><i><i></i><u></u></i></div>
+              <div class="range" style="--lo:8.18;--hi:12.29;--mid:9.74"><p><span>DCF sensitivity</span> <b>₱8.18 – 12.29</b></p><i><i></i><u></u></i></div>
+              <div class="range" style="--lo:6.52;--hi:9.63;--mid:7.86"><p><span>Comps, EV/EBITDA</span> <b>₱6.52 – 9.63</b></p><i><i></i><u></u></i></div>
+              <div class="range" style="--lo:5.81;--hi:8.91;--mid:7.30"><p><span>Comps, P/E</span> <b>₱5.81 – 8.91</b></p><i><i></i><u></u></i></div>
+              <div class="range" style="--lo:5.35;--hi:12.30;--mid:8.79"><p><span>Analyst price targets</span> <b>₱5.35 – 12.30</b></p><i><i></i><u></u></i></div>
+              <div class="range" style="--lo:5.61;--hi:7.46"><p><span>52-week trading range</span> <b>₱5.61 – 7.46</b></p><i><i></i></i></div>
+              <div class="scale" aria-hidden="true"><span>₱5</span><span>₱7</span><span>₱9</span><span>₱11</span><span>₱13</span></div>
+            </div>
+            <p class="note"><i class="dash" aria-hidden="true"></i>Market price ₱6.40 on 6 November 2026. A learning project on public information, not investment advice.</p>
+          </figure>
+        </details>
+        <p class="code"><a href="https://github.com/karlOrdinario/mcquant" target="_blank" rel="noopener noreferrer">View mcquant on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">(opens in a new tab)</span></a></p>
+      </div>
+      <div class="panel side side-a">
+        <h4>Built with</h4>
+        <ul class="tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>Streamlit</li><li>pytest</li><li>Hypothesis</li><li>GitHub Actions</li></ul>
+      </div>
+      <div class="panel side side-b">
+        <p>Includes a full valuation of Monde Nissin (PSE: MONDE) from public filings: DCF, a 50,000-run Monte Carlo DCF, trading comps and a live Excel model.</p>
+        <svg class="art" viewBox="164 -86 84 172" aria-hidden="true"><use href="#fan"/></svg>
+      </div>
+    </article>
+
+    <article class="net net-regime" id="regime-switching" data-project="regime-switching">
+      <div class="panel front">
+        <h3>Regime-switching portfolio model</h3>
+        <p class="meta"><b>Quantitative finance</b> <span>Personal project, 2026</span></p>
+        <p class="sum">A Hidden Markov Model reads calm and turbulent markets from price data, and the portfolio switches between a maximum-Sharpe allocation and a minimum-volatility one that caps equity at 30%.</p>
+        <div class="drops" aria-hidden="true">
+          <p>Maximum drawdown</p>
+          <div style="--fall:13.6"><i></i><b>−13.6%</b>Regime-switching</div>
+          <div style="--fall:27.2"><i></i><b>−27.2%</b>60/40</div>
+        </div>
+      </div>
+      <div class="panel back">
+        <h4>Project facts</h4>
+        <dl class="figs">
+          <div><dt>years of market data</dt><dd>16</dd></div>
+          <div><dt>monthly walk-forward rebalances</dt><dd>164</dd></div>
+          <div><dt>stress periods found unprompted: 2011, 2018, 2020, 2022</dt><dd>4</dd></div>
+        </dl>
+        <details open>
+          <summary><span class="w-show">Show</span><span class="w-hide">Hide</span> the backtest results</summary>
+          <figure>
+            <figcaption>Walk-forward backtest, 2013 to 2026</figcaption>
+            <table>
+              <thead><tr><th scope="col"><span class="sr-only">Metric</span></th><th scope="col">Regime-switching</th><th scope="col">60/40</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Maximum drawdown</th><td>−13.6%</td><td>−27.2%</td></tr>
+                <tr><th scope="row">Annual volatility</th><td>6.3%</td><td>10.5%</td></tr>
+                <tr><th scope="row">Sharpe ratio</th><td>0.98</td><td>0.89</td></tr>
+              </tbody>
+            </table>
+            <p class="note">SPY, TLT, GLD and SHV, rebalanced monthly. The model was in its turbulent state about 35% of the time.</p>
+          </figure>
+        </details>
+        <p class="code"><a href="https://github.com/karlOrdinario/Portfolio-Optimizer" target="_blank" rel="noopener noreferrer">View the optimizer on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">(opens in a new tab)</span></a></p>
+      </div>
+      <div class="panel side side-a">
+        <h4>Built with</h4>
+        <ul class="tools"><li>Python</li><li>hmmlearn</li><li>PyPortfolioOpt</li><li>scikit-learn</li><li>pandas</li><li>Yahoo Finance data</li></ul>
+        <p>Features are lagged a day to avoid look-ahead bias, and the model is retrained every month on an expanding window.</p>
+      </div>
+    </article>
+
+    <article class="net net-phillexbot" id="phillexbot" data-project="phillexbot">
+      <div class="panel front">
+        <h3>PhilLexBot: a chatbot for Philippine legal contracts</h3>
+        <p class="meta"><b>AI</b> <span>Undergraduate thesis, defended, team of four</span></p>
+        <p class="sum">Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
+        <svg class="art" viewBox="0 0 128 101" aria-hidden="true"><use href="#clause"/></svg>
+      </div>
+      <div class="panel back">
+        <h4>Project facts</h4>
+        <dl class="figs">
+          <div><dt>retrieval precision, evaluated with RAGAS</dt><dd>0.81</dd></div>
+          <div><dt>questions across 5 contract types</dt><dd>75</dd></div>
+          <div><dt>clarity rating from users</dt><dd>4.21 / 5</dd></div>
+        </dl>
+      </div>
+      <div class="panel side side-a">
+        <h4>Built with</h4>
+        <ul class="tools"><li>Python</li><li>Gemini</li><li>Qdrant</li><li>LangChain</li><li>RAGAS</li><li>Microsoft Presidio</li></ul>
+        <p>I traced the weaker answer scores to the privacy-masking trade-off.</p>
+      </div>
+      <details class="panel steps" open>
+        <summary><span class="w-show">Show</span><span class="w-hide">Hide</span> how a question gets answered</summary>
+        <figure>
+          <figcaption>How a question gets answered</figcaption>
+          <ol>
+            <li><b>Mask</b> <span>Personal data is hidden with Microsoft Presidio before anything else sees the contract.</span></li>
+            <li><b>Split</b> <span>Gemini breaks the contract into chunks that keep each clause whole.</span></li>
+            <li><b>Retrieve</b> <span>Qdrant finds the clauses closest to the question.</span></li>
+            <li><b>Answer</b> <span>The reply uses only those clauses and cites the section.</span></li>
+          </ol>
+        </figure>
+      </details>
+    </article>
+
+  </div>
+</section>
+
+<section class="range-more" id="more-projects">
+  <h3 class="wrap">More projects</h3>
+
+  <div class="row row-cloud">
+    <h4 class="rail"><span class="wrap"><span class="tag">Cloud &amp; web</span></span></h4>
+    <div class="wrap goods">
+      <article id="neon-pulse" data-project="neon-pulse">
+        <p class="win">Final project, perfect score</p>
+        <h5>Neon Pulse: highly available AWS architecture</h5>
+        <p>The brief asked for a single web server. I deployed two to four across three Availability Zones behind a load balancer, scaled by CloudWatch alarms, then terminated a live instance to confirm the site kept serving.</p>
+        <p class="with">AWS VPC, EC2, ALB, Auto Scaling, CloudWatch</p>
+      </article>
+      <article id="inventory-audit" data-project="inventory-audit">
+        <p class="win">Stock movements and audit logs are written in one transaction, so they can't drift apart</p>
+        <h5>Smart Inventory &amp; Financial Audit System</h5>
+        <p>A supply-chain app that sells perishable stock first-expired, first-out, with a live dashboard and Excel audit exports.</p>
+        <p class="with">Java, Spring Boot, MySQL, Chart.js, SheetJS</p>
+        <a href="https://github.com/karlOrdinario/InventorySystem" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">: Smart Inventory &amp; Financial Audit System (opens in a new tab)</span></a>
+      </article>
+      <article id="condo-review" data-project="condo-review">
+        <p class="win"><b>34%</b> faster page loads after query optimization</p>
+        <h5>Condo Review Platform</h5>
+        <p>A site for reviewing condominiums, with accounts, search filters and ratings.</p>
+        <p class="with">Express.js, MongoDB, JavaScript, Vercel</p>
+      </article>
+      <article id="cookie-store" data-project="cookie-store">
+        <h5>E-Commerce Cookie Store</h5>
+        <p>An online store with ordering, order tracking and online payments.</p>
+        <p class="with">Next.js, Medusa.js, MongoDB</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="row row-data">
+    <h4 class="rail"><span class="wrap"><span class="tag">Data &amp; AI</span></span></h4>
+    <div class="wrap goods">
+      <article id="steam-analytics" data-project="steam-analytics">
+        <p class="win">About <b>40%</b> faster data exploration</p>
+        <h5>Steam Platform Analytics Dashboard</h5>
+        <p>A web app for exploring gaming habits on Steam: games played, hours logged and platform use, sliced with OLAP operations.</p>
+        <p class="with">SQL, Supabase, JavaScript, HTML/CSS</p>
+      </article>
+      <article id="household-income" data-project="household-income">
+        <p class="win">KNN came out best at <b>84%</b> accuracy</p>
+        <h5>Household Income Classification</h5>
+        <p>Compared k-nearest neighbors, logistic regression and Naive Bayes on accuracy, precision and recall.</p>
+        <p class="with">Python, scikit-learn, pandas</p>
+      </article>
+      <article id="watchmen" data-project="watchmen">
+        <h5>The Watchmen: enlistment monitor</h5>
+        <p>A Discord bot that watches DLSU course availability and alerts students the moment a slot opens.</p>
+        <p class="with">Python, Discord API</p>
+      </article>
+      <article id="ai-automations" data-project="ai-automations">
+        <h5>Personal AI automations</h5>
+        <p>Claude scans Philippine FMCG market developments for me and keeps a Notion tracker of internship and graduate roles up to date.</p>
+        <p class="with">Claude, Notion</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="row row-course">
+    <h4 class="rail"><span class="wrap"><span class="tag">Coursework &amp; design</span></span></h4>
+    <div class="wrap goods">
+      <article id="vending-machine" data-project="vending-machine">
+        <h5>Java Vending Machine</h5>
+        <p>A desktop vending machine simulator with sound, a maintenance mode and a record of every transaction.</p>
+        <p class="with">Java, Swing, MVC</p>
+        <a href="https://github.com/karlOrdinario/vending-machine-simulator" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">: Java Vending Machine (opens in a new tab)</span></a>
+      </article>
+      <article id="messenger-simulator" data-project="messenger-simulator">
+        <p class="win">About <b>1,700</b> lines of C</p>
+        <h5>Messenger Simulator</h5>
+        <p>A terminal messaging app: accounts with password recovery, private and group messages, announcements and an admin module.</p>
+        <p class="with">C</p>
+        <a href="https://github.com/karlOrdinario/messenger-simulator" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">: Messenger Simulator (opens in a new tab)</span></a>
+      </article>
+      <article id="alien-shooter" data-project="alien-shooter">
+        <h5>Terminal Alien Shooter</h5>
+        <p>My first C project: a turn-based shooter where DLSU defends its border from three rival schools. Random spawns, and 100 points to win.</p>
+        <p class="with">C</p>
+        <a href="https://github.com/karlOrdinario/alien-shooter-game" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">: Terminal Alien Shooter (opens in a new tab)</span></a>
+      </article>
+      <article id="health-card" data-project="health-card">
+        <p class="win">Approved by the client</p>
+        <h5>Health Card Mobile Interface</h5>
+        <p>A freelance mobile app prototype that links a physical medical card to a patient's digital history.</p>
+        <p class="with">Figma</p>
+        <a href="https://www.figma.com/proto/MvYYHXB99CEejUsWrHV52h/Kapwakard-Draft?node-id=77-211&p=f&t=vPYhg0sK23iMa078-1&scaling=scale-down&content-scaling=fixed&page-id=77%3A137&starting-point-node-id=77%3A211&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Prototype<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">: Health Card Mobile Interface (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <div class="board">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="lead">At Nestlé Philippines I built a national pricing business case and presented it to seven sales and brand teams. On my own time I build finance tools that check their own math.</p>
+
+      <article class="next">
+        <h3>Incoming Analytics and Insights Intern</h3>
+        <p class="where"><span>P&amp;G</span><span>Jan 15 – Apr 15, 2027</span></p>
+        <p class="soon">Coming Soon</p>
+      </article>
+
+      <article class="nestle">
+        <header>
+          <h3>Shopper Insights Analytics Intern</h3>
+          <p class="where"><span>Nestlé Philippines</span><span>Makati</span><span>Apr – Aug 2026</span></p>
+        </header>
+        <ul>
+          <li><b>National pricing business case</b> <span>Built a national pricing business case on a proposed price increase, estimating volume response from past increases in their macroeconomic context. Set out the conditions under which it would pay off and flagged the competitor price gap it would create.</span></li>
+          <li><b>Presented to 7 sales and brand teams</b> <span>Presented to 7 sales and brand teams during Integrated Commercial Planning and defended regional and channel recommendations under questioning. Several were carried into the resulting plans.</span></li>
+          <li><b>Where consumers were trading down</b> <span>Correlated imported fuel inflation and consumer confidence against category mix shifts, by region and channel, to isolate where consumers were trading down.</span></li>
+          <li><b>Filtering cut from minutes to seconds</b> <span>Prototyped a Power BI data model to replace a reporting workbook of 10 tabs, seven years and 100,000+ rows. Filtering across several dimensions fell from up to 30 minutes to seconds.</span></li>
+          <li><b>Vendor data corrected and reissued</b> <span>Caught syndicated market data that no longer reconciled with the vendor's prior figures, corrected it before publication and escalated each case. The vendor reissued the data.</span></li>
+          <li><b>Updates automated across 20+ sheets</b> <span>Automated recurring updates across 20+ of the team's Excel sheets with Power Query.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap lead-roles">
+    <h3>Leadership</h3>
+    <article>
+      <p class="when"><b>Aug 2024 – Jul 2025</b><span>Archers Consulting Group</span><span>De La Salle University</span></p>
+      <h4>Manager for Corporate Relations</h4>
+      <ul>
+        <li>Ran the partnerships cycle end to end: pitched 50+ companies and closed 4 for ₱300,000+ in combined cash and product support.</li>
+        <li>Built a portal for sharing member resumes with partner companies. 5+ members turned its introductions into internships within one tenure.</li>
+        <li>Standardized 20+ partnership documents and trained my successors.</li>
+      </ul>
+    </article>
+    <article>
+      <p class="when"><b>Jan 2024 – Jan 2026</b><span>AWS Archers Learning Club</span><span>De La Salle University</span></p>
+      <h4>Founding Member and Director for External Relations</h4>
+      <ul>
+        <li>Helped establish the club and built its external function from nothing, securing the speakers, venues and partners behind two annual calendars of cloud sessions.</li>
+        <li>Built a pipeline of 500+ organizations and wrote the club's first partnership proposal framework, since adopted by successor committees.</li>
+      </ul>
+    </article>
+    <article>
+      <p class="when"><b>Dec 2022 – Jan 2024</b><span>University Student Government, Executive Board</span><span>De La Salle University</span></p>
+      <h4>Chief of Staff</h4>
+      <ul>
+        <li>Implemented 10+ organizational initiatives across training, internal policy, crisis response and structural reorganization.</li>
+        <li>Handled 90+ personnel cases, from appointments and resignations to grievances.</li>
+      </ul>
+    </article>
+    <article>
+      <p class="when"><b>Sep 2023 – Dec 2024</b><span>Affiliated Stanford Entrepreneurial Society Manila</span><span>Manila</span></p>
+      <h4>Partnerships Officer</h4>
+      <ul>
+        <li>Secured 5+ partner organizations and 2+ speakers for events and yearlong programs, growing the contact base by 300+.</li>
+      </ul>
+    </article>
+    <p class="also">Also: Assistant Head for Digital &amp; Tech Support at the USG Judiciary, where I led the overhaul of its website; Academic Coordinator at Google Developer Student Club DLSU; Marketing Executive at the La Salle Debate Society; and member of the DLSU Investors' Society.</p>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap skills-in">
+    <div class="label">
+      <h2>Skills</h2>
+      <dl>
+        <div><dt>Analytics:</dt> <dd>Power BI (DAX, Power Query), Advanced Excel, PowerPoint, SQL, pricing and scenario analysis, market and competitor analysis, statistical and time-series analysis, market research synthesis (Nielsen, Kantar, PSA)</dd></div>
+        <div><dt>Programming:</dt> <dd>Python (pandas, NumPy, scikit-learn, Playwright, openpyxl), SQL, Java, JavaScript, TypeScript, Go, C, C++, HTML/CSS</dd></div>
+        <div><dt>Quantitative finance:</dt> <dd>Monte Carlo simulation, derivatives pricing, VaR and CVaR, DCF valuation and financial modeling, portfolio construction and backtesting, SciPy, hmmlearn, PyPortfolioOpt, Streamlit</dd></div>
+        <div><dt>AI and LLMs:</dt> <dd>Retrieval-augmented generation, Gemini API, LangChain, Qdrant, RAGAS evaluation, Microsoft Presidio, Claude Code, prompt engineering</dd></div>
+        <div><dt>Cloud and data:</dt> <dd>AWS (VPC, EC2, Application Load Balancer, Auto Scaling, CloudWatch, S3, RDS, Lambda, DynamoDB), PostgreSQL, MySQL, MongoDB, Supabase, relational schema design, dimensional modeling, OLAP</dd></div>
+        <div><dt>Software:</dt> <dd>Spring Boot, React, Next.js, Express.js, Git and GitHub, GitHub Actions, pytest, Chart.js, Figma, Vercel</dd></div>
+        <div><dt>Languages:</dt> <dd>English (full professional proficiency), Filipino (native)</dd></div>
+      </dl>
+    </div>
+    <div class="soft">
+      <h3>Soft skills</h3>
+      <dl>
+        <div><dt>Case structuring</dt><dd>A month of structured case practice with CaseCoach: breaking a business problem into parts and landing on a recommendation.</dd></div>
+        <div><dt>Problem solving</dt><dd>Built a national pricing business case at Nestlé and traced where consumers were trading down.</dd></div>
+        <div><dt>Presentation</dt><dd>Presented to 7 sales and brand teams and defended recommendations under questioning.</dd></div>
+        <div><dt>Negotiation</dt><dd>Pitched 50+ companies and closed ₱300,000+ in sponsorships, negotiating the terms of each.</dd></div>
+        <div><dt>Leadership</dt><dd>Chief of Staff of the University Student Government, and manager and director roles in two more organizations.</dd></div>
+        <div><dt>Communication</dt><dd>Wrote 30 to 40 page market research reports and a 26-page handover manual.</dd></div>
+        <div><dt>Relationship building</dt><dd>Built a partnership pipeline of 500+ organizations and trained my successors.</dd></div>
+        <div><dt>Stakeholder management</dt><dd>Worked with sales teams, brand managers and department leadership, and escalated data errors to vendors until they reissued corrected figures.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-in">
+    <h2>About</h2>
+    <p class="first">I'm Karl, based in Makati. I study Computer Science at De La Salle University, majoring in Software Technology, and I'm on track to graduate in February 2027.</p>
+    <p>Most of what I do sits between a business question and the data that can answer it. At Nestlé that meant pricing, category mix and syndicated market data. On my own it has meant options, portfolios and company valuation. In both I want to own the outcome as well as the analysis.</p>
+    <p>Outside of that I've spent four years in student organizations, mostly doing partnerships: pitching companies, negotiating sponsorships and building the systems that outlast my term.</p>
+    <dl class="spec">
+      <div><dt>Degree</dt><dd>BS Computer Science, Major in Software Technology</dd></div>
+      <div><dt>University</dt><dd>De La Salle University, Manila</dd></div>
+      <div><dt>Graduating</dt><dd>February 2027</dd></div>
+      <div><dt>Honors</dt><dd>Dean's List awardee</dd></div>
+      <div><dt>Credentials</dt><dd>AWS Certified Cloud Practitioner (2026). AWS Academy Graduate, Cloud Foundations (2026). AWS Certified Solutions Architect – Associate in progress.</dd></div>
+      <div><dt>Coursework</dt><dd>Probability &amp; Statistics, Linear Algebra, Data Analytics Algorithms, Database Management, Artificial Intelligence, Software Engineering, DevOps, Cloud Computing</dd></div>
+      <div><dt>Location</dt><dd>Makati, Philippines</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="big-tag">
+      <h2>I'm available full-time from February 2027.</h2>
+      <p>I'm looking for analyst and engineering roles in strategy and analytics, finance and markets, and cloud and software. Before then I can take on internships and project work.</p>
+      <a class="address" href="mailto:karlandreiordinario@gmail.com">karlandreiordinario@gmail.com</a>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/karlordinario/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/karlOrdinario" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+      <li><a href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><use href="#out"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Karl Andrei Ordinario. Makati, Philippines.</p>
+    <p>Built with plain HTML, CSS and JavaScript</p>
+  </div>
+</footer>
+
+<script src="/v5/scene.js"></script>
+<script src="/v5/script.js"></script>
+</body>
+</html>
