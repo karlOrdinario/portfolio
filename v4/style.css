@@ -1301,6 +1301,14 @@ input[type="range"]:focus-visible {
 .c-link {
     white-space: nowrap;
 }
+@media (min-width: 900px) {
+    .c-link .link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-block: -11px;
+    }
+}
 .item {
     transition: background-color 120ms ease;
 }
@@ -2004,6 +2012,12 @@ input[type="range"]:focus-visible {
     min-height: 68px;
     font: 600 34px/1.2 var(--serif);
     letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+    .cover-ways .cover-email {
+        font-size: clamp(28px, 2.4vw, 34px);
+    }
 }
 .site-footer {
     color: var(--on-bar-2);

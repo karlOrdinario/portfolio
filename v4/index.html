@@ -162,14 +162,14 @@
                 <li><i class="key-half"></i>half of all paths</li>
                 <li><i class="key-most"></i>90% of paths</li>
             </ul>
-            <p class="turn needs-js"><label for="turn">Turn the block</label><input type="range" id="turn" min="-44" max="-8" step="1" value="-36" aria-label="Turn the block: viewing angle" /></p>
+            <p class="turn needs-js"><label for="turn">Turn the block</label><input type="range" autocomplete="off" id="turn" min="-44" max="-8" step="1" value="-36" aria-label="Turn the block: viewing angle" /></p>
             <div class="desk">
                 <div class="inputs needs-js">
                     <label for="stock">Stock price today</label>
-                    <input type="range" id="stock" min="70" max="140" step="1" value="100" />
+                    <input type="range" autocomplete="off" id="stock" min="70" max="140" step="1" value="100" />
                     <output for="stock" id="stockOut" aria-live="off">100</output>
                     <label for="months">Months to expiry</label>
-                    <input type="range" id="months" min="1" max="12" step="1" value="12" />
+                    <input type="range" autocomplete="off" id="months" min="1" max="12" step="1" value="12" />
                     <output for="months" id="monthsOut" aria-live="off">12</output>
                 </div>
                 <button type="button" class="btn btn-line needs-js" id="rerun">Run again</button>
