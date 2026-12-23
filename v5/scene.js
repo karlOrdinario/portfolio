@@ -75,9 +75,10 @@
       hold: null,
     };
 
-    button.addEventListener('click', () => {
-      if (pack.wasDragged) pack.wasDragged = false;
-      else setOpen(pack, !pack.isOpen);
+    button.addEventListener('click', event => {
+      const endsDrag = pack.wasDragged && event.detail > 0; // a key press counts as no clicks
+      pack.wasDragged = false;
+      if (!endsDrag) setOpen(pack, !pack.isOpen);
     });
     button.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse' && canHover.matches) setHovered(pack, true);
@@ -86,9 +87,7 @@
       if (pack.isHovered) setHovered(pack, false);
     });
     button.addEventListener('pointerdown', event => takeHold(pack, event));
-    button.addEventListener('pointermove', event => drag(pack, event));
-    button.addEventListener('pointerup', event => letGo(pack, event, false));
-    button.addEventListener('pointercancel', event => letGo(pack, event, true));
+    pack.facts.inert = true;
     slot.querySelector('.more').addEventListener('click', () => setOpen(pack, false));
     return pack;
   }
@@ -102,6 +101,7 @@
       pack.facts.removeAttribute('aria-hidden');
     }
     pack.isOpen = isOpen;
+    pack.facts.inert = !isOpen; // at once: its link must not take the focus while the pack turns back
     pack.button.setAttribute('aria-expanded', String(isOpen));
     pack.slot.classList.toggle('is-open', isOpen);
     aim(pack);
@@ -177,7 +177,10 @@
 
   function drag(pack, event) {
     const { hold } = pack;
-    if (!hold || hold.pointerId !== event.pointerId) return;
+    if (!event.buttons) {
+      letGo(pack, event.timeStamp, true); // the release was missed
+      return;
+    }
 
     if (!pack.wasDragged) {
       if (Math.abs(event.clientX - hold.startX) < DRAG_THRESHOLD) return;
@@ -207,13 +210,12 @@
     }
   }
 
-  function letGo(pack, event, wasCancelled) {
+  function letGo(pack, time, wasCancelled) {
     const { hold } = pack;
-    if (!hold || hold.pointerId !== event.pointerId) return;
     pack.hold = null;
     if (!pack.wasDragged) return;
 
-    const hasStopped = event.timeStamp - hold.lastTime > 80;
+    const hasStopped = time - hold.lastTime > 80;
     pack.speed = hasStopped ? 0 : clamp(pack.speed, -TOP_SPEED, TOP_SPEED);
 
     // Count half turns from rest: even shows the front, odd the back. One drag moves by one at most.
@@ -226,8 +228,22 @@
     if (!showsBack) pack.home = angleAfter;
     else if (Math.abs(pack.home - angleAfter) !== 180) pack.home = angleAfter - 180;
     setOpen(pack, showsBack);
-    if (wasCancelled) pack.wasDragged = false;
   }
+
+  // Heard on the window: a press may end anywhere, not only on the pack it began on
+  function onHeldPack(type, action) {
+    addEventListener(type, event => {
+      const pack = packs.find(({ hold }) => hold && hold.pointerId === event.pointerId);
+      if (pack) action(pack, event);
+    });
+  }
+
+  onHeldPack('pointermove', drag);
+  onHeldPack('pointerup', (pack, event) => letGo(pack, event.timeStamp, false));
+  onHeldPack('pointercancel', (pack, event) => letGo(pack, event.timeStamp, true));
+  addEventListener('blur', event => {
+    packs.filter(({ hold }) => hold).forEach(pack => letGo(pack, event.timeStamp, true));
+  });
 
   /* -- Where things are, measured from the vanishing point -- */
 
@@ -262,14 +278,13 @@
   }
 
   // On a wide screen it stands between the text above and the tags below. Where that is too low for legible
-  // print it hangs down over its tag, but not out of the window, and then rises over the text.
+  // print it hangs down over its tag, as far as the window goes, so that the text above stays readable.
   function liftFromShelf(pack, room, margin, slot) {
-    const top = hint.getBoundingClientRect().bottom - 8;
+    const textFoot = hint.getBoundingClientRect().bottom;
     const bottom = slot.bottom + (BOARD_EDGE - 5) * pack.unit;
-    const scale = scaleInHand(pack, room, bottom - top);
-    const boardFoot = slot.bottom + (BOARD_EDGE + 44) * pack.unit;
+    const scale = scaleInHand(pack, room, bottom - textFoot + 8);
     const windowFoot = Math.max(slot.bottom, innerHeight - scrollY - 12);
-    const foot = Math.min(boardFoot, windowFoot, Math.max(bottom, top + pack.height * scale));
+    const foot = Math.min(windowFoot, Math.max(bottom, textFoot + 14 + pack.height * scale));
     return liftTo(pack, room, margin, scale, foot);
   }
 
@@ -385,5 +400,7 @@
   });
 
   measure();
-  new ResizeObserver(measure).observe(shelf);
+  const observer = new ResizeObserver(measure);
+  observer.observe(shelf);
+  observer.observe(shelf.previousElementSibling); // the text above: when its height changes, the shelf moves
 })();

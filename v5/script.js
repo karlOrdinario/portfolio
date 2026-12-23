@@ -4,6 +4,10 @@
 
   const root = document.documentElement;
 
+  addEventListener('load', () => {
+    requestAnimationFrame(() => root.classList.add('is-loaded'));
+  });
+
   /* -- Theme -- */
 
   const themeButton = document.getElementById('themeToggle');
@@ -62,6 +66,10 @@
     if (event.key !== 'Escape' || !isMenuOpen()) return;
     setMenu(false);
     menuButton.focus();
+  });
+  menu.closest('.head').addEventListener('focusout', event => {
+    const next = event.relatedTarget;
+    if (next && !next.closest('.head')) setMenu(false);
   });
   matchMedia('(min-width: 900px)').addEventListener('change', event => {
     if (event.matches) setMenu(false);
