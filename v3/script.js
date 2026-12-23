@@ -211,7 +211,7 @@
   showModel('is-waiting');
   const patience = setTimeout(() => showModel('is-flat'), 1500);
 
-  relief = Relief.mount(canvas, {
+  const events = {
     onFrame(place) {
       toPixels = place;
       placeLabels();
@@ -225,7 +225,13 @@
       showModel('is-flat');
       for (const flag of flags) flag.style.left = flag.style.top = flag.style.transform = '';
     },
-  });
+  };
+
+  // The words come first: the graphics start once the page has been painted.
+  requestAnimationFrame(() => setTimeout(() => {
+    relief = Relief.mount(canvas, events);
+    follow();
+  }));
 
   /* ---------- the map ---------- */
   const atlas = $('#atlas');

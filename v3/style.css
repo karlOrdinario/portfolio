@@ -165,6 +165,7 @@ h5,
 }
 
 h1 {
+    overflow-wrap: break-word;
     font-weight: 800;
     font-size: clamp(56px, 16.4vw, 72px);
     line-height: .9;
@@ -1694,6 +1695,7 @@ main p, .about-facts dd {
 }
 
 .versus {
+    overflow-x: auto;
     margin: 28px 0 0;
 }
 
@@ -2535,6 +2537,7 @@ td + td, th + th {
 }
 
 .contact-mail a {
+    overflow-wrap: anywhere;
     display: inline-block;
     padding: 8px 0;
     text-decoration: underline 2px var(--on-band-2);
