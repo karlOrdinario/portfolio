@@ -97,8 +97,8 @@
         <nav class="nav" aria-label="Primary">
             <ul>
                 <li><a href="#experience">Experience</a></li>
-                <li><a href="#work">Work</a></li>
                 <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#work">Work</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -122,8 +122,8 @@
     <nav aria-label="Mobile">
         <ul>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#work">Work</a></li>
             <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#work">Work</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -137,15 +137,16 @@
 <!-- ═══ HERO: the map, with the four main projects marked on it ═══ -->
 <section class="hero scene" id="top">
     <nav class="spots" aria-label="Main projects on the map">
-        <a href="#mcquant" data-spot="0.37,0.60"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>mcquant</b><span>Monte Carlo pricing engine</span></span></a>
-        <a href="#regime" data-spot="0.15,0.34"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>Regime model</b><span>Portfolio optimizer</span></span></a>
-        <a href="#availability" data-spot="0.58,0.02"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>Availability Checker</b><span>Nestlé stock monitoring</span></span></a>
-        <a href="#phillexbot" data-spot="0.16,-0.72"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>PhilLexBot</b><span>Legal contract chatbot</span></span></a>
+        <a href="#availability" data-spot="0.37,0.60"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>Checks online stock</b><span>Availability Checker, Nestlé</span></span></a>
+        <a href="#mcquant" data-spot="0.15,0.34"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>Prices options, tests its answers</b><span>mcquant</span></span></a>
+        <a href="#regime" data-spot="0.58,0.02"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>Cuts risk when markets turn</b><span>Regime model</span></span></a>
+        <a href="#phillexbot" data-spot="0.16,-0.72"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 10.5 10h-9Z"/></svg><span><b>Answers contract questions</b><span>PhilLexBot</span></span></a>
     </nav>
     <div class="wrap scene-inner">
         <div class="hero-copy">
             <h1 class="hero-name">Karl Andrei<br />Ordinario</h1>
             <p class="hero-lead">Data analyst and software engineer. I work on commercial analytics, quantitative finance and the software underneath them.</p>
+            <p class="hero-desc">At Nestlé Philippines I built a national pricing business case and presented it to seven sales and brand teams.</p>
             <div class="hero-cta">
                 <a href="#work" class="btn btn-primary">See my work</a>
                 <a href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline">Open resume<span class="sr-only"> (opens in a new tab)</span></a>
@@ -165,25 +166,119 @@
     </div>
 </section>
 
+<!-- ═══ THE SHORT VERSION ═══ -->
+<section class="section section-brief" aria-labelledby="shortVersion">
+    <div class="wrap">
+        <h2 class="brief-title" id="shortVersion">The short version</h2>
+        <ul class="brief">
+            <li><a href="#experience">At Nestlé Philippines I asked when a price increase would pay off, and took the answer to seven teams.</a><p>Regional and channel recommendations, defended under questioning.</p></li>
+            <li><a href="#leadership">In student organizations I brought in partners and built the systems that outlast my term.</a><p>50+ companies pitched and 4 closed, for ₱300,000+ in combined cash and product support. A proposal framework since adopted by successor committees.</p></li>
+            <li><a href="#work">I build tools that show how they got to their answer.</a><p>254 listings checked in 11 min, with the evidence recorded for every verdict.</p></li>
+        </ul>
+    </div>
+</section>
+
 <!-- ═══ EXPERIENCE ═══ -->
 <section class="section" id="experience">
     <div class="wrap">
+        <h2 class="claim">Experience. Several of my recommendations were carried into the plans.</h2>
         <header class="split-head next-role">
-            <h2>Next: Analytics and Insights at P&amp;G</h2>
+            <h3>Next: Analytics and Insights at P&amp;G</h3>
             <p>Incoming Analytics and Insights Intern<br />January 15 to April 15, 2027<br />Coming Soon</p>
         </header>
         <header class="split-head">
-            <h2>Shopper insights at Nestlé Philippines</h2>
+            <h3>Shopper insights at Nestlé Philippines</h3>
             <p>Shopper Insights Analytics Intern<br />Makati, April to August 2026</p>
         </header>
-        <p class="case-lead">Built a national pricing business case on a proposed price increase, estimating volume response from past increases in their macroeconomic context. Set out the conditions under which it would pay off and flagged the competitor price gap it would create.</p>
+        <div class="case-lead"><h4>When a price increase would pay off</h4><p>Built a national pricing business case on a proposed price increase, estimating volume response from past increases in their macroeconomic context. Set out the conditions under which it would pay off and flagged the competitor price gap it would create.</p></div>
         <ul class="case-points">
-            <li>Presented to 7 sales and brand teams during Integrated Commercial Planning and defended regional and channel recommendations under questioning. Several were carried into the resulting plans.</li>
-            <li>Correlated imported fuel inflation and consumer confidence against category mix shifts, by region and channel, to isolate where consumers were trading down.</li>
-            <li>Prototyped a Power BI data model to replace a reporting workbook of 10 tabs, seven years and 100,000+ rows. Filtering across several dimensions fell from up to 30 minutes to seconds.</li>
-            <li>Caught syndicated market data that no longer reconciled with the vendor's prior figures, corrected it before publication and escalated each case. The vendor reissued the data.</li>
-            <li>Automated recurring updates across 20+ of the team's Excel sheets with Power Query.</li>
+            <li><h4>Recommendations carried into the plans</h4><p>Presented to 7 sales and brand teams during Integrated Commercial Planning and defended regional and channel recommendations under questioning. Several were carried into the resulting plans.</p></li>
+            <li><h4>Where consumers were trading down</h4><p>Correlated imported fuel inflation and consumer confidence against category mix shifts, by region and channel, to isolate where consumers were trading down.</p></li>
+            <li><h4>Filtering cut from minutes to seconds</h4><p>Prototyped a Power BI data model to replace a reporting workbook of 10 tabs, seven years and 100,000+ rows. Filtering across several dimensions fell from up to 30 minutes to seconds.</p></li>
+            <li><h4>Vendor data corrected and reissued</h4><p>Caught syndicated market data that no longer reconciled with the vendor's prior figures, corrected it before publication and escalated each case. The vendor reissued the data.</p></li>
+            <li><h4>Recurring Excel updates automated</h4><p>Automated recurring updates across 20+ of the team's Excel sheets with Power Query.</p></li>
         </ul>
+    </div>
+</section>
+
+<!-- ═══ LEADERSHIP ═══ -->
+<section class="section" id="leadership">
+    <div class="wrap">
+        <header class="split-head"><h2>Leadership. Partnerships I closed, and a framework my successors adopted.</h2><p>Roles in student organizations.</p></header>
+        <figure class="timeline" aria-labelledby="timelineTitle">
+                <figcaption class="evidence-title" id="timelineTitle">Roles by month, December 2022 to August 2026, with Nestlé in green</figcaption>
+                <ol style="--total:49">
+                    <li><span class="tl-label"><b>University Student Government, Executive Board</b><span>Chief of Staff</span></span><span class="tl-track"><i style="--a:0; --b:14"></i><span class="tl-when num" style="--b:14">Dec 2022 – Jan 2024</span></span></li>
+                    <li><span class="tl-label"><b>Affiliated Stanford Entrepreneurial Society Manila</b><span>Partnerships Officer</span></span><span class="tl-track"><i style="--a:9; --b:25"></i><span class="tl-when num" style="--b:25">Sep 2023 – Dec 2024</span></span></li>
+                    <li><span class="tl-label"><b>AWS Archers Learning Club</b><span>Founding Member and Director for External Relations</span></span><span class="tl-track"><i style="--a:13; --b:38"></i><span class="tl-when num" style="--b:38">Jan 2024 – Jan 2026</span></span></li>
+                    <li><span class="tl-label"><b>Archers Consulting Group</b><span>Manager for Corporate Relations</span></span><span class="tl-track"><i style="--a:20; --b:32"></i><span class="tl-when num" style="--b:32">Aug 2024 – Jul 2025</span></span></li>
+                    <li class="is-job"><span class="tl-label"><b>Nestlé Philippines</b><span>Shopper Insights Analytics Intern</span></span><span class="tl-track"><i style="--a:40; --b:45"></i><span class="tl-when num" style="--b:45">Apr – Aug 2026</span></span></li>
+                </ol>
+                <div class="tl-axis num" aria-hidden="true" style="--total:49"><span style="--m:1">2023</span><span style="--m:13">2024</span><span style="--m:25">2025</span><span style="--m:37">2026</span></div>
+            </figure>
+        <div class="roles-grid">
+            <article class="role">
+                <div class="role-meta">
+                    <p class="role-date num">Aug 2024 – Jul 2025</p>
+                    <p class="role-org">Archers Consulting Group</p>
+                    <p class="role-place">De La Salle University</p>
+                </div>
+                <div class="role-body">
+                    <h3>Manager for Corporate Relations</h3>
+                    <ul class="points">
+                        <li>Ran the partnerships cycle end to end: pitched 50+ companies and closed 4 for ₱300,000+ in combined cash and product support.</li>
+                        <li>Built a portal for sharing member resumes with partner companies. 5+ members turned its introductions into internships within one tenure.</li>
+                        <li>Standardized 20+ partnership documents and trained my successors.</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="role">
+                <div class="role-meta">
+                    <p class="role-date num">Jan 2024 – Jan 2026</p>
+                    <p class="role-org">AWS Archers Learning Club</p>
+                    <p class="role-place">De La Salle University</p>
+                </div>
+                <div class="role-body">
+                    <h3>Founding Member and Director for External Relations</h3>
+                    <ul class="points">
+                        <li>Helped establish the club and built its external function from nothing, securing the speakers, venues and partners behind two annual calendars of cloud sessions.</li>
+                        <li>Built a pipeline of 500+ organizations and wrote the club's first partnership proposal framework, since adopted by successor committees.</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="role">
+                <div class="role-meta">
+                    <p class="role-date num">Dec 2022 – Jan 2024</p>
+                    <p class="role-org">University Student Government, Executive Board</p>
+                    <p class="role-place">De La Salle University</p>
+                </div>
+                <div class="role-body">
+                    <h3>Chief of Staff</h3>
+                    <ul class="points">
+                        <li>Implemented 10+ organizational initiatives across training, internal policy, crisis response and structural reorganization.</li>
+                        <li>Handled 90+ personnel cases, from appointments and resignations to grievances.</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="role">
+                <div class="role-meta">
+                    <p class="role-date num">Sep 2023 – Dec 2024</p>
+                    <p class="role-org">Affiliated Stanford Entrepreneurial Society Manila</p>
+                    <p class="role-place">Manila</p>
+                </div>
+                <div class="role-body">
+                    <h3>Partnerships Officer</h3>
+                    <ul class="points">
+                        <li>Secured 5+ partner organizations and 2+ speakers for events and yearlong programs, growing the contact base by 300+.</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+        <p class="also">
+                Also: Assistant Head for Digital &amp; Tech Support at the USG Judiciary, where I led the overhaul of its website;
+                Academic Coordinator at Google Developer Student Club DLSU; Marketing Executive at the La Salle Debate Society;
+                and member of the DLSU Investors' Society.
+            </p>
     </div>
 </section>
 
@@ -191,12 +286,51 @@
 <section class="section" id="work">
     <span id="projects" class="anchor-alias"></span>
     <div class="wrap">
-        <header class="split-head"><h2>Work</h2><p>Four main projects first, then the rest.</p></header>
+        <header class="split-head"><h2>Work. Four questions, and the tools that answer them.</h2><p>Four main projects first, then the rest.</p></header>
+
+        <article class="chapter chapter-first" id="availability">
+            <header class="chapter-head"><h3>Online Availability Checker</h3>
+                <p class="card-meta"><span>Automation</span><span>Built on my own initiative at Nestlé Philippines, 2026</span></p></header>
+            <div class="chapter-text">
+                <p class="card-question">Which listings are in stock right now?</p>
+                <p class="card-summary">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
+                <dl class="stats">
+                            <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
+                            <div><dt>for a full run across 3 marketplaces</dt><dd>11 min</dd></div>
+                            <div><dt>of handover manual, so the team can run it without me</dt><dd>26 pages</dd></div>
+                        </dl>
+                <p class="card-extra">Accuracy is guarded by a regression test against listings of known status. Now in user acceptance testing.</p>
+                <p class="stack">Python, Playwright, openpyxl</p>
+                
+            </div>
+            <div class="chapter-figure">
+                <details class="evidence-wrap" open>
+                        <summary>Show the time comparison</summary>
+                        <figure class="evidence sheet">
+                    <figcaption class="evidence-title">Time to check one listing</figcaption>
+                    <div class="bars" role="img" aria-label="Checking one listing took about 28 seconds by hand and 2.6 seconds with the tool.">
+                        <div class="bars-row">
+                            <span class="bars-label">By hand</span>
+                            <span class="bars-track"><span class="bars-fill" style="--w:100%"></span></span>
+                            <span class="bars-value num">28 s</span>
+                        </div>
+                        <div class="bars-row bars-row-key">
+                            <span class="bars-label">With the tool</span>
+                            <span class="bars-track"><span class="bars-fill" style="--w:9.3%"></span></span>
+                            <span class="bars-value num">2.6 s</span>
+                        </div>
+                    </div>
+                    <p class="evidence-note">Measured on a full run. About eleven times faster per listing.</p>
+                </figure>
+                    </details>
+            </div>
+        </article>
 
         <article class="chapter chapter-lead" id="mcquant">
             <header class="chapter-head"><h3>mcquant: a Monte Carlo engine that checks its own answers</h3>
                 <p class="card-meta"><span>Quantitative finance</span><span>Personal project, 2026</span></p></header>
             <div class="chapter-text">
+                <p class="card-question">What is it worth, and can the number be trusted?</p>
                 <p class="card-summary">A Python library that prices options, measures portfolio risk and values companies by simulation. Every simulated price must land within four standard errors of an independent exact answer.</p>
                 <dl class="stats">
                             <div><dt>variance reduction on an Asian call option</dt><dd>33,700×</dd></div>
@@ -211,7 +345,7 @@
                 <figure class="sim sheet" aria-labelledby="simTitle">
             <div class="sim-head">
                 <div class="sim-heading">
-                    <h2 class="sim-title" id="simTitle">Pricing a call option by simulation</h2>
+                    <h4 class="sim-title" id="simTitle">Pricing a call option by simulation</h4>
                     <p class="sim-sub">What my finance engine does, running in your browser</p>
                 </div>
                 <button type="button" class="btn btn-outline btn-small" id="simRerun">Run again</button>
@@ -273,6 +407,7 @@
             <header class="chapter-head"><h3>Regime-switching portfolio model</h3>
                 <p class="card-meta"><span>Quantitative finance</span><span>Personal project, 2026</span></p></header>
             <div class="chapter-text">
+                <p class="card-question">How much equity should a portfolio hold when markets turn?</p>
                 <p class="card-summary">A Hidden Markov Model reads calm and turbulent markets from price data, and the portfolio switches between a maximum-Sharpe allocation and a minimum-volatility one that caps equity at 30%.</p>
                 <dl class="stats">
                             <div><dt>years of market data</dt><dd>16</dd></div>
@@ -304,47 +439,11 @@
             </div>
         </article>
 
-        <article class="chapter chapter-flip" id="availability">
-            <header class="chapter-head"><h3>Online Availability Checker</h3>
-                <p class="card-meta"><span>Automation</span><span>Built on my own initiative at Nestlé Philippines, 2026</span></p></header>
-            <div class="chapter-text">
-                <p class="card-summary">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
-                <dl class="stats">
-                            <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
-                            <div><dt>for a full run across 3 marketplaces</dt><dd>11 min</dd></div>
-                            <div><dt>of handover manual, so the team can run it without me</dt><dd>26 pages</dd></div>
-                        </dl>
-                <p class="card-extra">Accuracy is guarded by a regression test against listings of known status. Now in user acceptance testing.</p>
-                <p class="stack">Python, Playwright, openpyxl</p>
-                
-            </div>
-            <div class="chapter-figure">
-                <details class="evidence-wrap" open>
-                        <summary>Show the time comparison</summary>
-                        <figure class="evidence sheet">
-                    <figcaption class="evidence-title">Time to check one listing</figcaption>
-                    <div class="bars" role="img" aria-label="Checking one listing took about 28 seconds by hand and 2.6 seconds with the tool.">
-                        <div class="bars-row">
-                            <span class="bars-label">By hand</span>
-                            <span class="bars-track"><span class="bars-fill" style="--w:100%"></span></span>
-                            <span class="bars-value num">28 s</span>
-                        </div>
-                        <div class="bars-row bars-row-key">
-                            <span class="bars-label">With the tool</span>
-                            <span class="bars-track"><span class="bars-fill" style="--w:9.3%"></span></span>
-                            <span class="bars-value num">2.6 s</span>
-                        </div>
-                    </div>
-                    <p class="evidence-note">Measured on a full run. About eleven times faster per listing.</p>
-                </figure>
-                    </details>
-            </div>
-        </article>
-
-        <article class="chapter" id="phillexbot">
+        <article class="chapter chapter-flip" id="phillexbot">
             <header class="chapter-head"><h3>PhilLexBot: a chatbot for Philippine legal contracts</h3>
                 <p class="card-meta"><span>AI</span><span>Undergraduate thesis, defended, team of four</span></p></header>
             <div class="chapter-text">
+                <p class="card-question">What does the contract say, and in which section?</p>
                 <p class="card-summary">Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
                 <dl class="stats">
                             <div><dt>retrieval precision, evaluated with RAGAS</dt><dd>0.81</dd></div>
@@ -461,91 +560,10 @@
     </div>
 </section>
 
-<!-- ═══ LEADERSHIP ═══ -->
-<section class="section" id="leadership">
-    <div class="wrap">
-        <header class="split-head"><h2>Leadership</h2><p>Roles in student organizations.</p></header>
-        <figure class="timeline" aria-labelledby="timelineTitle">
-                <figcaption class="evidence-title" id="timelineTitle">Roles by month, December 2022 to August 2026</figcaption>
-                <ol style="--total:49">
-                    <li><span class="tl-label"><b>University Student Government, Executive Board</b><span>Chief of Staff</span></span><span class="tl-track"><i style="--a:0; --b:14"></i><span class="tl-when num" style="--b:14">Dec 2022 – Jan 2024</span></span></li>
-                    <li><span class="tl-label"><b>Affiliated Stanford Entrepreneurial Society Manila</b><span>Partnerships Officer</span></span><span class="tl-track"><i style="--a:9; --b:25"></i><span class="tl-when num" style="--b:25">Sep 2023 – Dec 2024</span></span></li>
-                    <li><span class="tl-label"><b>AWS Archers Learning Club</b><span>Founding Member and Director for External Relations</span></span><span class="tl-track"><i style="--a:13; --b:38"></i><span class="tl-when num" style="--b:38">Jan 2024 – Jan 2026</span></span></li>
-                    <li><span class="tl-label"><b>Archers Consulting Group</b><span>Manager for Corporate Relations</span></span><span class="tl-track"><i style="--a:20; --b:32"></i><span class="tl-when num" style="--b:32">Aug 2024 – Jul 2025</span></span></li>
-                    <li class="is-job"><span class="tl-label"><b>Nestlé Philippines</b><span>Shopper Insights Analytics Intern</span></span><span class="tl-track"><i style="--a:40; --b:45"></i><span class="tl-when num" style="--b:45">Apr – Aug 2026</span></span></li>
-                </ol>
-                <div class="tl-axis num" aria-hidden="true" style="--total:49"><span style="--m:1">2023</span><span style="--m:13">2024</span><span style="--m:25">2025</span><span style="--m:37">2026</span></div>
-            </figure>
-        <div class="roles-grid">
-            <article class="role">
-                <div class="role-meta">
-                    <p class="role-date num">Aug 2024 – Jul 2025</p>
-                    <p class="role-org">Archers Consulting Group</p>
-                    <p class="role-place">De La Salle University</p>
-                </div>
-                <div class="role-body">
-                    <h3>Manager for Corporate Relations</h3>
-                    <ul class="points">
-                        <li>Ran the partnerships cycle end to end: pitched 50+ companies and closed 4 for ₱300,000+ in combined cash and product support.</li>
-                        <li>Built a portal for sharing member resumes with partner companies. 5+ members turned its introductions into internships within one tenure.</li>
-                        <li>Standardized 20+ partnership documents and trained my successors.</li>
-                    </ul>
-                </div>
-            </article>
-            <article class="role">
-                <div class="role-meta">
-                    <p class="role-date num">Jan 2024 – Jan 2026</p>
-                    <p class="role-org">AWS Archers Learning Club</p>
-                    <p class="role-place">De La Salle University</p>
-                </div>
-                <div class="role-body">
-                    <h3>Founding Member and Director for External Relations</h3>
-                    <ul class="points">
-                        <li>Helped establish the club and built its external function from nothing, securing the speakers, venues and partners behind two annual calendars of cloud sessions.</li>
-                        <li>Built a pipeline of 500+ organizations and wrote the club's first partnership proposal framework, since adopted by successor committees.</li>
-                    </ul>
-                </div>
-            </article>
-            <article class="role">
-                <div class="role-meta">
-                    <p class="role-date num">Dec 2022 – Jan 2024</p>
-                    <p class="role-org">University Student Government, Executive Board</p>
-                    <p class="role-place">De La Salle University</p>
-                </div>
-                <div class="role-body">
-                    <h3>Chief of Staff</h3>
-                    <ul class="points">
-                        <li>Implemented 10+ organizational initiatives across training, internal policy, crisis response and structural reorganization.</li>
-                        <li>Handled 90+ personnel cases, from appointments and resignations to grievances.</li>
-                    </ul>
-                </div>
-            </article>
-            <article class="role">
-                <div class="role-meta">
-                    <p class="role-date num">Sep 2023 – Dec 2024</p>
-                    <p class="role-org">Affiliated Stanford Entrepreneurial Society Manila</p>
-                    <p class="role-place">Manila</p>
-                </div>
-                <div class="role-body">
-                    <h3>Partnerships Officer</h3>
-                    <ul class="points">
-                        <li>Secured 5+ partner organizations and 2+ speakers for events and yearlong programs, growing the contact base by 300+.</li>
-                    </ul>
-                </div>
-            </article>
-        </div>
-        <p class="also">
-                Also: Assistant Head for Digital &amp; Tech Support at the USG Judiciary, where I led the overhaul of its website;
-                Academic Coordinator at Google Developer Student Club DLSU; Marketing Executive at the La Salle Debate Society;
-                and member of the DLSU Investors' Society.
-            </p>
-    </div>
-</section>
-
 <!-- ═══ SKILLS ═══ -->
 <section class="section" id="skills">
     <div class="wrap">
-        <header class="split-head"><h2>Skills</h2></header>
+        <h2 class="claim">Skills. What I use between a business question and the data that can answer it.</h2>
         <div class="skills-grid">
             <dl class="skills">
                 <div>
@@ -595,7 +613,7 @@
 <!-- ═══ ABOUT ═══ -->
 <section class="section" id="about">
     <div class="wrap about">
-        <div><h2>About</h2><div class="about-text">
+        <div><h2>About. I want to own the outcome as well as the analysis.</h2><div class="about-text">
                 <p>
                     I'm Karl, based in Makati. I study Computer Science at De La Salle University, majoring in Software
                     Technology, and I'm on track to graduate in February 2027.
@@ -640,7 +658,7 @@
             </ul>
         <p class="hero-hint">
             <span class="hint-keys">psst: press <kbd>`</kbd> for the terminal, then type <span class="hint-word">help</span></span>
-            <span class="hint-touch">psst: tap <kbd>&gt;_</kbd> for the terminal, then type <span class="hint-word">help</span></span>
+            <span class="hint-touch">psst: tap <button type="button" class="hint-open" data-open-terminal aria-label="Open terminal"><kbd aria-hidden="true">&gt;_</kbd></button> for the terminal, then type <span class="hint-word">help</span></span>
         </p>
     </div>
 </section>

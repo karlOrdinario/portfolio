@@ -150,31 +150,6 @@
             <p class="hero-status">Open to strategy, analyst and finance roles. Graduating February 2027.</p>
         </div>
 
-        <figure class="sim sheet" aria-labelledby="simTitle">
-            <div class="sim-head">
-                <div class="sim-heading">
-                    <h2 class="sim-title" id="simTitle">Pricing a call option by simulation</h2>
-                    <p class="sim-sub">What my finance engine does, running in your browser</p>
-                </div>
-                <button type="button" class="btn btn-outline btn-small" id="simRerun">Run again</button>
-            </div>
-            <div class="sim-plot">
-                <canvas id="simCanvas" role="img" aria-label="Chart of simulated price paths over one year, with the median path and the range that holds 90 percent of paths"></canvas>
-                <div class="sim-axis" aria-hidden="true"><span>Today</span><span>6 months</span><span>1 year</span></div>
-            </div>
-            <dl class="sim-readout" aria-live="polite">
-                <div><dt>Monte Carlo</dt><dd id="simMc">…</dd></div>
-                <div><dt>Black–Scholes, exact</dt><dd id="simBs">…</dd></div>
-            </dl>
-            <p class="sim-verdict" id="simVerdict">Simulating…</p>
-            <figcaption>
-                2,000 simulated price paths for a one-year call option, checked against the exact formula.
-                My <a href="#mcquant">mcquant</a> engine runs this check on every price it produces.
-            </figcaption>
-        </figure>
-    </div>
-
-    <div class="wrap">
         <dl class="glance">
             <div><dt>Education</dt><dd>BS Computer Science, De La Salle University<span>Dean's List awardee</span></dd></div>
             <div><dt>Experience</dt><dd>Shopper Insights Analytics Intern, Nestlé Philippines<span>April to August 2026</span></dd></div>
@@ -182,10 +157,67 @@
             <div><dt>Certification</dt><dd>AWS Certified Cloud Practitioner<span>2026</span></dd></div>
             <div><dt>Availability</dt><dd>Full-time from February 2027<span>Internships and project work before then</span></dd></div>
         </dl>
+
+        <figure class="sheet race" aria-labelledby="raceTitle">
+            <div class="sim-head">
+                <div class="sim-heading">
+                    <h2 class="sim-title" id="raceTitle">Stock checks at Nestlé: 28 seconds by hand, 2.6 with my tool</h2>
+                    <p class="sim-sub">Each line on a hill is one listing checked</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-small needs-js" id="raceRerun">Run again</button>
+            </div>
+            <div class="race-plot">
+                <p class="race-clock">After <span class="num" id="raceClock">28</span> seconds</p>
+                <div class="race-side">
+                    <svg viewBox="0 0 200 160" id="raceHand" role="img" aria-label="A hill with one contour line: one listing checked by hand in 28 seconds">
+                        <path pathLength="1" d="M198.0 80.0C198.5 84.9 197.3 90.4 195.0 95.0C192.7 99.7 188.4 104.1 184.2 107.9C180.1 111.7 174.9 114.9 170.3 118.0C165.6 121.1 161.0 123.8 156.4 126.6C151.7 129.4 147.4 132.3 142.4 134.7C137.5 137.2 132.3 139.7 126.7 141.2C121.2 142.8 114.9 143.8 109.0 143.9C103.1 144.1 96.9 143.2 91.2 142.1C85.6 141.0 80.2 139.1 75.0 137.3C69.8 135.5 65.0 133.4 60.2 131.3C55.5 129.1 50.7 127.0 46.3 124.4C42.0 121.8 37.6 118.9 34.1 115.7C30.5 112.4 27.4 108.7 25.0 104.9C22.5 101.1 20.8 96.9 19.1 92.8C17.4 88.6 16.2 84.5 14.9 80.0C13.7 75.5 12.2 70.9 11.6 66.0C11.0 61.1 10.3 55.7 11.4 50.6C12.5 45.6 14.6 40.1 18.2 35.8C21.9 31.5 27.4 27.5 33.3 24.9C39.2 22.3 46.7 20.8 53.5 20.1C60.3 19.3 67.6 19.9 74.0 20.4C80.4 20.8 86.3 21.9 91.9 22.6C97.5 23.4 102.6 24.1 107.8 24.8C113.0 25.6 118.0 26.3 123.0 27.3C128.0 28.4 132.9 29.7 137.8 31.3C142.6 32.9 147.2 34.9 151.9 37.1C156.6 39.3 161.2 41.7 165.9 44.4C170.5 47.1 175.6 50.0 179.9 53.5C184.3 57.0 189.0 61.0 192.0 65.4C195.0 69.9 197.5 75.1 198.0 80.0Z"/>
+                    </svg>
+                    <p><span class="num" id="raceHandCount">1</span> checked</p>
+                </div>
+                <div class="race-side race-tool">
+                    <svg viewBox="0 0 200 160" id="raceTool" role="img" aria-label="A hill with ten full contour lines: ten listings checked with the tool in 28 seconds">
+                        <path pathLength="1" d="M198.0 80.0C198.5 84.9 197.3 90.4 195.0 95.0C192.7 99.7 188.4 104.1 184.2 107.9C180.1 111.7 174.9 114.9 170.3 118.0C165.6 121.1 161.0 123.8 156.4 126.6C151.7 129.4 147.4 132.3 142.4 134.7C137.5 137.2 132.3 139.7 126.7 141.2C121.2 142.8 114.9 143.8 109.0 143.9C103.1 144.1 96.9 143.2 91.2 142.1C85.6 141.0 80.2 139.1 75.0 137.3C69.8 135.5 65.0 133.4 60.2 131.3C55.5 129.1 50.7 127.0 46.3 124.4C42.0 121.8 37.6 118.9 34.1 115.7C30.5 112.4 27.4 108.7 25.0 104.9C22.5 101.1 20.8 96.9 19.1 92.8C17.4 88.6 16.2 84.5 14.9 80.0C13.7 75.5 12.2 70.9 11.6 66.0C11.0 61.1 10.3 55.7 11.4 50.6C12.5 45.6 14.6 40.1 18.2 35.8C21.9 31.5 27.4 27.5 33.3 24.9C39.2 22.3 46.7 20.8 53.5 20.1C60.3 19.3 67.6 19.9 74.0 20.4C80.4 20.8 86.3 21.9 91.9 22.6C97.5 23.4 102.6 24.1 107.8 24.8C113.0 25.6 118.0 26.3 123.0 27.3C128.0 28.4 132.9 29.7 137.8 31.3C142.6 32.9 147.2 34.9 151.9 37.1C156.6 39.3 161.2 41.7 165.9 44.4C170.5 47.1 175.6 50.0 179.9 53.5C184.3 57.0 189.0 61.0 192.0 65.4C195.0 69.9 197.5 75.1 198.0 80.0Z"/>
+                        <path pathLength="1" d="M189.7 79.4C190.2 83.9 189.1 88.8 187.0 93.0C184.9 97.2 181.1 101.3 177.4 104.8C173.7 108.3 169.0 111.2 164.8 114.0C160.6 116.9 156.5 119.4 152.2 121.9C148.0 124.4 144.0 127.1 139.5 129.3C135.0 131.5 130.2 133.8 125.2 135.2C120.1 136.6 114.4 137.5 109.0 137.7C103.6 137.8 98.0 137.1 92.8 136.1C87.6 135.1 82.7 133.4 77.9 131.7C73.2 130.1 68.8 128.2 64.4 126.3C60.0 124.3 55.7 122.3 51.7 119.9C47.7 117.6 43.8 114.9 40.5 112.0C37.3 109.0 34.5 105.6 32.2 102.1C30.0 98.6 28.4 94.9 26.9 91.1C25.4 87.3 24.3 83.5 23.2 79.4C22.1 75.3 20.8 71.1 20.3 66.7C19.9 62.2 19.3 57.3 20.4 52.7C21.4 48.2 23.3 43.2 26.7 39.3C30.0 35.4 35.0 31.8 40.3 29.4C45.6 27.0 52.4 25.7 58.5 24.9C64.7 24.2 71.2 24.6 77.0 25.0C82.8 25.3 88.2 26.2 93.4 26.8C98.5 27.5 103.2 28.1 107.9 28.8C112.7 29.5 117.3 30.1 121.9 31.1C126.5 32.1 131.0 33.2 135.4 34.8C139.8 36.3 144.1 38.1 148.3 40.1C152.6 42.1 156.8 44.3 161.0 46.8C165.2 49.4 169.7 52.0 173.6 55.3C177.5 58.5 181.7 62.1 184.4 66.2C187.1 70.2 189.3 74.9 189.7 79.4Z"/>
+                        <path pathLength="1" d="M181.5 78.8C181.9 82.8 180.9 87.2 179.1 91.0C177.3 94.8 173.9 98.5 170.6 101.6C167.3 104.8 163.2 107.4 159.4 110.0C155.7 112.6 151.9 114.9 148.1 117.2C144.3 119.5 140.7 121.9 136.6 123.9C132.5 125.9 128.2 127.9 123.6 129.2C119.0 130.4 113.9 131.3 109.0 131.4C104.1 131.5 99.0 130.9 94.3 130.0C89.7 129.2 85.2 127.6 80.9 126.2C76.6 124.7 72.6 123.0 68.6 121.3C64.7 119.5 60.7 117.7 57.1 115.5C53.5 113.3 50.0 111.0 47.0 108.3C44.1 105.6 41.6 102.5 39.5 99.3C37.5 96.2 36.1 92.8 34.7 89.3C33.4 85.9 32.4 82.4 31.4 78.8C30.5 75.1 29.4 71.3 29.0 67.3C28.7 63.3 28.3 58.9 29.3 54.8C30.2 50.7 32.0 46.3 35.0 42.8C38.0 39.3 42.5 36.0 47.2 33.8C52.0 31.7 58.0 30.4 63.5 29.7C69.0 29.0 74.9 29.3 80.1 29.6C85.3 29.8 90.2 30.5 94.9 31.1C99.5 31.6 103.8 32.1 108.1 32.8C112.4 33.4 116.6 33.9 120.8 34.9C124.9 35.8 129.0 36.8 133.0 38.2C137.0 39.6 140.9 41.3 144.7 43.1C148.5 45.0 152.3 47.0 156.1 49.3C159.9 51.6 163.9 54.1 167.3 57.0C170.8 59.9 174.5 63.2 176.9 66.9C179.2 70.5 181.2 74.7 181.5 78.8Z"/>
+                        <path pathLength="1" d="M173.4 78.1C173.7 81.7 172.9 85.7 171.3 89.1C169.7 92.4 166.7 95.7 163.9 98.5C161.0 101.4 157.3 103.7 154.0 106.1C150.7 108.4 147.3 110.4 143.9 112.5C140.6 114.6 137.3 116.7 133.7 118.5C130.0 120.2 126.1 122.0 122.0 123.2C117.9 124.3 113.4 125.0 109.0 125.2C104.7 125.3 100.1 124.7 95.9 124.0C91.7 123.2 87.7 121.9 83.8 120.6C80.0 119.3 76.4 117.8 72.8 116.2C69.3 114.6 65.8 113.0 62.6 111.1C59.3 109.1 56.2 107.0 53.6 104.5C50.9 102.1 48.7 99.4 46.9 96.5C45.0 93.7 43.8 90.7 42.6 87.6C41.4 84.5 40.5 81.4 39.7 78.1C38.9 74.9 38.0 71.5 37.7 67.9C37.4 64.4 37.1 60.5 38.1 56.8C39.0 53.2 40.6 49.3 43.3 46.2C45.9 43.1 49.9 40.2 54.1 38.3C58.3 36.3 63.6 35.1 68.5 34.5C73.3 33.8 78.5 34.0 83.2 34.2C87.8 34.3 92.2 34.9 96.3 35.4C100.5 35.8 104.3 36.3 108.2 36.8C112.1 37.4 115.9 37.9 119.6 38.7C123.3 39.5 127.0 40.5 130.6 41.7C134.2 43.0 137.6 44.5 141.1 46.2C144.5 47.9 147.8 49.7 151.2 51.8C154.5 53.9 158.0 56.1 161.1 58.7C164.1 61.3 167.3 64.3 169.4 67.5C171.5 70.8 173.1 74.6 173.4 78.1Z"/>
+                        <path pathLength="1" d="M165.4 77.5C165.7 80.7 164.9 84.1 163.6 87.1C162.2 90.1 159.6 92.9 157.1 95.4C154.6 97.9 151.5 100.0 148.6 102.1C145.7 104.2 142.8 106.0 139.8 107.8C136.8 109.6 133.9 111.5 130.7 113.0C127.5 114.6 124.1 116.2 120.5 117.1C116.8 118.1 112.8 118.8 109.0 118.9C105.2 119.0 101.2 118.6 97.5 117.9C93.8 117.3 90.2 116.1 86.8 115.0C83.4 113.9 80.2 112.6 77.1 111.2C74.0 109.8 70.9 108.3 68.0 106.6C65.2 104.9 62.4 103.0 60.1 100.8C57.8 98.7 55.8 96.2 54.2 93.8C52.6 91.3 51.5 88.6 50.5 85.9C49.4 83.2 48.7 80.4 48.0 77.5C47.3 74.6 46.6 71.7 46.4 68.5C46.2 65.4 46.0 62.0 46.8 58.9C47.7 55.7 49.1 52.3 51.5 49.6C53.8 46.9 57.3 44.3 60.9 42.6C64.6 40.9 69.2 39.8 73.4 39.2C77.7 38.6 82.2 38.7 86.3 38.8C90.3 38.9 94.2 39.4 97.8 39.7C101.5 40.1 104.9 40.5 108.3 40.9C111.8 41.4 115.1 41.9 118.4 42.6C121.7 43.3 125.0 44.2 128.2 45.3C131.3 46.4 134.4 47.8 137.4 49.3C140.4 50.8 143.3 52.4 146.2 54.3C149.1 56.1 152.2 58.1 154.8 60.4C157.4 62.8 160.2 65.4 162.0 68.2C163.7 71.1 165.1 74.4 165.4 77.5Z"/>
+                        <path pathLength="1" d="M157.5 76.9C157.7 79.6 157.1 82.6 155.9 85.1C154.7 87.7 152.6 90.2 150.5 92.3C148.3 94.5 145.7 96.3 143.2 98.1C140.7 99.9 138.2 101.5 135.6 103.1C133.1 104.7 130.6 106.3 127.8 107.6C125.0 108.9 122.0 110.3 118.9 111.1C115.8 112.0 112.3 112.5 109.0 112.6C105.7 112.8 102.2 112.4 99.0 111.8C95.8 111.3 92.7 110.3 89.8 109.4C86.9 108.4 84.1 107.3 81.4 106.1C78.6 104.8 76.0 103.6 73.5 102.1C71.1 100.6 68.7 98.9 66.7 97.1C64.7 95.2 63.0 93.1 61.6 91.0C60.2 88.8 59.2 86.5 58.4 84.1C57.5 81.8 56.8 79.4 56.3 76.9C55.7 74.4 55.1 71.8 55.0 69.2C54.8 66.5 54.7 63.6 55.5 60.9C56.3 58.2 57.5 55.2 59.6 52.9C61.6 50.6 64.5 48.4 67.7 46.9C70.8 45.4 74.7 44.5 78.3 43.9C82.0 43.3 85.8 43.4 89.3 43.4C92.8 43.4 96.1 43.8 99.3 44.1C102.5 44.4 105.5 44.7 108.5 45.1C111.4 45.5 114.4 45.9 117.2 46.5C120.1 47.2 122.9 48.0 125.7 48.9C128.4 49.9 131.0 51.1 133.6 52.4C136.2 53.7 138.7 55.1 141.2 56.8C143.7 58.4 146.3 60.1 148.5 62.2C150.8 64.2 153.1 66.4 154.6 68.9C156.1 71.4 157.2 74.2 157.5 76.9Z"/>
+                        <path pathLength="1" d="M149.6 76.3C149.8 78.6 149.3 81.0 148.3 83.2C147.3 85.3 145.6 87.4 143.8 89.2C142.1 91.1 139.9 92.6 137.8 94.2C135.7 95.7 133.6 97.0 131.5 98.4C129.3 99.7 127.2 101.0 124.8 102.2C122.5 103.3 120.0 104.4 117.3 105.1C114.7 105.8 111.8 106.3 109.0 106.4C106.2 106.5 103.3 106.2 100.6 105.7C97.9 105.3 95.3 104.5 92.8 103.7C90.3 102.9 87.9 102.0 85.6 100.9C83.4 99.9 81.1 98.8 79.0 97.6C77.0 96.3 74.9 94.9 73.3 93.3C71.6 91.8 70.2 90.0 69.0 88.2C67.8 86.3 67.0 84.4 66.3 82.4C65.5 80.4 65.0 78.4 64.6 76.3C64.1 74.2 63.6 72.0 63.6 69.8C63.5 67.5 63.5 65.1 64.1 62.8C64.8 60.6 65.9 58.1 67.6 56.2C69.3 54.2 71.7 52.4 74.3 51.2C77.0 49.9 80.2 49.1 83.2 48.6C86.3 48.0 89.5 48.1 92.4 48.0C95.4 48.0 98.1 48.3 100.8 48.5C103.5 48.8 106.0 49.0 108.6 49.3C111.1 49.7 113.6 50.0 116.0 50.6C118.4 51.1 120.8 51.8 123.1 52.6C125.5 53.4 127.7 54.4 129.9 55.6C132.0 56.7 134.1 57.9 136.2 59.3C138.3 60.7 140.4 62.2 142.3 63.9C144.1 65.6 146.0 67.5 147.2 69.6C148.5 71.7 149.4 74.0 149.6 76.3Z"/>
+                        <path pathLength="1" d="M141.8 75.7C142.0 77.5 141.6 79.5 140.8 81.3C140.0 83.0 138.6 84.7 137.2 86.2C135.8 87.7 134.1 89.0 132.4 90.2C130.7 91.4 129.0 92.6 127.3 93.6C125.5 94.7 123.8 95.8 121.9 96.7C120.0 97.6 117.9 98.5 115.8 99.1C113.6 99.7 111.3 100.1 109.0 100.2C106.7 100.2 104.4 100.0 102.2 99.6C100.0 99.3 97.8 98.7 95.8 98.0C93.8 97.4 91.8 96.6 90.0 95.8C88.1 94.9 86.2 94.1 84.6 93.0C82.9 92.0 81.3 90.8 79.9 89.6C78.5 88.3 77.4 86.8 76.4 85.3C75.5 83.9 74.8 82.2 74.2 80.6C73.6 79.0 73.2 77.4 72.8 75.7C72.5 74.0 72.2 72.2 72.1 70.4C72.1 68.6 72.1 66.6 72.7 64.8C73.2 63.0 74.1 61.0 75.5 59.4C76.9 57.9 78.9 56.4 81.0 55.4C83.1 54.3 85.7 53.6 88.1 53.2C90.5 52.8 93.1 52.7 95.5 52.7C97.9 52.7 100.2 52.9 102.4 53.0C104.5 53.2 106.6 53.4 108.7 53.6C110.7 53.9 112.8 54.2 114.7 54.6C116.7 55.1 118.7 55.6 120.6 56.3C122.5 57.0 124.3 57.8 126.0 58.7C127.8 59.7 129.5 60.7 131.2 61.8C132.9 63.0 134.6 64.2 136.0 65.6C137.5 67.0 139.0 68.6 140.0 70.2C140.9 71.9 141.7 73.8 141.8 75.7Z"/>
+                        <path pathLength="1" d="M134.1 75.1C134.2 76.5 133.9 78.0 133.4 79.3C132.8 80.7 131.7 82.0 130.7 83.1C129.6 84.3 128.3 85.3 127.0 86.2C125.8 87.2 124.4 88.1 123.1 88.9C121.7 89.7 120.4 90.6 118.9 91.3C117.4 92.0 115.9 92.7 114.2 93.1C112.6 93.5 110.8 93.8 109.0 93.9C107.3 94.0 105.4 93.8 103.7 93.5C102.0 93.3 100.4 92.8 98.8 92.3C97.2 91.8 95.7 91.2 94.3 90.6C92.9 89.9 91.4 89.3 90.1 88.5C88.8 87.7 87.6 86.8 86.5 85.8C85.5 84.8 84.6 83.7 83.9 82.5C83.1 81.4 82.6 80.1 82.2 78.9C81.7 77.6 81.4 76.4 81.1 75.1C80.9 73.8 80.7 72.4 80.6 71.0C80.6 69.6 80.7 68.1 81.1 66.7C81.6 65.3 82.3 63.8 83.3 62.6C84.4 61.4 85.9 60.3 87.5 59.5C89.1 58.7 91.1 58.2 93.0 57.8C94.8 57.4 96.8 57.4 98.6 57.3C100.4 57.3 102.2 57.4 103.9 57.5C105.6 57.7 107.2 57.8 108.8 58.0C110.4 58.2 111.9 58.4 113.5 58.8C115.0 59.1 116.5 59.5 118.0 60.1C119.4 60.6 120.8 61.3 122.2 62.0C123.5 62.7 124.9 63.5 126.1 64.4C127.4 65.3 128.7 66.2 129.8 67.3C130.9 68.4 132.0 69.6 132.8 70.9C133.5 72.2 134.0 73.7 134.1 75.1Z"/>
+                        <path pathLength="1" d="M126.5 74.4C126.6 75.4 126.4 76.5 126.0 77.4C125.6 78.4 124.9 79.3 124.2 80.1C123.4 80.9 122.5 81.6 121.6 82.3C120.8 83.0 119.8 83.6 118.9 84.2C117.9 84.8 117.0 85.3 116.0 85.8C114.9 86.3 113.8 86.8 112.7 87.1C111.5 87.4 110.2 87.6 109.0 87.7C107.8 87.7 106.5 87.6 105.3 87.4C104.1 87.2 103.0 86.9 101.8 86.6C100.7 86.2 99.7 85.8 98.7 85.4C97.6 84.9 96.6 84.4 95.7 83.9C94.8 83.3 93.9 82.7 93.2 82.0C92.5 81.3 91.8 80.5 91.3 79.7C90.8 78.9 90.5 78.0 90.2 77.1C89.8 76.3 89.6 75.4 89.5 74.4C89.3 73.5 89.1 72.6 89.1 71.6C89.2 70.6 89.2 69.6 89.5 68.6C89.9 67.6 90.4 66.6 91.1 65.8C91.8 64.9 92.9 64.2 94.0 63.6C95.1 63.0 96.5 62.6 97.8 62.4C99.1 62.1 100.4 62.1 101.7 62.0C103.0 62.0 104.2 62.0 105.4 62.1C106.6 62.2 107.7 62.3 108.8 62.4C110.0 62.5 111.1 62.7 112.2 62.9C113.2 63.2 114.3 63.5 115.3 63.9C116.4 64.3 117.3 64.7 118.3 65.2C119.3 65.7 120.2 66.3 121.0 66.9C121.9 67.6 122.8 68.2 123.6 69.0C124.3 69.8 125.1 70.6 125.6 71.5C126.1 72.4 126.5 73.5 126.5 74.4Z"/>
+                        <path pathLength="1" d="M119.0 73.8C119.1 74.4 118.9 75.0 118.7 75.5C118.5 76.1 118.1 76.6 117.7 77.1C117.3 77.5 116.8 77.9 116.3 78.3C115.8 78.7 115.2 79.1 114.7 79.4C114.1 79.8 113.6 80.1 113.0 80.4C112.4 80.7 111.8 80.9 111.1 81.1C110.4 81.3 109.7 81.4 109.0 81.4C108.3 81.5 107.6 81.4 106.9 81.3C106.2 81.2 105.5 81.0 104.9 80.8C104.2 80.6 103.6 80.4 103.0 80.1C102.5 79.9 101.9 79.6 101.4 79.3C100.8 78.9 100.3 78.6 99.9 78.2C99.5 77.8 99.1 77.3 98.8 76.8C98.5 76.4 98.3 75.9 98.2 75.4C98.0 74.9 97.9 74.4 97.8 73.8C97.7 73.3 97.6 72.8 97.6 72.2C97.6 71.6 97.7 71.1 97.9 70.5C98.1 69.9 98.4 69.4 98.8 68.9C99.2 68.4 99.8 68.0 100.4 67.6C101.1 67.3 101.8 67.1 102.6 66.9C103.3 66.8 104.1 66.7 104.8 66.7C105.5 66.6 106.2 66.7 106.9 66.7C107.6 66.7 108.3 66.8 108.9 66.9C109.6 67.0 110.2 67.0 110.8 67.2C111.5 67.3 112.1 67.5 112.7 67.7C113.3 67.9 113.8 68.2 114.4 68.5C114.9 68.8 115.4 69.1 115.9 69.5C116.4 69.9 116.9 70.3 117.4 70.7C117.8 71.1 118.2 71.6 118.5 72.2C118.8 72.7 119.0 73.3 119.0 73.8Z"/>
+                    </svg>
+                    <p><span class="num" id="raceToolCount">10</span> checked</p>
+                </div>
+            </div>
+            <dl class="sim-readout">
+                <div><dt>By hand</dt><dd>28 s <small>a listing</small></dd></div>
+                <div><dt>With my tool</dt><dd>2.6 s <small>a listing</small></dd></div>
+            </dl>
+            <figcaption>
+                Drawn at four times real speed. My <a href="#availability">Online Availability Checker</a> covers 254 listings in 11 minutes.
+            </figcaption>
+        </figure>
+    </div>
+
+    <div class="wrap">
         <p class="hero-hint">
             <span class="hint-keys">psst: press <kbd>`</kbd> for the terminal, then type <span class="hint-word">help</span></span>
-            <span class="hint-touch">psst: tap <kbd>&gt;_</kbd> for the terminal, then type <span class="hint-word">help</span></span>
+            <span class="hint-touch">psst: tap <button type="button" class="hint-open" data-open-terminal aria-label="Open terminal"><kbd aria-hidden="true">&gt;_</kbd></button> for the terminal, then type <span class="hint-word">help</span></span>
         </p>
+    </div>
+</section>
+
+<!-- ═══ THE SHORT VERSION ═══ -->
+<section class="section" aria-labelledby="shortVersion">
+    <div class="wrap section-grid">
+        <header class="section-head"><h2 id="shortVersion">The short version</h2></header>
+        <ul class="brief">
+            <li><a href="#experience">At Nestlé Philippines I asked when a price increase would pay off, and took the answer to seven teams.</a><p>Regional and channel recommendations, defended under questioning.</p></li>
+            <li><a href="#leadership">In student organizations I brought in partners and built the systems that outlast my term.</a><p>50+ companies pitched and 4 closed, for ₱300,000+ in combined cash and product support. A proposal framework since adopted by successor committees.</p></li>
+            <li><a href="#work">I build tools that show how they got to their answer.</a><p>254 listings checked in 11 min, with the evidence recorded for every verdict.</p></li>
+        </ul>
     </div>
 </section>
 
@@ -193,7 +225,7 @@
 <section class="section" id="experience">
     <div class="wrap section-grid">
         <header class="section-head">
-            <h2>Experience</h2>
+            <h2><span class="h-label">Experience.</span> <span class="h-claim">Several of my recommendations were carried into the plans.</span></h2>
         </header>
 
         <div class="section-body">
@@ -217,17 +249,17 @@
                 <div class="role-body">
                     <h3>Shopper Insights Analytics Intern</h3>
                     <ul class="points">
-                        <li>Built a national pricing business case on a proposed price increase, estimating volume response from past increases in their macroeconomic context. Set out the conditions under which it would pay off and flagged the competitor price gap it would create.</li>
-                        <li>Presented to 7 sales and brand teams during Integrated Commercial Planning and defended regional and channel recommendations under questioning. Several were carried into the resulting plans.</li>
-                        <li>Correlated imported fuel inflation and consumer confidence against category mix shifts, by region and channel, to isolate where consumers were trading down.</li>
-                        <li>Prototyped a Power BI data model to replace a reporting workbook of 10 tabs, seven years and 100,000+ rows. Filtering across several dimensions fell from up to 30 minutes to seconds.</li>
-                        <li>Caught syndicated market data that no longer reconciled with the vendor's prior figures, corrected it before publication and escalated each case. The vendor reissued the data.</li>
-                        <li>Automated recurring updates across 20+ of the team's Excel sheets with Power Query.</li>
+                        <li><h4>When a price increase would pay off</h4><p>Built a national pricing business case on a proposed price increase, estimating volume response from past increases in their macroeconomic context. Set out the conditions under which it would pay off and flagged the competitor price gap it would create.</p></li>
+                        <li><h4>Recommendations carried into the plans</h4><p>Presented to 7 sales and brand teams during Integrated Commercial Planning and defended regional and channel recommendations under questioning. Several were carried into the resulting plans.</p></li>
+                        <li><h4>Where consumers were trading down</h4><p>Correlated imported fuel inflation and consumer confidence against category mix shifts, by region and channel, to isolate where consumers were trading down.</p></li>
+                        <li><h4>Filtering cut from minutes to seconds</h4><p>Prototyped a Power BI data model to replace a reporting workbook of 10 tabs, seven years and 100,000+ rows. Filtering across several dimensions fell from up to 30 minutes to seconds.</p></li>
+                        <li><h4>Vendor data corrected and reissued</h4><p>Caught syndicated market data that no longer reconciled with the vendor's prior figures, corrected it before publication and escalated each case. The vendor reissued the data.</p></li>
+                        <li><h4>Recurring Excel updates automated</h4><p>Automated recurring updates across 20+ of the team's Excel sheets with Power Query.</p></li>
                     </ul>
                 </div>
             </article>
 
-            <h3 class="subhead">Leadership</h3>
+            <h3 class="subhead" id="leadership">Leadership. Partnerships I closed, and a framework my successors adopted.</h3>
 
             <article class="role">
                 <div class="role-meta">
@@ -303,18 +335,50 @@
     <span id="projects" class="anchor-alias"></span>
     <div class="wrap">
         <header class="section-head section-head-wide">
-            <h2>Work</h2>
-            <p>The four projects I'd walk you through first, then the rest.</p>
+            <h2><span class="h-label">Work.</span> <span class="h-claim">Four questions, and the tools that answer them.</span></h2>
         </header>
 
-        <!-- Featured: stacked cards on desktop, a swipe carousel on phones -->
-        <div class="carousel carousel-featured" data-carousel>
-            <div class="carousel-track" role="region" aria-label="Featured projects">
+        <div class="work-cards">
+                <article class="fcard fcard-wide fcard-lead sheet" id="availability">
+                    <div class="fcard-text">
+                        <h3>Online Availability Checker</h3>
+                        <p class="card-meta"><span>Automation</span><span>Built on my own initiative at Nestlé Philippines, 2026</span></p>
+                        <p class="card-question">Which listings are in stock right now?</p>
+                        <p class="card-summary">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
+                        <dl class="stats">
+                            <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
+                            <div><dt>for a full run across 3 marketplaces</dt><dd>11 min</dd></div>
+                            <div><dt>of handover manual, so the team can run it without me</dt><dd>26 pages</dd></div>
+                        </dl>
+                        <p class="card-extra">Accuracy is guarded by a regression test against listings of known status. Now in user acceptance testing.</p>
+                        <p class="stack">Python, Playwright, openpyxl</p>
+                    </div>
+                    <details class="evidence-wrap" open>
+                        <summary>Show the coverage comparison</summary>
+                        <figure class="evidence">
+                    <figcaption class="evidence-title">Listings checked</figcaption>
+                    <div class="bars" role="img" aria-label="132 listings were checked by hand every day. A full run of the tool checks 254.">
+                        <div class="bars-row">
+                            <span class="bars-label">By hand</span>
+                            <span class="bars-track"><span class="bars-fill" style="--w:52%"></span></span>
+                            <span class="bars-value num">132</span>
+                        </div>
+                        <div class="bars-row bars-row-key">
+                            <span class="bars-label">With the tool</span>
+                            <span class="bars-track"><span class="bars-fill" style="--w:100%"></span></span>
+                            <span class="bars-value num">254</span>
+                        </div>
+                    </div>
+                    <p class="evidence-note">Nearly double the manual coverage. Measured on a full run, it is also about eleven times faster per listing.</p>
+                </figure>
+                    </details>
+                </article>
 
-                <article class="fcard fcard-wide fcard-lead sheet" id="mcquant" data-slide>
+                <article class="fcard fcard-wide fcard-double sheet" id="mcquant">
                     <div class="fcard-text">
                         <h3>mcquant: a Monte Carlo engine that checks its own answers</h3>
                         <p class="card-meta"><span>Quantitative finance</span><span>Personal project, 2026</span></p>
+                        <p class="card-question">What is it worth, and can the number be trusted?</p>
                         <p class="card-summary">A Python library that prices options, measures portfolio risk and values companies by simulation. Every simulated price must land within four standard errors of an independent exact answer.</p>
                         <dl class="stats">
                             <div><dt>variance reduction on an Asian call option</dt><dd>33,700×</dd></div>
@@ -325,6 +389,28 @@
                         <p class="stack">Python, NumPy, SciPy, pandas, Streamlit, pytest, Hypothesis, GitHub Actions</p>
                         <a class="link-ext" href="https://github.com/karlOrdinario/mcquant" target="_blank" rel="noopener">View mcquant on GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.2 4.8M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
                     </div>
+        <figure class="sim" aria-labelledby="simTitle">
+            <div class="sim-head">
+                <div class="sim-heading">
+                    <h4 class="sim-title" id="simTitle">Pricing a call option by simulation</h4>
+                    <p class="sim-sub">What my finance engine does, running in your browser</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-small" id="simRerun">Run again</button>
+            </div>
+            <div class="sim-plot">
+                <canvas id="simCanvas" role="img" aria-label="Chart of simulated price paths over one year, with the median path and the range that holds 90 percent of paths"></canvas>
+                <div class="sim-axis" aria-hidden="true"><span>Today</span><span>6 months</span><span>1 year</span></div>
+            </div>
+            <dl class="sim-readout" aria-live="polite">
+                <div><dt>Monte Carlo</dt><dd id="simMc">…</dd></div>
+                <div><dt>Black–Scholes, exact</dt><dd id="simBs">…</dd></div>
+            </dl>
+            <p class="sim-verdict" id="simVerdict">Simulating…</p>
+            <figcaption>
+                2,000 simulated price paths for a one-year call option, checked against the exact formula.
+                mcquant runs this check on every price it produces.
+            </figcaption>
+        </figure>
                     <details class="evidence-wrap" open>
                         <summary>Show the valuation chart</summary>
                         <figure class="evidence">
@@ -363,10 +449,11 @@
                     </details>
                 </article>
 
-                <article class="fcard sheet" data-slide>
+                <article class="fcard sheet" id="regime">
                     <div class="fcard-text">
                         <h3>Regime-switching portfolio model</h3>
                         <p class="card-meta"><span>Quantitative finance</span><span>Personal project, 2026</span></p>
+                        <p class="card-question">How much equity should a portfolio hold when markets turn?</p>
                         <p class="card-summary">A Hidden Markov Model reads calm and turbulent markets from price data, and the portfolio switches between a maximum-Sharpe allocation and a minimum-volatility one that caps equity at 30%.</p>
                         <dl class="stats">
                             <div><dt>years of market data</dt><dd>16</dd></div>
@@ -396,44 +483,11 @@
                     </details>
                 </article>
 
-                <article class="fcard sheet" data-slide>
-                    <div class="fcard-text">
-                        <h3>Online Availability Checker</h3>
-                        <p class="card-meta"><span>Automation</span><span>Built on my own initiative at Nestlé Philippines, 2026</span></p>
-                        <p class="card-summary">While visiting another department I noticed someone checking 132 product listings by hand every day. I built a tool that reads stock status across Lazada, Shopee and TikTok Shop and writes an Excel report in which every verdict records its evidence.</p>
-                        <dl class="stats">
-                            <div><dt>listings checked, nearly double the manual coverage</dt><dd>254</dd></div>
-                            <div><dt>for a full run across 3 marketplaces</dt><dd>11 min</dd></div>
-                            <div><dt>of handover manual, so the team can run it without me</dt><dd>26 pages</dd></div>
-                        </dl>
-                        <p class="card-extra">Accuracy is guarded by a regression test against listings of known status. Now in user acceptance testing.</p>
-                        <p class="stack">Python, Playwright, openpyxl</p>
-                    </div>
-                    <details class="evidence-wrap" open>
-                        <summary>Show the time comparison</summary>
-                        <figure class="evidence">
-                    <figcaption class="evidence-title">Time to check one listing</figcaption>
-                    <div class="bars" role="img" aria-label="Checking one listing took about 28 seconds by hand and 2.6 seconds with the tool.">
-                        <div class="bars-row">
-                            <span class="bars-label">By hand</span>
-                            <span class="bars-track"><span class="bars-fill" style="--w:100%"></span></span>
-                            <span class="bars-value num">28 s</span>
-                        </div>
-                        <div class="bars-row bars-row-key">
-                            <span class="bars-label">With the tool</span>
-                            <span class="bars-track"><span class="bars-fill" style="--w:9.3%"></span></span>
-                            <span class="bars-value num">2.6 s</span>
-                        </div>
-                    </div>
-                    <p class="evidence-note">Measured on a full run. About eleven times faster per listing.</p>
-                </figure>
-                    </details>
-                </article>
-
-                <article class="fcard fcard-wide sheet" data-slide>
+                <article class="fcard sheet" id="phillexbot">
                     <div class="fcard-text">
                         <h3>PhilLexBot: a chatbot for Philippine legal contracts</h3>
                         <p class="card-meta"><span>AI</span><span>Undergraduate thesis, defended, team of four</span></p>
+                        <p class="card-question">What does the contract say, and in which section?</p>
                         <p class="card-summary">Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
                         <dl class="stats">
                             <div><dt>retrieval precision, evaluated with RAGAS</dt><dd>0.81</dd></div>
@@ -456,14 +510,6 @@
                 </figure>
                     </details>
                 </article>
-
-            </div>
-                <div class="carousel-nav">
-                    <button type="button" class="icon-btn carousel-btn" data-prev aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-                    <span class="carousel-dots" data-dots aria-hidden="true"></span>
-                    <span class="carousel-count num" data-count aria-live="polite"></span>
-                    <button type="button" class="icon-btn carousel-btn" data-next aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-                </div>
         </div>
 
         <div class="more">
@@ -560,7 +606,7 @@
 <section class="section" id="skills">
     <div class="wrap section-grid">
         <header class="section-head">
-            <h2>Skills</h2>
+            <h2><span class="h-label">Skills.</span> <span class="h-claim">What I use between a business question and the data that can answer it.</span></h2>
         </header>
 
         <div class="section-body">
@@ -614,7 +660,7 @@
 <section class="section" id="about">
     <div class="wrap section-grid">
         <header class="section-head">
-            <h2>About</h2>
+            <h2><span class="h-label">About.</span> <span class="h-claim">I want to own the outcome as well as the analysis.</span></h2>
         </header>
 
         <div class="section-body about">
@@ -652,11 +698,10 @@
     <span id="work-with-me" class="anchor-alias"></span>
     <div class="wrap section-grid">
         <header class="section-head">
-            <h2>Contact</h2>
+            <h2><span class="h-label">Contact.</span> <span class="h-claim">I'm available full-time from February 2027.</span></h2>
         </header>
 
         <div class="section-body">
-            <p class="contact-lead">I'm available full-time from February 2027.</p>
             <p class="contact-sub">
                 I'm looking for analyst and engineering roles in strategy and analytics, finance and markets, and cloud
                 and software. Before then I can take on internships and project work.

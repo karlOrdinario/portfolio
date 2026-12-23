@@ -153,57 +153,8 @@ window.addEventListener('scroll', updateScrollProgress, { passive: true });
 window.addEventListener('resize', updateScrollProgress);
 updateScrollProgress();
 
-// ─── PROJECT CAROUSELS ──────────────────────────────────────────
-// On wide screens the track is a plain grid and none of this is visible.
-// On phones it becomes a swipeable, scroll-snapping row with buttons.
-const carousels = [...document.querySelectorAll('[data-carousel]')].map(el => {
-    const track = el.querySelector('.carousel-track');
-    const prev = el.querySelector('[data-prev]'), next = el.querySelector('[data-next]');
-    const dots = el.querySelector('[data-dots]'), count = el.querySelector('[data-count]');
-    let index = 0, ticking = false;
-
-    const slides = () => [...track.querySelectorAll('[data-slide]')].filter(c => !c.hidden);
-    const scrollable = () => track.scrollWidth > track.clientWidth + 4;
-    const offsetOf = slide => slide.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || 0);
-
-    function render() {
-        const list = slides();
-        index = Math.min(index, Math.max(0, list.length - 1));
-        dots.innerHTML = list.map((_, i) => `<i${i === index ? ' class="is-on"' : ''}></i>`).join('');
-        count.textContent = list.length ? `${index + 1} of ${list.length}` : '';
-        prev.disabled = index === 0;
-        next.disabled = index >= list.length - 1;
-        // only a scrolling track needs to be a keyboard stop
-        if (scrollable()) track.setAttribute('tabindex', '0'); else track.removeAttribute('tabindex');
-    }
-    function sync() {
-        ticking = false;
-        const list = slides();
-        if (!list.length) return;
-        let best = 0, bestDist = Infinity;
-        list.forEach((slide, i) => {
-            const d = Math.abs(offsetOf(slide) - track.scrollLeft);
-            if (d < bestDist) { bestDist = d; best = i; }
-        });
-        // the last card can never reach the left edge, so treat the scroll end as "last"
-        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = list.length - 1;
-        if (best !== index) { index = best; render(); }
-    }
-    function go(step) {
-        const list = slides();
-        const target = list[Math.max(0, Math.min(list.length - 1, index + step))];
-        if (target) track.scrollTo({ left: offsetOf(target), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
-    track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
-    window.addEventListener('resize', render);
-    render();
-    return { el, track, reset() { index = 0; track.scrollLeft = 0; render(); } };
-});
-
 // Evidence panels: always open on wide screens, tucked behind a tap on phones
-// so each carousel card stays about one screen tall.
+// so each project stays about one screen tall.
 (function evidencePanels() {
     const panels = document.querySelectorAll('.evidence-wrap');
     const phone = window.matchMedia('(max-width: 759px)');
@@ -231,7 +182,48 @@ const carousels = [...document.querySelectorAll('[data-carousel]')].map(el => {
     }));
 })();
 
-// ─── HERO · LIVE MONTE CARLO ────────────────────────────────────
+// ─── HERO · TWO HILLS ───────────────────────────────────────────
+// Version 1 only. Each contour line is one listing checked: 28 s by hand,
+// 2.6 s with the tool. The page ships with the finished picture, so this only replays it.
+(function listingRace() {
+    const again = document.getElementById('raceRerun');
+    if (!again) return;
+    const HAND = 28, TOOL = 2.6, SPEED = 4;
+    const hand = document.querySelectorAll('#raceHand path'), tool = document.querySelectorAll('#raceTool path');
+    const clock = document.getElementById('raceClock');
+    const handCount = document.getElementById('raceHandCount'), toolCount = document.getElementById('raceToolCount');
+    let raf = 0;
+
+    function show(t) {
+        const lines = (paths, each) => paths.forEach((p, i) => {
+            const done = Math.max(0, Math.min(1, t / each - i));
+            p.style.strokeDashoffset = 1 - done;
+            p.style.visibility = done > 0 ? 'visible' : 'hidden';
+            p.style.fillOpacity = done < 1 ? 0 : '';
+        });
+        lines(hand, HAND); lines(tool, TOOL);
+        clock.textContent = Math.floor(t);
+        handCount.textContent = Math.floor(t / HAND);
+        toolCount.textContent = Math.floor(t / TOOL);
+    }
+    function run() {
+        cancelAnimationFrame(raf);
+        if (prefersReducedMotion) { show(HAND); return; }
+        const start = performance.now();
+        (function frame(now) {
+            const t = Math.min(HAND, Math.max(0, now - start) / 1000 * SPEED);
+            show(t);
+            if (t < HAND) raf = requestAnimationFrame(frame);
+        })(start);
+    }
+    again.addEventListener('click', run);
+    // wait until the hills are on screen, so nobody scrolls down to a finished race
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver((entries, seen) => { if (entries.some(e => e.isIntersecting)) { seen.disconnect(); run(); } }, { threshold: 0.5 })
+        .observe(document.querySelector('.race-plot'));
+})();
+
+// ─── LIVE MONTE CARLO ───────────────────────────────────────────
 // Simulates geometric Brownian motion paths, prices a European call from
 // them, and checks the answer against the Black–Scholes closed form.
 const sim = (function heroSim() {
@@ -574,18 +566,22 @@ const termBody = document.getElementById('term-body');
 const RESUME_URL = 'https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing';
 
 function terminalIsOpen() { return !terminal.classList.contains('terminal-hidden'); }
+let terminalOpener = null;   // the button that opened it, so focus goes back there
 function toggleTerminal() {
     const open = terminal.classList.toggle('terminal-hidden') === false;
     terminalFab.setAttribute('aria-expanded', String(open));
     if (open) {
+        const from = document.activeElement;
+        terminalOpener = from && from.matches('[data-open-terminal]') ? from : terminalFab;
         terminal.removeAttribute('inert');
         termInput.focus({ preventScroll: true });
     } else {
         terminal.setAttribute('inert', '');
-        if (!terminalFab.closest('[inert]') && !terminalFab.hasAttribute('inert')) terminalFab.focus();
+        if (!terminalFab.closest('[inert]') && !terminalFab.hasAttribute('inert')) terminalOpener.focus({ preventScroll: true });
     }
 }
 terminalFab.addEventListener('click', toggleTerminal);
+document.querySelectorAll('[data-open-terminal]').forEach(b => b.addEventListener('click', () => { b.focus(); toggleTerminal(); }));
 document.getElementById('terminalClose').addEventListener('click', toggleTerminal);
 termBody.addEventListener('click', e => { if (!e.target.closest('a') && !window.getSelection().toString()) termInput.focus(); });
 
@@ -601,7 +597,7 @@ termInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { const v = this.value.trim().toLowerCase(); if (v) processCommand(v); this.value = ''; }
 });
 
-// Prices the same call as the hero chart, with more paths, straight in the terminal.
+// Prices the same call as the mcquant chart, with more paths, straight in the terminal.
 function terminalSimulation() {
     const n = 50000;
     const disc = Math.exp(-sim.R * sim.T);
