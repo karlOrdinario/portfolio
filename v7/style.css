@@ -473,10 +473,10 @@ html:not(.js) .menu-toggle,
 }
 
 h1 {
-  font-size: 74px;
+  font-size: min(74px, 5.3vw);
   line-height: 1;
   letter-spacing: -0.025em;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .intro .lead {
@@ -830,6 +830,10 @@ details[open] > summary .icon {
 
 .working {
   margin-top: 8px;
+}
+
+.working .honest {
+  padding-top: 12px;
 }
 
 .working-body {
@@ -1652,6 +1656,7 @@ tbody .is-ours {
 
 .email {
   margin-top: 40px;
+  overflow-wrap: anywhere;
   font-size: 28px;
   font-weight: 700;
   line-height: 1.3;

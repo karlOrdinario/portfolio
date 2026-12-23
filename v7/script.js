@@ -92,10 +92,12 @@ addEventListener('afterprint', () => {
   requestDraw();
 });
 
-/* A shared link to a section still lands on it after late fonts have moved the page */
+/* A shared link to a section still lands on it after late fonts have moved the page.
+   After a reload or Back the browser returns to where the reader was, so that is left alone. */
 
+const [visit] = performance.getEntriesByType('navigation');
 const target = location.hash.length > 1 && byId(location.hash.slice(1));
-if (target) {
+if (target && visit?.type === 'navigate') {
   let moved = false;
   for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
     addEventListener(type, () => { moved = true; }, { once: true, passive: true });
