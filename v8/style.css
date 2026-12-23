@@ -68,8 +68,10 @@
   --shadow: 28 36 40;
   --dim: .68;
   --pool: rgb(255 255 255 / .36);
+  /* the green of the tags, the contact block and the line under Email me, and the text on it */
+  --mark: #0B6B4F;
+  --mark-ink: #FFFFFF;
   /* print does not change with the theme */
-  --yellow: #F6C21C;
   --ink: #17191C;
   --petrol: #123F4A;
   --m: 72px;
@@ -84,8 +86,10 @@
   --text: #F2F3F0;
   --text-2: #C2C7C6;
   --text-3: #9AA2A2;
-  --accent: #F6C21C;
-  --focus: #F6C21C;
+  --accent: #6CC495;
+  --focus: #6CC495;
+  --mark: #6CC495;
+  --mark-ink: #17191C;
   --strong: #737E80;
   --line: #363D40;
   --btn: #F2F3F0;
@@ -156,8 +160,8 @@ p, li, dd { text-wrap: pretty; }
 dt, dd { min-width: 0; }
 
 ::selection {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--mark);
+  color: var(--mark-ink);
 }
 
 [hidden] { display: none !important; }
@@ -302,7 +306,7 @@ a {
   }
 
   .icon:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
-  .nav a:hover, .mail:hover { text-decoration-color: var(--yellow); }
+  .nav a:hover, .mail:hover { text-decoration-color: var(--mark); }
   a:hover { text-decoration-thickness: 3px; }
 }
 
@@ -495,7 +499,7 @@ a {
   font-weight: 700;
   font-size: 16px;
   color: var(--text);
-  text-decoration-color: var(--yellow);
+  text-decoration-color: var(--mark);
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
@@ -671,8 +675,8 @@ a {
 }
 
 .tag {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--mark);
+  color: var(--mark-ink);
   font: 700 24px/1 var(--cond);
   white-space: nowrap;
 }
@@ -2008,6 +2012,9 @@ figcaption {
   letter-spacing: -.02em;
 }
 
+/* the ring around the fold-out button follows the panel it sits on */
+.net-phillexbot .steps summary { --focus: var(--print); }
+
 /* ---------- Experience ---------- */
 .exp {
   background: var(--board);
@@ -2046,8 +2053,8 @@ figcaption {
 .soon {
   grid-area: 1 / 2 / 3 / 3;
   padding: 11px 14px 9px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--mark);
+  color: var(--mark-ink);
   font: 700 28px/1 var(--cond);
 }
 
@@ -2252,9 +2259,14 @@ figcaption {
 .big-tag {
   grid-column: 1 / 10;
   padding: 52px 56px 40px;
-  background: var(--yellow);
-  color: var(--ink);
-  --focus: #17191C;
+  background: var(--mark);
+  color: var(--mark-ink);
+  --focus: var(--mark-ink);
+}
+
+.big-tag ::selection {
+  background: var(--mark-ink);
+  color: var(--mark);
 }
 
 .big-tag h2 {
@@ -2372,10 +2384,11 @@ figcaption {
     flex-wrap: wrap;
     gap: 0 28px;
     padding: 0 40px 28px;
-    background: var(--yellow);
+    background: var(--mark);
+    --focus: var(--mark-ink);
   }
 
-  .links a { color: #17191C; }
+  .links a { color: var(--mark-ink); }
 }
 
 @media (max-width: 639.98px) {
@@ -2545,6 +2558,8 @@ figcaption {
     --text-2: #3F454A;
     --text-3: #4F575B;
     --accent: #123F4A;
+    --mark: #0B6B4F;
+    --mark-ink: #FFFFFF;
     --strong: #737D7D;
     --line: #C3CAC9;
     --btn: #FFFFFF;
@@ -2591,8 +2606,9 @@ figcaption {
 
   .tag, .soon, .big-tag { box-shadow: inset 0 0 0 1px var(--ink); }
   .links { background: none; }
+  .links a { color: var(--text); }
 
-  /* the marks that carry data, and the yellow of the tags, print even so */
+  /* the marks that carry data, and the green of the tags, print even so */
   .drops i, .bar, .range i, .range > i::after, .dash, .tag, .soon, .big-tag {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
