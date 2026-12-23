@@ -5,13 +5,10 @@ const FULL_TILT = 5;
 const LEAST_TILT = 0.8;
 
 const WORDS = new Map([
-  [1, { verdict: 'It pays here', heavier: 'The left side is heavier.' }],
-  [0, { verdict: 'It breaks even here', heavier: 'Both sides weigh the same.' }],
-  [-1, { verdict: 'It does not pay here', heavier: 'The right side is heavier.' }],
+  [1, { verdict: 'It pays here.', heavier: 'The left side is heavier.' }],
+  [0, { verdict: 'It breaks even here.', heavier: 'Both sides weigh the same.' }],
+  [-1, { verdict: 'It does not pay here.', heavier: 'The right side is heavier.' }],
 ]);
-
-// The invisible joiner keeps the word on one line.
-const BREAK_EVEN = 'break-\u2060even';
 
 const percent = (tenths) => `${(tenths / 10).toFixed(1)}%`;
 
@@ -21,11 +18,12 @@ function describeChange(sign, tenths) {
   return tenths === 0 ? `barely ${direction}` : `${direction} ${percent(Math.abs(tenths))}`;
 }
 
-// One decimal, or two where one would hide which side of break-even the reader is on.
-function describeBreakEven(sign, price, margin, lost) {
+// One decimal, or two where one would look like a whole percent that the reader can set but is not quite it.
+function describeBreakEven(price, margin) {
   const share = (price * 100) / (price + margin);
   const tenths = Math.round(share * 10);
-  return sign !== 0 && tenths === lost * 10 ? `${share.toFixed(2)}%` : percent(tenths);
+  const looksWhole = tenths % 10 === 0 && !Number.isInteger(share);
+  return looksWhole ? `${share.toFixed(2)}%` : percent(tenths);
 }
 
 // A plank tips as soon as one side is heavier, so every difference gets a tilt the eye can see.
@@ -46,15 +44,14 @@ export function weigh({ price, lost, margin }) {
   // The change comes from the rounded gain, so the three figures on the page always add up.
   const gainedTenths = Math.round((gain * 10) / margin);
   const change = describeChange(sign, gainedTenths - lost * 10);
-  const breakEven = describeBreakEven(sign, price, margin, lost);
+  const breakEven = describeBreakEven(price, margin);
 
   return {
     tilt: tiltFor(sign, gain, loss),
-    gained: percent(gainedTenths),
-    lost: percent(lost * 10),
-    verdict: `${verdict}.`,
-    detail: `Profit before fixed costs ${change}. The ${BREAK_EVEN} is ${breakEven} of volume lost.`,
-    announcement: `${verdict}: profit before fixed costs ${change}.`,
+    gained: `+${percent(gainedTenths)}`,
+    lost: lost === 0 ? percent(0) : `−${percent(lost * 10)}`,
+    verdict,
+    detail: `Profit before fixed costs ${change}. It stops paying once more than ${breakEven} of volume is lost.`,
     gainLine: `Gained: ${price}% more on ${stays}% of volume`,
     lossLine: `Lost: the ${margin}% margin on ${lost}% of volume`,
     formula: `${price} ÷ (${price} + ${margin}) = ${breakEven}`,

@@ -26,6 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@400..750,0..100,0..100&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/v7/style.css" />
+    <link rel="modulepreload" href="/v7/balance.js" />
     <link rel="modulepreload" href="/v7/model.js" />
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A3FA8'/%3E%3Ctext x='8' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%23FFFFFF'%3EKO%3C/text%3E%3Ccircle cx='54' cy='40' r='4' fill='%23DDB483'/%3E%3C/svg%3E" />
@@ -121,7 +122,7 @@
         <div class="intro">
             <h1>Karl Andrei Ordinario</h1>
             <p class="lead">Data analyst and software engineer. I work on commercial analytics, quantitative finance and the software underneath them.</p>
-            <p class="employers">Shopper Insights Analytics Intern, Nestlé Philippines. Next: Analytics and Insights Intern, P&amp;G.</p>
+            <p class="employers">Shopper Insights Analytics Intern, Nestlé&nbsp;Philippines. <span>Next: Analytics and Insights Intern, P&amp;G.</span></p>
             <p class="status">Open to strategy, analyst and finance roles. Graduating February 2027.</p>
             <div class="actions">
                 <a class="button button-filled" href="https://drive.google.com/file/d/13NLHyBX_AE4EVTVNvgATj6G6tMiYW5T6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open resume<span class="sr-only"> (opens in a new tab)</span></a>
@@ -131,8 +132,8 @@
         </div>
         <div class="question">
             <h2>When does a price increase pay off?</h2>
-            <p class="answer"><strong id="verdict">It pays here.</strong> <span id="detail">Profit before fixed costs rises 3.5%. The break-&#8288;even is 11.1% of volume lost.</span></p>
             <p class="honest">A general formula with example numbers you choose. Not Nestlé data, not my results, not a forecast.</p>
+            <p class="answer"><strong id="verdict">It pays here.</strong> <span id="detail">Profit before fixed costs rises 3.5%. It stops paying once more than 11.1% of volume is lost.</span></p>
         </div>
     </div>
 
@@ -153,7 +154,7 @@
     <div class="wrap">
         <div class="controls" role="group" aria-label="Example numbers">
             <div class="side side-gain">
-                <p class="figure"><span class="chip" aria-hidden="true"></span><strong><span id="gained">11.5%</span> gained</strong> <span class="figure-note">on the volume that stays</span></p>
+                <p class="figure"><span class="chip" aria-hidden="true"></span><strong><span id="gained">+11.5%</span> profit</strong> <span class="figure-note">on the volume that stays</span></p>
                 <div class="slider">
                     <label for="price">Price increase</label>
                     <output for="price" id="priceShown" aria-live="off">5%</output>
@@ -169,7 +170,7 @@
                 </div>
             </div>
             <div class="side side-loss">
-                <p class="figure"><span class="chip chip-loss" aria-hidden="true"></span><strong><span id="lost">8.0%</span> lost</strong> <span class="figure-note">with the volume that leaves</span></p>
+                <p class="figure"><span class="chip chip-loss" aria-hidden="true"></span><strong><span id="lost">−8.0%</span> profit</strong> <span class="figure-note">with the volume that leaves</span></p>
                 <div class="slider">
                     <label for="volume">Volume lost</label>
                     <output for="volume" id="volumeShown" aria-live="off">8%</output>
@@ -228,8 +229,8 @@
                 <p>Regional and channel recommendations, defended under questioning.</p>
             </li>
             <li>
-                <a href="#leadership">In student organizations I found the partners and built the systems that outlast my term.</a>
-                <p>50+ companies pitched and 4 closed, for ₱300,000+ in combined cash and product support.</p>
+                <a href="#leadership">In student organizations I brought in partners and built the systems that outlast my term.</a>
+                <p>50+ companies pitched and 4 closed, for ₱300,000+ in combined cash and product support. A proposal framework since adopted by successor committees.</p>
             </li>
             <li>
                 <a href="#work">I build tools that show how they got to their answer.</a>
@@ -306,7 +307,7 @@
 
 <section class="section wrap" id="leadership">
     <div class="section-head">
-        <h2><span>Leadership.</span> Partnerships that closed, and a framework my successors adopted.</h2>
+        <h2><span>Leadership.</span> Partnerships I closed, and a framework my successors adopted.</h2>
     </div>
     <div class="leadership-groups">
         <div class="partner-roles">
@@ -353,7 +354,7 @@
 
 <section class="section wrap" id="work">
     <div class="section-head">
-        <h2><span>Work.</span> Four projects, each with the question it answers.</h2>
+        <h2><span>Work.</span> Four questions, each answered with its evidence.</h2>
         <p class="lead">The four projects I'd walk you through first, then the rest.</p>
     </div>
 
@@ -463,9 +464,9 @@
                 <h3>PhilLexBot: a chatbot for Philippine legal contracts</h3>
                 <p class="project-meta">AI. Undergraduate thesis, defended, team of four</p>
                 <p class="project-question">What does the contract say, and in which section?</p>
+                <p>Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
             </div>
             <div class="project-right">
-                <p>Upload a contract and ask questions about it. The bot answers strictly from the clauses it retrieves and cites the section each answer came from. I handled most of the testing.</p>
                 <ul class="figures">
                     <li><strong>0.81</strong> retrieval precision, evaluated with RAGAS</li>
                     <li><strong>75</strong> questions across 5 contract types</li>
@@ -478,7 +479,7 @@
         <details class="evidence" open>
             <summary><svg class="icon"><use href="#chevron" /></svg><span><span class="when-closed">Show</span><span class="when-open">Hide</span> how a question gets answered</span></summary>
             <figure>
-                <figcaption><span class="finding">Every answer comes from the contract and cites its section.</span> <span class="chart-title">How a question gets answered</span></figcaption>
+                <figcaption><span class="finding">The reply uses only the retrieved clauses and cites the section.</span> <span class="chart-title">How a question gets answered</span></figcaption>
                 <ol class="chain">
                     <li><strong>Mask</strong> <span>Personal data is hidden with Microsoft Presidio before anything else sees the contract.</span></li>
                     <li><strong>Split</strong> <span>Gemini breaks the contract into chunks that keep each clause whole.</span></li>
