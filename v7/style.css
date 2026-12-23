@@ -1222,6 +1222,10 @@ details[open] > summary .icon {
   margin-top: 16px;
 }
 
+.project .confidential {
+  margin-top: 2px;
+}
+
 .project .text-link {
   margin-top: 8px;
 }

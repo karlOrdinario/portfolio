@@ -657,6 +657,8 @@ tbody td { font: 500 20px/1.2 var(--mono); letter-spacing: -.03em; font-variant-
 .row .tools { margin-top: 8px; }
 .row p:has(> .link) { margin-bottom: -10px; }
 
+.report .tools.confidential { margin-top: 2px; }
+
 /* ── Experience ── */
 .experience { padding-top: var(--section); }
 .is-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }

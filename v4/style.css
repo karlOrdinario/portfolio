@@ -1153,6 +1153,10 @@ input[type="range"]:focus-visible {
     line-height: 1.45;
 }
 
+.project .tools.confidential {
+    margin-top: 2px;
+}
+
 /* ─── Experience ─── */
 .role {
     margin-top: 44px;

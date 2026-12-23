@@ -1766,6 +1766,10 @@ main p, .about-facts dd {
     color: var(--text-3);
 }
 
+.project .confidential {
+    margin-top: 2px;
+}
+
 .project > .link {
     margin-top: 6px;
 }
